@@ -1,4 +1,4 @@
-const CACHE_NAME = "masroof-pwa-v51-network-sync";
+const CACHE_NAME = "masroof-pwa-v52-stable";
 const BASE_PATH = new URL("./", self.location.href).pathname;
 const ROOT_FILES = new Set([
   BASE_PATH,
@@ -28,14 +28,13 @@ function isCodeOrConfig(pathname, mode) {
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) =>
-      Promise.all([
-        fetch(BASE_PATH, { cache: "reload" }).then((r) => (r.ok ? cache.put(BASE_PATH, r) : undefined)),
-        fetch(BASE_PATH + "assets/egypt_merchants.json?v=brands-20261220-5", { cache: "reload" }).then((r) =>
-          r.ok ? cache.put(BASE_PATH + "assets/egypt_merchants.json?v=brands-20261220-5", r) : undefined
-        )
-      ]).catch(() => undefined)
-    )
+    caches
+      .open(CACHE_NAME)
+      .then((cache) =>
+        cache
+          .addAll([BASE_PATH, BASE_PATH + "assets/egypt_merchants.json?v=brands-20261220-6"])
+          .catch(() => cache.add(BASE_PATH).catch(() => undefined))
+      )
   );
   self.skipWaiting();
 });

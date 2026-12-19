@@ -11,18 +11,18 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:wght@400;700&family=Playfair+Display:wght@600;700&display=swap" />
-    <script src="./assets/masroof-config.v1.js?v=brands-20261220-5"></script>
-    <script src="./assets/voice-mode.v1.js?v=brands-20261220-5"></script>
-    <script src="./assets/recurring-engine.v5.js?v=brands-20261220-5"></script>
-    <script src="./assets/select-popover.v1.js?v=brands-20261220-5"></script>
-    <script src="./assets/wallet.v1.js?v=brands-20261220-5"></script>
-    <script src="./assets/ai-voice.v1.js?v=brands-20261220-5"></script>
-    <script src="./assets/pdf-export.v1.js?v=brands-20261220-5"></script>
-    <script src="./assets/merchant-badges.v1.js?v=brands-20261220-5"></script>
-    <script type="module" crossorigin src="./assets/index.standalone-DKnZgvMP.js?v=brands-20261220-5"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DyFaBKJm.css?v=brands-20261220-5">
-    <link rel="stylesheet" href="./assets/luxury.5e0799c1.css?v=brands-20261220-5">
-    <style id="masroof-critical-layout-v5">
+    <script src="./assets/masroof-config.v1.js?v=brands-20261220-6"></script>
+    <script src="./assets/voice-mode.v1.js?v=brands-20261220-6"></script>
+    <script src="./assets/recurring-engine.v5.js?v=brands-20261220-6"></script>
+    <script src="./assets/select-popover.v1.js?v=brands-20261220-6"></script>
+    <script src="./assets/wallet.v1.js?v=brands-20261220-6"></script>
+    <script src="./assets/ai-voice.v1.js?v=brands-20261220-6"></script>
+    <script src="./assets/pdf-export.v1.js?v=brands-20261220-6"></script>
+    <script src="./assets/merchant-badges.v1.js?v=brands-20261220-6"></script>
+    <script type="module" crossorigin src="./assets/index.standalone-DKnZgvMP.js?v=brands-20261220-6"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DyFaBKJm.css?v=brands-20261220-6">
+    <link rel="stylesheet" href="./assets/luxury.5e0799c1.css?v=brands-20261220-6">
+    <style id="masroof-critical-layout-v6">
 /* ===== MASROOF CRITICAL LAYOUT LOCK (v5) ===== */
 /* 1) Quick-Add 3-Row Layout:
       Row 1: Date + Shop Name + Notes (all 3 on one single horizontal line)
@@ -281,27 +281,5 @@ html body #root .app-shell .managed-category input {
   </head>
   <body>
     <div id="root"></div>
-    <script>
-      if ("serviceWorker" in navigator) {
-        let refreshing = false;
-        navigator.serviceWorker.addEventListener("controllerchange", () => {
-          if (!refreshing) {
-            refreshing = true;
-            window.location.reload();
-          }
-        });
-        window.addEventListener("load", () => {
-          navigator.serviceWorker
-            .register("./sw.js?v=brands-20261220-5", { scope: "./", updateViaCache: "none" })
-            .then((reg) => {
-              void reg.update();
-              document.addEventListener("visibilitychange", () => {
-                if (document.visibilityState === "visible") void reg.update();
-              });
-            })
-            .catch(() => {});
-        });
-      }
-    </script>
   </body>
 </html>
