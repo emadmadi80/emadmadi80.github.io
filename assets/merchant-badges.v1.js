@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  var DB_URL = './assets/egypt_merchants.json?v=brands-20261220-1';
+  var DB_URL = './assets/egypt_merchants.json?v=brands-20261220-3';
   var db = null;
   var loading = false;
   var listeners = [];
@@ -170,17 +170,18 @@
     if (!b) return null;
     var sz = size === 'lg' ? 'brand-badge--lg' : 'brand-badge--sm';
     var sp = document.createElement('span');
-    sp.className = 'brand-badge ' + sz;
+    sp.className = 'brand-badge ' + sz + (b.logo_url ? ' has-logo' : '');
     sp.setAttribute('title', b.name);
     sp.setAttribute('aria-label', b.name);
     sp.setAttribute('dir', b.dir);
     if (b.logo_url) {
-      sp.style.backgroundColor = '#ffffff';
+      sp.style.backgroundColor = 'transparent';
       var img = document.createElement('img');
       img.src = b.logo_url;
       img.alt = b.name;
       img.addEventListener('error', function () {
         markLogoFailed(b.logo_url);
+        sp.className = 'brand-badge ' + sz;
         sp.textContent = b.label;
         sp.style.backgroundColor = b.brand_color;
         sp.style.color = b.text_color;

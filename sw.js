@@ -1,4 +1,4 @@
-const CACHE_NAME = "masroof-pwa-v48-brands";
+const CACHE_NAME = "masroof-pwa-v49-official-logos";
 const BASE_PATH = new URL("./", self.location.href).pathname;
 const ROOT_FILES = new Set([
   BASE_PATH,
@@ -15,13 +15,13 @@ function isMasroofPath(pathname) {
 }
 
 function isBrandsJson(pathname) {
-  return pathname === BASE_PATH + "assets/egypt_merchants.json";
+  return pathname === BASE_PATH + "assets/egypt_merchants.json" || pathname === BASE_PATH + "assets/masroof-config.v1.js";
 }
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) =>
-      cache.addAll([BASE_PATH, BASE_PATH + "assets/egypt_merchants.json?v=brands-20261220-1"]).catch(() => cache.add(BASE_PATH))
+      cache.addAll([BASE_PATH, BASE_PATH + "assets/egypt_merchants.json?v=brands-20261220-3"]).catch(() => cache.add(BASE_PATH))
     )
   );
   self.skipWaiting();
