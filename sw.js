@@ -1,4 +1,4 @@
-const CACHE_NAME = "masroof-pwa-v50-layout-fix";
+const CACHE_NAME = "masroof-pwa-v51-network-sync";
 const BASE_PATH = new URL("./", self.location.href).pathname;
 const ROOT_FILES = new Set([
   BASE_PATH,
@@ -14,14 +14,27 @@ function isMasroofPath(pathname) {
   return ROOT_FILES.has(pathname) || pathname.startsWith(BASE_PATH + "assets/");
 }
 
-function isBrandsJson(pathname) {
-  return pathname === BASE_PATH + "assets/egypt_merchants.json" || pathname === BASE_PATH + "assets/masroof-config.v1.js";
+function isCodeOrConfig(pathname, mode) {
+  return (
+    mode === "navigate" ||
+    pathname === BASE_PATH ||
+    pathname.endsWith(".html") ||
+    pathname.endsWith(".css") ||
+    pathname.endsWith(".js") ||
+    pathname.endsWith(".json") ||
+    pathname.endsWith(".webmanifest")
+  );
 }
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) =>
-      cache.addAll([BASE_PATH, BASE_PATH + "assets/egypt_merchants.json?v=brands-20261220-4"]).catch(() => cache.add(BASE_PATH))
+      Promise.all([
+        fetch(BASE_PATH, { cache: "reload" }).then((r) => (r.ok ? cache.put(BASE_PATH, r) : undefined)),
+        fetch(BASE_PATH + "assets/egypt_merchants.json?v=brands-20261220-5", { cache: "reload" }).then((r) =>
+          r.ok ? cache.put(BASE_PATH + "assets/egypt_merchants.json?v=brands-20261220-5", r) : undefined
+        )
+      ]).catch(() => undefined)
     )
   );
   self.skipWaiting();
@@ -29,28 +42,43 @@ self.addEventListener("install", (event) => {
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME && key !== CACHE_NAME + "-fonts").map((key) => caches.delete(key))))
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((key) => key !== CACHE_NAME && key !== CACHE_NAME + "-fonts")
+            .map((key) => caches.delete(key))
+        )
+      )
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
+
   if (request.method === "GET" && (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com")) {
     event.respondWith(
       caches.open(CACHE_NAME + "-fonts").then((cache) =>
         cache.match(request).then((cached) => {
-          const network = fetch(request).then((r) => { void cache.put(request, r.clone()); return r; }).catch(() => cached);
+          const network = fetch(request)
+            .then((r) => {
+              if (r.ok) void cache.put(request, r.clone());
+              return r;
+            })
+            .catch(() => cached);
           return cached || network;
         })
       )
     );
     return;
   }
+
   if (request.method !== "GET" || url.origin !== self.location.origin || !isMasroofPath(url.pathname)) return;
 
-  if (request.mode === "navigate" || isBrandsJson(url.pathname)) {
+  if (isCodeOrConfig(url.pathname, request.mode)) {
     event.respondWith(
       fetch(request, { cache: "no-cache" })
         .then((response) => {
@@ -60,7 +88,11 @@ self.addEventListener("fetch", (event) => {
           }
           return response;
         })
-        .catch(() => caches.match(request).then((cached) => cached || (request.mode === "navigate" ? caches.match(BASE_PATH) : undefined)))
+        .catch(() =>
+          caches
+            .match(request)
+            .then((cached) => cached || caches.match(url.pathname) || (request.mode === "navigate" ? caches.match(BASE_PATH) : undefined))
+        )
     );
     return;
   }
