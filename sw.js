@@ -1,4 +1,4 @@
-const CACHE_NAME = "masroof-pwa-v49-official-logos";
+const CACHE_NAME = "masroof-pwa-v50-layout-fix";
 const BASE_PATH = new URL("./", self.location.href).pathname;
 const ROOT_FILES = new Set([
   BASE_PATH,
@@ -21,7 +21,7 @@ function isBrandsJson(pathname) {
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) =>
-      cache.addAll([BASE_PATH, BASE_PATH + "assets/egypt_merchants.json?v=brands-20261220-3"]).catch(() => cache.add(BASE_PATH))
+      cache.addAll([BASE_PATH, BASE_PATH + "assets/egypt_merchants.json?v=brands-20261220-4"]).catch(() => cache.add(BASE_PATH))
     )
   );
   self.skipWaiting();
@@ -52,7 +52,7 @@ self.addEventListener("fetch", (event) => {
 
   if (request.mode === "navigate" || isBrandsJson(url.pathname)) {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: "no-cache" })
         .then((response) => {
           if (response.ok) {
             const copy = response.clone();
