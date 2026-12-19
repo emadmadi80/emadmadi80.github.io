@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  var DB_URL = './assets/egypt_merchants.json?v=brands-20261220-3';
+  var DB_URL = './assets/egypt_merchants.json?v=brands-20261220-5';
   var db = null;
   var loading = false;
   var listeners = [];
