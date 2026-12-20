@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-19T23:04:50Z",
+  "timestamp": "2026-12-20T00:32:43Z",
   "total_brands": 412,
   "downloaded_count": 269,
   "failed_count": 143,
@@ -1606,7 +1606,7 @@
       "id": "iram_jewelry",
       "filename": "iram_jewelry.png",
       "ok": true,
-      "source": "official-site:http://iramjewelry.com/cdn/shop/files/10426215_994582390568017_6319878909555128921_n.jpg?v=1691577512"
+      "source": "cached-disk"
     },
     {
       "id": "jo_malone",
@@ -2164,7 +2164,7 @@
       "id": "paul",
       "filename": "paul.png",
       "ok": true,
-      "source": "wikipedia:Paul (bakery)"
+      "source": "cached-disk"
     },
     {
       "id": "peking",
