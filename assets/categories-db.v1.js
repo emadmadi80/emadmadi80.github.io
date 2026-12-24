@@ -550,7 +550,7 @@
   if (window.MasroofCategoriesDB) {
     window.MasroofCategoriesDB.applyOverrides = applyOverridesToExpenses;
     window.MasroofCategoriesDB.expFallbackKey = expFallbackKey;
-    window.MasroofCategoriesDB.uiVersion = '4.5-subcat-report-fix';
+    window.MasroofCategoriesDB.uiVersion = '4.6-subcat-modal-range';
   }
 
   try {
@@ -1512,58 +1512,80 @@
   /* 2) Toggle Reports between Main Category and Subcategory */
   function getActiveReportRange() {
     var tabs = document.querySelectorAll('.reports-page-section .range-tabs button');
-    var activeIdx = 2;
+    var activeIdx = -1;
+    var activeTxt = '';
     Array.prototype.forEach.call(tabs, function (b, idx) {
-      if (b.classList.contains('active')) activeIdx = idx;
+      if (b.classList.contains('active')) {
+        activeIdx = idx;
+        activeTxt = (b.textContent || '').trim().toLowerCase();
+      }
     });
 
     var now = new Date();
     var todayStr = ymd(now);
-    var from = todayStr, to = todayStr;
+    var from = '2000-01-01', to = '2099-12-31';
 
-    if (activeIdx === 0) {
+    if (/اليوم|today/.test(activeTxt)) {
       from = todayStr; to = todayStr;
-    } else if (activeIdx === 1) {
+    } else if (/أسبوع|اسبوع|week|7/.test(activeTxt)) {
       var w = new Date(now);
       w.setDate(w.getDate() - 6);
       from = ymd(w); to = todayStr;
-    } else if (activeIdx === 2) {
+    } else if (/شهر|month/.test(activeTxt)) {
       from = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-01';
-      to = todayStr;
-    } else if (activeIdx === 3) {
+      to = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-31';
+    } else if (/سنة|سنه|عام|year/.test(activeTxt)) {
       from = now.getFullYear() + '-01-01';
-      to = todayStr;
-    } else {
+      to = now.getFullYear() + '-12-31';
+    } else if (/مخصص|custom/.test(activeTxt)) {
       var inputs = document.querySelectorAll('.reports-page-section .custom-range-fields input[type="date"], .custom-range-fields input[type="date"]');
       if (inputs.length >= 2) {
         from = inputs[0].value || '2000-01-01';
         to = inputs[1].value || '2099-12-31';
       }
+    } else if (/الكل|all/.test(activeTxt)) {
+      from = '2000-01-01'; to = '2099-12-31';
+    } else {
+      /* Fallback if tab text didn't match: check custom date inputs, else current month */
+      var cInputs = document.querySelectorAll('.reports-page-section .custom-range-fields input[type="date"], .custom-range-fields input[type="date"]');
+      if (cInputs.length >= 2 && (cInputs[0].value || cInputs[1].value)) {
+        from = cInputs[0].value || '2000-01-01';
+        to = cInputs[1].value || '2099-12-31';
+      } else {
+        from = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-01';
+        to = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-31';
+      }
     }
-    return { idx: activeIdx, from: from, to: to };
+    return { idx: activeIdx, txt: activeTxt, from: from, to: to };
   }
 
   function openSubcatDetailsModal(entry, cur) {
-    var back = el('div', 'report-details-backdrop');
-    var box = el('section', 'panel report-details');
+    var back = el('div', 'report-details-backdrop masroof-subcat-modal-backdrop');
+    back.setAttribute('dir', isAr() ? 'rtl' : 'ltr');
+    var close = function () { back.remove(); };
+
+    var box = el('section', 'panel report-details masroof-subcat-modal');
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
     box.setAttribute('dir', isAr() ? 'rtl' : 'ltr');
     box.onclick = function (e) { e.stopPropagation(); };
 
-    var closeBtn = el('button', 'report-details-close', '✕');
-    closeBtn.type = 'button';
-    var close = function () { back.remove(); };
-    closeBtn.onclick = close;
-    box.appendChild(closeBtn);
-
-    var head = el('div', 'panel-title');
-    var hWrap = el('div');
-    hWrap.appendChild(el('div', 'section-kicker', entry.grpIcon + ' ' + entry.grpName));
+    var head = el('div', 'panel-title masroof-subcat-modal-head');
+    var hWrap = el('div', 'masroof-subcat-modal-title');
+    hWrap.appendChild(el('div', 'section-kicker', T('تفاصيل التصنيف الفرعي · ', 'Subcategory Details · ') + entry.grpIcon + ' ' + entry.grpName));
     hWrap.appendChild(el('h2', '', entry.subIcon + ' ' + entry.subName + ' · ' + fmt(entry.total) + ' ' + cur));
+
+    var topCloseBtn = el('button', 'masroof-subcat-top-close', '✕');
+    topCloseBtn.type = 'button';
+    topCloseBtn.setAttribute('aria-label', T('إغلاق', 'Close'));
+    topCloseBtn.onclick = close;
+
     head.appendChild(hWrap);
+    head.appendChild(topCloseBtn);
     box.appendChild(head);
 
-    var listEl = el('div', 'details-list');
-    entry.items.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }).forEach(function (it) {
+    var listEl = el('div', 'details-list masroof-subcat-details-list');
+    entry.items.slice().sort(function (a, b) { return (a.date || '') < (b.date || '') ? 1 : -1; }).forEach(function (it) {
       var row = el('div', 'detail-item');
       row.appendChild(el('span', '', it.date || ''));
       row.appendChild(el('b', '', [it.shopName, it.note].filter(Boolean).join(' · ') || '—'));
@@ -1574,7 +1596,13 @@
     });
     box.appendChild(listEl);
 
+    var redCloseBtn = el('button', 'masroof-subcat-red-close', '✕');
+    redCloseBtn.type = 'button';
+    redCloseBtn.setAttribute('aria-label', T('إغلاق', 'Close'));
+    redCloseBtn.onclick = function (e) { e.stopPropagation(); close(); };
+
     back.appendChild(box);
+    back.appendChild(redCloseBtn);
     back.onclick = close;
     document.body.appendChild(back);
   }
