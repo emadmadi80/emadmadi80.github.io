@@ -551,7 +551,7 @@
     window.MasroofCategoriesDB.applyOverrides = applyOverridesToExpenses;
     window.MasroofCategoriesDB.expFallbackKey = expFallbackKey;
     window.MasroofCategoriesDB.uiVersion = '4.8-auto-version';
-    window.MasroofCategoriesDB.appVersion = 'V2.26122469';
+    window.MasroofCategoriesDB.appVersion = 'V2.26122470';
   }
 
   try {
@@ -958,7 +958,7 @@
   function cleanOverviewAndShortcuts() {
     var db = DB();
     /* 0. Sync displayed app version in topbar & sidebar */
-    var targetVer = (db && db.appVersion) ? db.appVersion : 'V2.26122469';
+    var targetVer = (db && db.appVersion) ? db.appVersion : 'V2.26122470';
     var verEls = document.querySelectorAll('.app-version');
     Array.prototype.forEach.call(verEls, function (elVer) {
       if (elVer.textContent.trim() !== targetVer) elVer.textContent = targetVer;

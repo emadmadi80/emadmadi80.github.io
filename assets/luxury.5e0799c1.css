@@ -3312,3 +3312,11 @@ html:root[data-theme=dark] :is(#root, body) .masroof-report-mode-toggle .rmode-b
 .masroof-subcat-red-close:active {
   transform: scale(.94) !important;
 }
+
+/* ===== Reports Subcategory Sibling Panel v4.7 (zero React DOM interference) ===== */
+:is(#root, body) .report-panel.masroof-subcat-hidden {
+  display: none !important;
+}
+:is(#root, body) .reports-page-section > .masroof-report-mode-toggle {
+  margin: 0 !important;
+}
