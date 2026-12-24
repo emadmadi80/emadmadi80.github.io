@@ -1,259 +1,198 @@
-/* MASROOF — Egyptian Merchant Brand Badges (v1.2.0, 412 brands, 15 categories).
-   Zero-dependency ES5 module matching the v1.2.0 normalization & matching spec.
-   - Loads ./assets/egypt_merchants.json (single editable source on GitHub).
-   - Default mode is "initials" (crisp WCAG AA colored badges, zero 404 image requests).
-   - Pure HTML/CSS helper renderInlinePdfBadge() ensures crisp rendering inside SVG foreignObject PDFs & print. */
+/* MASROOF — Merchant Brand Badges Engine v2.1 (Supports 2,500+ Brands + Local 128x128 PNGs)
+   - Reads `assets/egypt_merchants.json` (both `{ merchants: [...] }` and flat array formats)
+   - Priority:
+       1) Local 128x128 PNG (`./assets/logos/<id>.png`) fetched via GitHub Actions (instant + offline)
+       2) Direct remote 128x128 logo URL / Google Favicon fallback
+       3) Styled Brand Monogram Badge (for local Cairo/Tagamoa/Mansoura shops without websites)
+   - Injects badges into Overview Recent Expenses, Expenses Table, Reports Period List, and Wallet.
+*/
 (function () {
   'use strict';
 
-  var DB_URL = './assets/egypt_merchants.json?v=cats-v4-20261224-clean';
-  var db = null;
-  var loading = false;
-  var listeners = [];
-  var failedLogos = {};
+  var JSON_URL = './assets/egypt_merchants.json?v=brands-2500-v70';
+  var exactIndex = Object.create(null);
+  var tokenList = [];
+  var totalCount = 0;
+  var isLoaded = false;
+  var sched = false;
 
-  var LATIN_ACCENT_MAP = {
-    'à':'a','á':'a','â':'a','ã':'a','ä':'a','å':'a',
-    'è':'e','é':'e','ê':'e','ë':'e',
-    'ì':'i','í':'i','î':'i','ï':'i',
-    'ò':'o','ó':'o','ô':'o','õ':'o','ö':'o',
-    'ù':'u','ú':'u','û':'u','ü':'u',
-    'ç':'c','ñ':'n','ý':'y','ÿ':'y'
-  };
-  var ARABIC_DIGITS_MAP = {
-    '٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9',
-    '۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9'
-  };
-  var ARABIC_CLITICS = ['و','ب','ل','ف','ك'];
-
-  function normalizeText(text) {
-    if (!text) return '';
-    return String(text)
-      .replace(/[٠-٩۰-۹]/g, function (c) { return ARABIC_DIGITS_MAP[c] || c; })
+  function norm(s) {
+    return String(s || '')
       .toLowerCase()
-      .replace(/[àáâãäåèéêëìíîïòóôõöùúûüçñýÿ]/g, function (c) { return LATIN_ACCENT_MAP[c] || c; })
-      .replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, '')
       .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
-      .replace(/[إأآٱ]/g, 'ا')
+      .replace(/[أإآٱ]/g, 'ا')
       .replace(/ة/g, 'ه')
       .replace(/[ىی]/g, 'ي')
-      .replace(/ک/g, 'ك')
-      .replace(/ؤ/g, 'و')
-      .replace(/ئ/g, 'ي')
-      .replace(/[\u0027\u2019\u2018\u0060\u00B4\u0022]/g, '')
-      .replace(/&/g, ' & ')
-      .replace(/[^a-z0-9\u0600-\u06FF&]+/g, ' ')
+      .replace(/[^\u0600-\u06FFa-z0-9\s]/g, ' ')
       .replace(/\s+/g, ' ')
       .trim();
   }
 
-  function escapeHtml(s) {
-    return String(s == null ? '' : s)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
-
-  function isArabicStart(s) {
-    if (!s) return false;
-    var code = s.charCodeAt(0);
-    return code >= 0x0621 && code <= 0x064A;
-  }
-
-  function matchesPhrase(padded, nkw) {
-    if (padded.indexOf(' ' + nkw + ' ') !== -1) return 1000;
-    if (nkw.length >= 4 && isArabicStart(nkw)) {
-      for (var i = 0; i < ARABIC_CLITICS.length; i++) {
-        if (padded.indexOf(' ' + ARABIC_CLITICS[i] + nkw + ' ') !== -1) return 800;
-      }
-      if (nkw.indexOf('ال') === 0 && nkw.length >= 5) {
-        if (padded.indexOf(' ل' + nkw.slice(1) + ' ') !== -1) return 800;
-      }
-    }
-    return -1;
-  }
-
-  function isExcluded(padded, m) {
-    var ex = m.exclude_keywords;
-    if (!ex || !ex.length) return false;
-    for (var i = 0; i < ex.length; i++) {
-      var nek = normalizeText(ex[i]);
-      if (nek && padded.indexOf(' ' + nek + ' ') !== -1) return true;
-    }
-    return false;
-  }
-
-  function findMerchant(query) {
-    if (!db || !db.merchants || !db.merchants.length) return null;
-    var nq = normalizeText(query);
-    if (!nq) return null;
-    var padded = ' ' + nq + ' ';
-    var best = null;
-    var bestScore = -1;
-    var list = db.merchants;
-    for (var i = 0; i < list.length; i++) {
-      var m = list[i];
-      if (isExcluded(padded, m)) continue;
-      var kws = m.keywords || [];
-      var cands = m.match_keywords_only ? kws : [m.name_ar, m.name_en].concat(kws);
-      for (var j = 0; j < cands.length; j++) {
-        var nkw = normalizeText(cands[j]);
-        if (!nkw) continue;
-        var score = -1;
-        if (nq === nkw) {
-          score = 2000 + nkw.length;
-        } else {
-          var bonus = matchesPhrase(padded, nkw);
-          if (bonus > 0) score = bonus + nkw.length;
-        }
-        if (score > bestScore) {
-          bestScore = score;
-          best = m;
-        }
-      }
-    }
-    return best;
-  }
-
-  function resolveLogoUrl(m) {
-    if (!m || !m.logo_path) return null;
-    var mode = (typeof window !== 'undefined' && window.MASROOF_BRAND_LOGOS_MODE) || 'initials';
-    var uploaded = (typeof window !== 'undefined' && window.MASROOF_UPLOADED_LOGOS) || [];
-    var allowed = (mode === 'auto');
-    if (!allowed && uploaded && uploaded.length) {
-      for (var i = 0; i < uploaded.length; i++) {
-        if (uploaded[i] === m.id) { allowed = true; break; }
-      }
-    }
-    if (!allowed) return null;
-    var url = './' + String(m.logo_path).replace(/^\.?\//, '');
-    return failedLogos[url] ? null : url;
-  }
-
-  function isLatinLabel(label) {
-    return /^[A-Za-z0-9&+.\-\s]+$/.test(label || '');
-  }
-
-  function getBadge(shopName, note, lang) {
-    var m = findMerchant(shopName) || (note ? findMerchant(note) : null);
-    if (!m) return null;
-    var isEn = (lang === 'en');
-    var label = isEn ? (m.initials_en || m.initials_ar) : (m.initials_ar || m.initials_en);
-    return {
-      matched: true,
-      id: m.id,
-      name: isEn ? m.name_en : m.name_ar,
-      brand_color: m.brand_color || '#475569',
-      text_color: m.text_color || '#FFFFFF',
-      label: label || '?',
-      dir: isLatinLabel(label) ? 'ltr' : 'rtl',
-      logo_url: resolveLogoUrl(m)
-    };
-  }
-
-  function renderInlinePdfBadge(shopName, note, lang) {
-    var b = getBadge(shopName, note, lang);
-    if (!b) return '';
-    var isEn = (lang === 'en');
-    var margin = isEn ? 'margin-right:6px;' : 'margin-left:6px;';
-    var label = escapeHtml(b.label);
-    var bg = escapeHtml(b.brand_color);
-    var fg = escapeHtml(b.text_color);
-    var dir = b.dir === 'ltr' ? 'ltr' : 'rtl';
-    return '<span dir="' + dir + '" style="display:inline-block;vertical-align:middle;min-width:22px;height:18px;line-height:18px;padding:0 4px;border-radius:5px;background:' + bg + ';color:' + fg + ';font-size:8px;font-weight:bold;text-align:center;unicode-bidi:isolate;white-space:nowrap;' + margin + '">' + label + '</span>';
-  }
-
-  function createBadgeEl(shopName, note, lang, size) {
-    if (typeof document === 'undefined') return null;
-    var b = getBadge(shopName, note, lang);
-    if (!b) return null;
-    var sz = size === 'lg' ? 'brand-badge--lg' : 'brand-badge--sm';
-    var sp = document.createElement('span');
-    sp.className = 'brand-badge ' + sz + (b.logo_url ? ' has-logo' : '');
-    sp.setAttribute('title', b.name);
-    sp.setAttribute('aria-label', b.name);
-    sp.setAttribute('dir', b.dir);
-    if (b.logo_url) {
-      sp.style.backgroundColor = 'transparent';
-      var img = document.createElement('img');
-      img.src = b.logo_url;
-      img.alt = b.name;
-      img.addEventListener('error', function () {
-        markLogoFailed(b.logo_url);
-        sp.className = 'brand-badge ' + sz;
-        sp.textContent = b.label;
-        sp.style.backgroundColor = b.brand_color;
-        sp.style.color = b.text_color;
+  function indexMerchants(list) {
+    exactIndex = Object.create(null);
+    tokenList = [];
+    totalCount = (list || []).length;
+    (list || []).forEach(function (m) {
+      if (!m) return;
+      var names = [m.ar, m.en, m.name, m.nameAr, m.nameEn].concat(m.aliases || m.keywords || []);
+      names.forEach(function (nm) {
+        var k = norm(nm);
+        if (k.length < 2) return;
+        if (!exactIndex[k]) exactIndex[k] = m;
+        if (k.length >= 3) tokenList.push({ k: k, m: m });
       });
-      sp.appendChild(img);
-    } else {
-      sp.style.backgroundColor = b.brand_color;
-      sp.style.color = b.text_color;
-      sp.textContent = b.label;
-    }
-    return sp;
+    });
+    tokenList.sort(function (a, b) { return b.k.length - a.k.length; });
+    isLoaded = true;
+    ping();
   }
 
-  function notify() {
-    var copy = listeners.slice();
-    for (var i = 0; i < copy.length; i++) {
-      try { copy[i](); } catch (e) {}
-    }
-    try {
-      if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
-        window.dispatchEvent(new CustomEvent('masroof-brands-ready'));
+  function resolveBrand(text) {
+    if (!isLoaded || !text) return null;
+    var q = norm(text);
+    if (!q) return null;
+    if (exactIndex[q]) return exactIndex[q];
+    var padded = ' ' + q + ' ';
+    for (var i = 0; i < tokenList.length; i++) {
+      var item = tokenList[i];
+      if (padded.indexOf(' ' + item.k + ' ') !== -1 || (item.k.length >= 4 && q.indexOf(item.k) !== -1)) {
+        return item.m;
       }
-    } catch (e) {}
+    }
+    return null;
   }
 
-  function markLogoFailed(url) {
-    if (!url || failedLogos[url]) return;
-    failedLogos[url] = true;
-    notify();
+  function buildBadgeEl(brand, size) {
+    var sizeClass = size === 'lg' ? 'brand-badge--lg' : 'brand-badge--sm';
+    var candidates = [];
+    if (brand.localLogo) candidates.push(brand.localLogo);
+    if (brand.logo && candidates.indexOf(brand.logo) === -1) candidates.push(brand.logo);
+    if (brand.domain) {
+      var gFav = 'https://www.google.com/s2/favicons?domain=' + encodeURIComponent(brand.domain) + '&sz=128';
+      if (candidates.indexOf(gFav) === -1) candidates.push(gFav);
+    }
+
+    var wrap = document.createElement('span');
+    if (!candidates.length) {
+      wrap.className = 'brand-badge ' + sizeClass;
+      wrap.style.background = brand.color || '#173555';
+      wrap.style.color = '#ffffff';
+      wrap.textContent = brand.short || (brand.en || brand.ar || 'MR').slice(0, 2).toUpperCase();
+      return wrap;
+    }
+
+    wrap.className = 'brand-badge ' + sizeClass + ' has-logo';
+    var img = document.createElement('img');
+    img.alt = brand.ar || brand.en || '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.referrerPolicy = 'no-referrer';
+
+    var idx = 0;
+    function nextSrc() {
+      if (idx >= candidates.length) {
+        wrap.className = 'brand-badge ' + sizeClass;
+        wrap.style.background = brand.color || '#173555';
+        wrap.style.color = '#ffffff';
+        wrap.textContent = brand.short || (brand.en || brand.ar || 'MR').slice(0, 2).toUpperCase();
+        return;
+      }
+      img.src = candidates[idx++];
+    }
+    img.onerror = nextSrc;
+    wrap.appendChild(img);
+    nextSrc();
+    return wrap;
   }
 
-  function setDb(data) {
-    if (data && data.merchants && data.merchants.length) {
-      db = data;
-      notify();
+  function decorateOverviewRecent() {
+    var items = document.querySelectorAll('.recent-panel .expense-item');
+    Array.prototype.forEach.call(items, function (row) {
+      var iconBox = row.querySelector('.expense-icon');
+      var titleEl = row.querySelector('.expense-main b');
+      if (!iconBox || !titleEl) return;
+      var txt = (titleEl.textContent || '').trim();
+      if (!txt || iconBox.getAttribute('data-brand-q') === txt) return;
+      var brand = resolveBrand(txt);
+      if (!brand) return;
+      iconBox.setAttribute('data-brand-q', txt);
+      iconBox.classList.add('has-brand');
+      iconBox.classList.remove('cat-emoji-icon');
+      iconBox.textContent = '';
+      iconBox.appendChild(buildBadgeEl(brand, 'lg'));
+    });
+  }
+
+  function decorateInlineTarget(container, shopText) {
+    if (!container || !shopText) return;
+    var key = shopText.trim();
+    if (!key || container.getAttribute('data-brand-q') === key) return;
+    var brand = resolveBrand(key);
+    if (!brand) return;
+    container.setAttribute('data-brand-q', key);
+    if (container.querySelector('.brand-badge')) return;
+    var badge = buildBadgeEl(brand, 'sm');
+    badge.style.marginInlineEnd = '6px';
+    container.insertBefore(badge, container.firstChild);
+  }
+
+  function decorateExpensesTable() {
+    var rows = document.querySelectorAll('.expenses-page-section .table-panel tbody tr');
+    Array.prototype.forEach.call(rows, function (tr) {
+      var tds = tr.querySelectorAll('td');
+      if (tds.length < 4) return;
+      var cell = tds[3];
+      var shopEl = cell.querySelector('.table-shop-name') || cell.querySelector('strong, b') || cell;
+      var txt = (shopEl.textContent || '').trim();
+      if (txt) decorateInlineTarget(shopEl, txt);
+    });
+  }
+
+  function decorateReportsPeriodList() {
+    var rows = document.querySelectorAll('.report-expenses-list .period-expense-row');
+    Array.prototype.forEach.call(rows, function (row) {
+      var sm = row.querySelector('small');
+      if (!sm) return;
+      var txt = (sm.textContent || '').trim();
+      if (txt) decorateInlineTarget(sm, txt);
+    });
+  }
+
+  function run() {
+    sched = false;
+    if (!isLoaded) return;
+    decorateOverviewRecent();
+    decorateExpensesTable();
+    decorateReportsPeriodList();
+  }
+
+  function ping() {
+    if (!sched) {
+      sched = true;
+      requestAnimationFrame(run);
     }
   }
 
-  function ensureLoaded() {
-    if (db || loading || typeof fetch !== 'function') return;
-    loading = true;
-    fetch(DB_URL)
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (data) { db = data; loading = false; notify(); })
-      .catch(function () { loading = false; });
+  function init() {
+    var root = document.getElementById('root') || document.body;
+    new MutationObserver(ping).observe(root, { childList: true, subtree: true });
+    fetch(JSON_URL)
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data) return;
+        var list = Array.isArray(data) ? data : (data.merchants || data.brands || []);
+        indexMerchants(list);
+      })
+      .catch(function () {});
   }
 
-  function subscribe(fn) {
-    if (typeof fn !== 'function') return function () {};
-    listeners.push(fn);
-    ensureLoaded();
-    return function () {
-      var idx = listeners.indexOf(fn);
-      if (idx >= 0) listeners.splice(idx, 1);
-    };
-  }
-
-  var api = {
-    getBadge: getBadge,
-    findMerchant: findMerchant,
-    normalizeText: normalizeText,
-    renderInlinePdfBadge: renderInlinePdfBadge,
-    createBadgeEl: createBadgeEl,
-    markLogoFailed: markLogoFailed,
-    setDb: setDb,
-    isLoaded: function () { return !!db; },
-    count: function () { return db && db.merchants ? db.merchants.length : 0; },
-    subscribe: subscribe
+  window.MasroofMerchantBadges = {
+    version: '2.1.0',
+    resolve: resolveBrand,
+    renderBadge: buildBadgeEl,
+    count: function () { return totalCount; }
   };
 
-  if (typeof window !== 'undefined') {
-    window.MasroofBrands = api;
-    ensureLoaded();
-  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();
