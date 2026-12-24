@@ -1,0 +1,61 @@
+name: Process Raw Screenshots to 128x128 Logos (AI)
+
+on:
+  workflow_dispatch:
+    inputs:
+      local_input_dir:
+        description: "Optional local path on self-hosted runner (leave empty to use repo raw_logos/)"
+        required: false
+        default: ""
+      runner_mode:
+        description: "Runner type: github-hosted or self-hosted"
+        required: false
+        default: "github-hosted"
+  push:
+    paths:
+      - "raw_logos/**"
+
+jobs:
+  build-logos:
+    runs-on: ${{ github.event.inputs.runner_mode == 'self-hosted' && fromJSON('["self-hosted","linux"]') || 'ubuntu-latest' }}
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies (Pillow, NumPy, rembg AI)
+        run: |
+          python -m pip install --upgrade pip
+          pip install pillow numpy
+          pip install --no-deps rembg onnxruntime || true
+
+      - name: Run AI logo processor (128x128 transparent PNG)
+        run: |
+          INPUT_DIR="${{ github.event.inputs.local_input_dir }}"
+          if [ -z "$INPUT_DIR" ]; then
+            INPUT_DIR="raw_logos"
+          fi
+          python scripts/process_raw_logos_ai.py --input-dir "$INPUT_DIR" --output-dir assets/logos --size 128
+
+      - name: Upload processed logos artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: masroof-logos-128
+          path: assets/logos/*.png
+
+      - name: Commit generated logos back to repository
+        if: github.event.inputs.local_input_dir == ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add assets/logos/*.png || true
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(logos): generate 128x128 transparent logos via AI"
+            git push
+          fi
