@@ -550,8 +550,8 @@
   if (window.MasroofCategoriesDB) {
     window.MasroofCategoriesDB.applyOverrides = applyOverridesToExpenses;
     window.MasroofCategoriesDB.expFallbackKey = expFallbackKey;
-    window.MasroofCategoriesDB.uiVersion = '4.8-auto-version';
-    window.MasroofCategoriesDB.appVersion = 'V2.26122470';
+    window.MasroofCategoriesDB.uiVersion = '5.3-polish-batch';
+    window.MasroofCategoriesDB.appVersion = 'V2.26122575';
   }
 
   try {
@@ -561,11 +561,44 @@
     }
   } catch (e) {}
 
+  function stripSubcatFromNote(noteText, subObj) {
+    var s = String(noteText || '').trim();
+    if (!s) return '';
+    if (subObj) {
+      var names = [subObj.ar, subObj.en].filter(Boolean);
+      var ic = subObj.icon || '';
+      names.forEach(function (nm) {
+        var escNm = nm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        var escIc = ic ? ic.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') : '';
+        if (escIc) {
+          s = s.replace(new RegExp('(?:^|[·•\-]\s*)' + escIc + '\s*' + escNm + '(?:\s*[·•\-]|$)', 'gi'), ' ');
+        }
+        s = s.replace(new RegExp('(?:^|[·•\-]\s*)' + escNm + '(?:\s*[·•\-]|$)', 'gi'), ' ');
+      });
+    }
+    s = s.replace(/^[\s·•\-]+|[\s·•\-]+$/g, '').replace(/\s*[·•]\s*[·•]\s*/g, ' · ').replace(/\s+/g, ' ').trim();
+    return s;
+  }
+
+  if (window.MasroofCategoriesDB) {
+    window.MasroofCategoriesDB.stripSubcatFromNote = stripSubcatFromNote;
+  }
+
   try {
     var origSetItem = Storage.prototype.setItem;
     Storage.prototype.setItem = function (key, value) {
       if (key === 'masroof-expenses-v1' && typeof value === 'string') {
         try {
+          var prevIds = Object.create(null);
+          try {
+            var prevArr = JSON.parse(localStorage.getItem('masroof-expenses-v1') || '[]');
+            if (Array.isArray(prevArr)) {
+              for (var pi = 0; pi < prevArr.length; pi++) {
+                if (prevArr[pi] && prevArr[pi].id) prevIds[prevArr[pi].id] = true;
+              }
+            }
+          } catch (ePrev) {}
+
           var arr = JSON.parse(value);
           if (Array.isArray(arr) && arr.length) {
             var modified = false;
@@ -575,9 +608,23 @@
                 var sub = DB() && DB().getSubcategory(selectedSubId);
                 if (sub) {
                   latest.subcategory = selectedSubId;
-                  var subLabel = isAr() ? sub.ar : sub.en;
-                  if (!latest.note) latest.note = sub.icon + ' ' + subLabel;
                   selectedSubId = '';
+                  modified = true;
+                }
+              }
+            }
+            /* Cap newly extracted receipt/image notes to 25 chars & strip duplicated subcategory prefix */
+            for (var ni = 0; ni < arr.length; ni++) {
+              var it = arr[ni];
+              if (!it || !it.id || prevIds[it.id]) continue;
+              var isReceipt = (it.source === 'receipt' || it.source === 'image' || it.source === 'ocr' ||
+                !!it.receiptImage || (Array.isArray(it.receiptImages) && it.receiptImages.length > 0));
+              if (isReceipt && typeof it.note === 'string' && it.note.trim()) {
+                var subObj = (it.subcategory && DB() && DB().getSubcategory) ? DB().getSubcategory(it.subcategory) : null;
+                var cleaned = stripSubcatFromNote(it.note, subObj);
+                if (cleaned.length > 25) cleaned = cleaned.slice(0, 25).trim();
+                if (cleaned !== it.note) {
+                  it.note = cleaned;
                   modified = true;
                 }
               }
@@ -958,7 +1005,7 @@
   function cleanOverviewAndShortcuts() {
     var db = DB();
     /* 0. Sync displayed app version in topbar & sidebar */
-    var targetVer = (db && db.appVersion) ? db.appVersion : 'V2.26122470';
+    var targetVer = (db && db.appVersion) ? db.appVersion : 'V2.26122575';
     var verEls = document.querySelectorAll('.app-version');
     Array.prototype.forEach.call(verEls, function (elVer) {
       if (elVer.textContent.trim() !== targetVer) elVer.textContent = targetVer;
@@ -978,9 +1025,21 @@
       }
     }
 
-    /* 2. Overview: hide Tip of the Day & remove "قل: GM 42" from voice button */
+    /* 2. Overview: hide Tip of the Day, hide "المبلغ / Amount" label, & remove "قل: GM 42" from voice button */
     var tip = document.querySelector('.tip-card');
     if (tip) tip.style.setProperty('display', 'none', 'important');
+
+    var amtLabels = document.querySelectorAll('.amount-field label');
+    Array.prototype.forEach.call(amtLabels, function (lb) {
+      lb.style.setProperty('display', 'none', 'important');
+    });
+    var amtWrap = document.querySelector('.amount-input-wrap');
+    if (amtWrap && amtWrap.previousElementSibling) {
+      var prevTxt = (amtWrap.previousElementSibling.textContent || '').trim();
+      if (/^(المبلغ|amount)$/i.test(prevTxt)) {
+        amtWrap.previousElementSibling.style.setProperty('display', 'none', 'important');
+      }
+    }
 
     var voiceBtns = document.querySelectorAll('.capture-row > button.capture-button');
     Array.prototype.forEach.call(voiceBtns, function (btn) {
@@ -1483,6 +1542,17 @@
 
       catCell.textContent = '';
       catCell.appendChild(wrap);
+
+      /* Clean duplicated subcategory label from Shop/Notes column */
+      if (meta.sub && tds[3] && db.stripSubcatFromNote) {
+        var noteEl = tds[3].querySelector('.table-note');
+        if (noteEl && noteEl.textContent) {
+          var cleanedNote = db.stripSubcatFromNote(noteEl.textContent, meta.sub);
+          if (cleanedNote !== noteEl.textContent.trim()) {
+            noteEl.textContent = cleanedNote;
+          }
+        }
+      }
     });
 
     var repRows = document.querySelectorAll('.report-expenses-list .period-expense-row');
@@ -1618,6 +1688,293 @@
     document.body.appendChild(back);
   }
 
+
+  /* ---------------- Export Helpers: Excel (UTF-8 BOM CSV) & PDF (Luxury Print-to-PDF) ---------------- */
+  function loadPayMethodLabels() {
+    var names = {
+      cash: { ar: 'نقد', en: 'Cash' },
+      card: { ar: 'بطاقة', en: 'Card' },
+      wallet: { ar: 'محفظة', en: 'Wallet' }
+    };
+    try {
+      var n = JSON.parse(localStorage.getItem('masroof-payment-method-names-v1') || 'null');
+      if (n && typeof n === 'object') names = Object.assign(names, n);
+    } catch (e) {}
+    return names;
+  }
+
+  function getPayLabel(id) {
+    var names = loadPayMethodLabels();
+    var nm = names[id] || {};
+    return isAr() ? (nm.ar || nm.en || id || '—') : (nm.en || nm.ar || id || '—');
+  }
+
+  function csvCell(v) {
+    var s = String(v == null ? '' : v).replace(/\r?\n/g, ' ');
+    if (/[",\t;]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  function downloadCsv(filename, headers, rows) {
+    var lines = [headers.map(csvCell).join(',')];
+    rows.forEach(function (r) {
+      lines.push(r.map(csvCell).join(','));
+    });
+    var csvContent = '\uFEFF' + lines.join('\r\n');
+    var blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      try { a.remove(); } catch (e) {}
+      try { URL.revokeObjectURL(url); } catch (e) {}
+    }, 1500);
+  }
+
+  function escHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function openPrintPdf(opts) {
+    var ar = isAr();
+    var dir = ar ? 'rtl' : 'ltr';
+    var thHtml = opts.headers.map(function (h) { return '<th>' + escHtml(h) + '</th>'; }).join('');
+    var trHtml = opts.rows.map(function (r, idx) {
+      var isTotal = (opts.hasTotalRow && idx === opts.rows.length - 1);
+      return '<tr' + (isTotal ? ' class="total-row"' : '') + '>' +
+        r.map(function (c) { return '<td>' + escHtml(c) + '</td>'; }).join('') +
+        '</tr>';
+    }).join('');
+
+    var html = '<!doctype html><html lang="' + (ar ? 'ar' : 'en') + '" dir="' + dir + '"><head>' +
+      '<meta charset="UTF-8" />' +
+      '<meta name="viewport" content="width=device-width, initial-scale=1.0" />' +
+      '<title>' + escHtml(opts.title) + '</title>' +
+      '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" />' +
+      '<style>' +
+        'body{font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,sans-serif;margin:0;padding:20px;background:#f7f9fb;color:#12273d;direction:' + dir + ';}' +
+        '.toolbar{display:flex;gap:8px;justify-content:flex-end;margin-bottom:14px;}' +
+        '.toolbar button{padding:8px 16px;border-radius:8px;border:1px solid #b08d57;background:#0d2036;color:#fff;font:600 13px inherit;cursor:pointer;}' +
+        '.toolbar button.sec{background:#fff;color:#12273d;border-color:#cdd5df;}' +
+        '.sheet{max-width:960px;margin:0 auto;background:#fff;border:1px solid #e1e6ed;border-radius:14px;padding:20px;}' +
+        '.hdr{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #b08d57;padding-bottom:12px;margin-bottom:14px;gap:12px;flex-wrap:wrap;}' +
+        '.hdr h1{margin:0;font-size:20px;color:#0d2036;}' +
+        '.hdr p{margin:4px 0 0;font-size:12px;color:#5a6b7d;}' +
+        '.kpi{background:#0d2036;color:#fff;padding:10px 16px;border-radius:10px;text-align:center;}' +
+        '.kpi small{display:block;font-size:10px;color:#dcc491;}' +
+        '.kpi strong{font-size:18px;}' +
+        'table{width:100%;border-collapse:collapse;font-size:12px;}' +
+        'th{background:#0d2036;color:#fff;padding:9px 8px;text-align:start;font-weight:700;}' +
+        'td{padding:8px;border-bottom:1px solid #e1e6ed;vertical-align:middle;}' +
+        'tbody tr:nth-child(even){background:#f7f9fb;}' +
+        'tr.total-row td{background:#f7f1e2 !important;font-weight:700;color:#0d2036;border-top:2px solid #b08d57;}' +
+        '@media print{body{background:#fff;padding:0;}.toolbar{display:none !important;}.sheet{border:0;padding:0;box-shadow:none;}}' +
+      '</style></head><body>' +
+      '<div class="toolbar">' +
+        '<button type="button" onclick="window.print()">' + escHtml(T('🖨️ حفظ كـ PDF / طباعة', '🖨️ Save as PDF / Print')) + '</button>' +
+        '<button type="button" class="sec" onclick="window.close()">' + escHtml(T('إغلاق', 'Close')) + '</button>' +
+      '</div>' +
+      '<div class="sheet">' +
+        '<div class="hdr">' +
+          '<div><h1>' + escHtml(opts.title) + '</h1><p>' + escHtml(opts.subtitle) + '</p></div>' +
+          '<div class="kpi"><small>' + escHtml(T('الإجمالي', 'Total')) + '</small><strong>' + escHtml(opts.totalText) + '</strong></div>' +
+        '</div>' +
+        '<table><thead><tr>' + thHtml + '</tr></thead><tbody>' + trHtml + '</tbody></table>' +
+      '</div>' +
+      '<script>window.addEventListener("load",function(){setTimeout(function(){try{window.print();}catch(e){}},350);});<\/script>' +
+      '</body></html>';
+
+    var win = null;
+    try { win = window.open('', '_blank'); } catch (e) {}
+    if (win && win.document) {
+      win.document.open();
+      win.document.write(html);
+      win.document.close();
+      return;
+    }
+    /* Fallback: hidden iframe print if popup blocked */
+    var ifr = document.createElement('iframe');
+    ifr.style.position = 'fixed';
+    ifr.style.right = '0';
+    ifr.style.bottom = '0';
+    ifr.style.width = '0';
+    ifr.style.height = '0';
+    ifr.style.border = '0';
+    document.body.appendChild(ifr);
+    var idoc = ifr.contentDocument || ifr.contentWindow.document;
+    idoc.open();
+    idoc.write(html);
+    idoc.close();
+    setTimeout(function () {
+      try { ifr.contentWindow.focus(); ifr.contentWindow.print(); } catch (e) {}
+      setTimeout(function () { try { ifr.remove(); } catch (e) {} }, 3000);
+    }, 450);
+  }
+
+  function exportSubcategoryReport(format, sorted, grandTotal, cur, range) {
+    if (!sorted || !sorted.length) return;
+    var periodStr = range.from + ' → ' + range.to;
+    var headers = isAr()
+      ? ['التصنيف الفرعي', 'التصنيف الأساسي', 'الإجمالي', 'العملة', 'النسبة %', 'عدد العمليات']
+      : ['Subcategory', 'Main Category', 'Total', 'Currency', 'Share %', 'Entries'];
+
+    var totalCount = 0;
+    var rows = sorted.map(function (entry) {
+      totalCount += entry.count;
+      var pct = grandTotal > 0 ? Math.round((entry.total / grandTotal) * 1000) / 10 : 0;
+      return [
+        entry.subName,
+        entry.grpName,
+        fmt(entry.total),
+        cur,
+        pct + '%',
+        entry.count
+      ];
+    });
+    rows.push([
+      T('الإجمالي الكلي', 'Grand Total'),
+      '',
+      fmt(grandTotal),
+      cur,
+      '100%',
+      totalCount
+    ]);
+
+    if (format === 'excel') {
+      downloadCsv('masroof-subcategories-' + range.from + '_to_' + range.to + '.csv', headers, rows);
+    } else {
+      openPrintPdf({
+        title: T('تقرير المصروفات حسب التصنيف الفرعي', 'Expenses Report by Subcategory'),
+        subtitle: T('الفترة: ', 'Period: ') + periodStr + ' · ' + totalCount + T(' عملية', ' entries'),
+        totalText: fmt(grandTotal) + ' ' + cur,
+        headers: headers,
+        rows: rows,
+        hasTotalRow: true
+      });
+    }
+  }
+
+  function exportDetailedExpensesReport(format, expenses, cur, range) {
+    if (!expenses || !expenses.length) return;
+    var periodStr = range.from + ' → ' + range.to;
+    var headers = isAr()
+      ? ['التاريخ', 'الوقت', 'التصنيف الأساسي', 'التصنيف الفرعي', 'اسم المتجر', 'الملاحظات', 'المبلغ', 'العملة', 'وسيلة الدفع']
+      : ['Date', 'Time', 'Main Category', 'Subcategory', 'Shop', 'Notes', 'Amount', 'Currency', 'Payment Method'];
+
+    var sortedExp = expenses.slice().sort(function (a, b) {
+      var da = (a.date || '') + ' ' + (a.time || '');
+      var db2 = (b.date || '') + ' ' + (b.time || '');
+      return da < db2 ? 1 : (da > db2 ? -1 : 0);
+    });
+
+    var grandTotal = 0;
+    var db = DB();
+    var rows = sortedExp.map(function (it) {
+      var amt = +it.amount || 0;
+      grandTotal += amt;
+      var meta = getItemMeta(it);
+      var gName = (meta && meta.grp) ? (isAr() ? meta.grp.ar : meta.grp.en) : (it.category || '—');
+      var sName = (meta && meta.sub) ? (isAr() ? meta.sub.ar : meta.sub.en) : '—';
+      var cleanNote = (it.note && meta && meta.sub && db && db.stripSubcatFromNote)
+        ? db.stripSubcatFromNote(it.note, meta.sub)
+        : (it.note || '');
+      return [
+        it.date || '',
+        it.time || '',
+        gName,
+        sName,
+        it.shopName || '',
+        cleanNote,
+        fmt(amt),
+        cur,
+        getPayLabel(it.paymentMethod)
+      ];
+    });
+    rows.push([
+      T('الإجمالي الكلي', 'Grand Total'),
+      '', '', '', '',
+      sortedExp.length + T(' عملية', ' entries'),
+      fmt(grandTotal),
+      cur,
+      ''
+    ]);
+
+    if (format === 'excel') {
+      downloadCsv('masroof-expenses-detailed-' + range.from + '_to_' + range.to + '.csv', headers, rows);
+    } else {
+      openPrintPdf({
+        title: T('تقرير المصروفات بالتفصيل', 'Detailed Expenses Report'),
+        subtitle: T('الفترة: ', 'Period: ') + periodStr + ' · ' + sortedExp.length + T(' عملية', ' entries'),
+        totalText: fmt(grandTotal) + ' ' + cur,
+        headers: headers,
+        rows: rows,
+        hasTotalRow: true
+      });
+    }
+  }
+
+  function buildExportButtonsBar(onExcel, onPdf, extraClass) {
+    var acts = el('div', 'report-export-actions' + (extraClass ? ' ' + extraClass : ''));
+    var bXls = el('button', 'report-export-button', T('📊 Excel', '📊 Excel'));
+    bXls.type = 'button';
+    bXls.onclick = function (e) { e.stopPropagation(); onExcel(); };
+
+    var bPdf = el('button', 'report-export-button', T('📄 PDF', '📄 PDF'));
+    bPdf.type = 'button';
+    bPdf.onclick = function (e) { e.stopPropagation(); onPdf(); };
+
+    acts.appendChild(bXls);
+    acts.appendChild(bPdf);
+    return acts;
+  }
+
+  function enhanceDetailedExpensesExport(sec, range) {
+    var detList = sec.querySelector('.report-expenses-list');
+    if (!detList) return;
+    var detPanel = detList.closest('.panel') || detList.parentNode;
+    if (!detPanel) return;
+
+    var curEl = sec.querySelector('.report-total em');
+    var cur = curEl ? curEl.textContent.trim() : T('ج.م', 'EGP');
+    var lang = isAr() ? 'ar' : 'en';
+    var stateKey = lang + '|' + range.idx + '|' + range.from + '|' + range.to;
+
+    var existingBar = detPanel.querySelector('.masroof-det-export-actions');
+    if (existingBar && existingBar.getAttribute('data-state') === stateKey) return;
+    if (existingBar) existingBar.remove();
+
+    var bar = buildExportButtonsBar(
+      function () {
+        var r = getActiveReportRange();
+        var exps = loadExpenses().filter(function (it) { return it && it.date && it.date >= r.from && it.date <= r.to; });
+        if (!exps.length) { alert(T('لا توجد مصروفات في هذه الفترة للتصدير.', 'No expenses in this period to export.')); return; }
+        exportDetailedExpensesReport('excel', exps, cur, r);
+      },
+      function () {
+        var r = getActiveReportRange();
+        var exps = loadExpenses().filter(function (it) { return it && it.date && it.date >= r.from && it.date <= r.to; });
+        if (!exps.length) { alert(T('لا توجد مصروفات في هذه الفترة للتصدير.', 'No expenses in this period to export.')); return; }
+        exportDetailedExpensesReport('pdf', exps, cur, r);
+      },
+      'masroof-det-export-actions'
+    );
+    bar.setAttribute('data-state', stateKey);
+
+    var titleEl = detPanel.querySelector('.panel-title');
+    if (titleEl) {
+      titleEl.appendChild(bar);
+    } else {
+      detPanel.insertBefore(bar, detList);
+    }
+  }
+
   function enhanceReportsView() {
     var sec = document.querySelector('.reports-page-section');
     if (!sec || !DB()) return;
@@ -1662,6 +2019,8 @@
         reportPanel.parentNode.appendChild(subPanel);
       }
     }
+
+    enhanceDetailedExpensesExport(sec, range);
 
     if (reportMode === 'main') {
       reportPanel.classList.remove('masroof-subcat-hidden');
@@ -1731,6 +2090,12 @@
     var sorted = Object.keys(groupsMap).map(function (k) { return groupsMap[k]; })
       .sort(function (a, b) { return b.total - a.total; });
 
+    pTitle.appendChild(buildExportButtonsBar(
+      function () { exportSubcategoryReport('excel', sorted, grandTotal, cur, range); },
+      function () { exportSubcategoryReport('pdf', sorted, grandTotal, cur, range); },
+      'masroof-subcat-export-actions'
+    ));
+
     sorted.forEach(function (entry) {
       var pct = grandTotal > 0 ? Math.round((entry.total / grandTotal) * 1000) / 10 : 0;
       var row = el('div', 'report-row');
@@ -1791,6 +2156,161 @@
     ping();
   }
 
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+
+/* MASROOF — Batch Polish Engine v5.3 (Notes 2, 3, 5, 6, 7, 9) */
+(function () {
+  'use strict';
+
+  function isAr() {
+    var shell = document.querySelector('.app-shell');
+    if (shell) {
+      if (shell.classList.contains('is-english')) return false;
+      if (shell.classList.contains('is-arabic')) return true;
+    }
+    return (document.documentElement.getAttribute('lang') || 'ar') !== 'en';
+  }
+  function T(a, e) { return isAr() ? a : e; }
+  function DB() { return window.MasroofCategoriesDB; }
+
+  /* Note 2: Replace topbar & sidebar brand-mark / avatar squares with transparent deep-navy Masroof logo */
+  function applyBrandLogo() {
+    var marks = document.querySelectorAll('.brand-mark, .topbar .avatar');
+    Array.prototype.forEach.call(marks, function (m) {
+      if (m.querySelector('img.masroof-custom-logo-img')) return;
+      var img = document.createElement('img');
+      img.src = './masroof-logo-navy.png?v=brands-2500-v75';
+      img.alt = 'Masroof';
+      img.className = 'masroof-custom-logo-img';
+      img.onerror = function () {
+        if (img.getAttribute('data-fb')) return;
+        img.setAttribute('data-fb', '1');
+        img.src = './masroof-icon-192.png';
+      };
+      m.textContent = '';
+      m.appendChild(img);
+    });
+  }
+
+  /* Note 3: Replace legacy short codes (FD, TR, etc.) in Recharts SVG axis/labels with category emoji */
+  function replaceChartCodesWithEmoji() {
+    var db = DB();
+    if (!db) return;
+    var charts = document.querySelectorAll('.reports-page-section .recharts-wrapper');
+    Array.prototype.forEach.call(charts, function (wrap) {
+      var texts = wrap.querySelectorAll('text, tspan');
+      Array.prototype.forEach.call(texts, function (t) {
+        var raw = (t.textContent || '').trim();
+        if (!raw || !/^[A-Z]{1,4}$/.test(raw)) return;
+        var emoji = db.getIcon(raw);
+        if (emoji && emoji !== raw) {
+          t.textContent = emoji;
+          t.setAttribute('font-size', '14');
+        }
+      });
+    });
+  }
+
+  /* Note 5: Trend comparison — integer amounts only (no decimals) */
+  function formatComparisonIntegers() {
+    var rows = document.querySelectorAll('.reports-page-section .comparison-row strong');
+    Array.prototype.forEach.call(rows, function (st) {
+      if (st.getAttribute('data-int-done') === '1') return;
+      var txt = st.textContent || '';
+      var m = txt.match(/([0-9,]+)\.[0-9]+/);
+      if (m) {
+        st.textContent = txt.replace(m[0], m[1]);
+        st.setAttribute('data-int-done', '1');
+      }
+    });
+  }
+
+  /* Note 6: Data Safety storage usage progress bar above the 3 summary boxes */
+  function enhanceStorageMeter() {
+    var stats = document.querySelector('.more-page-section .safety-stats');
+    if (!stats || !stats.parentNode) return;
+    if (stats.parentNode.querySelector('.masroof-storage-meter-wrap')) return;
+
+    var usedBytes = 0;
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i) || '';
+        var v = localStorage.getItem(k) || '';
+        usedBytes += (k.length + v.length) * 2;
+      }
+    } catch (e) {}
+    var quotaBytes = 5 * 1024 * 1024; // 5 MB typical localStorage budget
+    var pct = Math.min(100, Math.max(1, Math.round((usedBytes / quotaBytes) * 1000) / 10));
+    var kb = Math.round(usedBytes / 1024);
+
+    var wrap = document.createElement('div');
+    wrap.className = 'masroof-storage-meter-wrap';
+
+    var head = document.createElement('div');
+    head.className = 'masroof-storage-meter-head';
+    var lbl = document.createElement('span');
+    lbl.textContent = T('استهلاك التخزين المحلي', 'Local Storage Usage');
+    var val = document.createElement('b');
+    val.textContent = pct + '% (' + kb + ' KB / 5 MB)';
+    head.appendChild(lbl);
+    head.appendChild(val);
+
+    var bar = document.createElement('div');
+    bar.className = 'masroof-storage-meter-bar';
+    var fill = document.createElement('div');
+    fill.className = 'masroof-storage-meter-fill';
+    fill.style.width = pct + '%';
+    bar.appendChild(fill);
+
+    wrap.appendChild(head);
+    wrap.appendChild(bar);
+    stats.parentNode.insertBefore(wrap, stats);
+  }
+
+  /* Note 7: Unify local backup card title to "بيانات النسخة المحلية" */
+  function unifyBackupCardTitle() {
+    var grid = document.querySelector('.more-page-section .backup-grid');
+    if (!grid) return;
+    if (!grid.querySelector('.masroof-backup-unified-title')) {
+      var h = document.createElement('div');
+      h.className = 'masroof-backup-unified-title';
+      h.textContent = '💾 ' + T('بيانات النسخة المحلية', 'Local Backup Data');
+      grid.insertBefore(h, grid.firstChild);
+    }
+    var heads = grid.querySelectorAll('.backup-card-head');
+    Array.prototype.forEach.call(heads, function (hd, idx) {
+      if (idx > 0) hd.style.setProperty('display', 'none', 'important');
+      else {
+        var h2 = hd.querySelector('h2');
+        if (h2) h2.textContent = T('بيانات النسخة المحلية', 'Local Backup Data');
+      }
+    });
+  }
+
+  var sched = false;
+  function run() {
+    sched = false;
+    applyBrandLogo();
+    replaceChartCodesWithEmoji();
+    formatComparisonIntegers();
+    enhanceStorageMeter();
+    unifyBackupCardTitle();
+  }
+  function ping() {
+    if (!sched) {
+      sched = true;
+      requestAnimationFrame(run);
+    }
+  }
+
+  function init() {
+    var root = document.getElementById('root') || document.body;
+    new MutationObserver(ping).observe(root, { childList: true, subtree: true });
+    ping();
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();

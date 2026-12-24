@@ -3320,3 +3320,169 @@ html:root[data-theme=dark] :is(#root, body) .masroof-report-mode-toggle .rmode-b
 :is(#root, body) .reports-page-section > .masroof-report-mode-toggle {
   margin: 0 !important;
 }
+
+/* ===== Quick-Add Compact Amount v5.2: Hide "المبلغ / Amount" label & pull input right under heading ===== */
+html body #root .app-shell .amount-field label,
+html body #root .app-shell .amount-field > label,
+html body #root .app-shell .add-panel .amount-field label {
+  display: none !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+html body #root .app-shell .overview-grid .panel:has(.amount-field) .panel-title,
+html body #root .app-shell .add-panel .panel-title {
+  margin-bottom: 4px !important;
+}
+html body #root .app-shell .amount-field {
+  gap: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 8px !important;
+}
+
+/* ===== Batch Polish v5.3 (Notes 1..9) ===== */
+
+/* Note 1: Category pills - keep each word intact on 1 line, wrap only between words */
+:is(#root, body) .category-pill,
+:is(#root, body) .overview-grid .category-pill {
+  flex-direction: row !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-height: 40px !important;
+  padding: 5px 8px !important;
+}
+:is(#root, body) .category-pill span {
+  display: block !important;
+  white-space: normal !important;
+  word-break: keep-all !important;
+  overflow-wrap: normal !important;
+  hyphens: none !important;
+  line-height: 1.25 !important;
+  font-size: 10.5px !important;
+}
+
+/* Note 2: Topbar & sidebar brand marks use transparent deep-navy Masroof logo */
+:is(#root, body) .brand-mark,
+html:root[data-theme=dark] :is(#root, body) .brand-mark,
+:is(#root, body) .avatar,
+html:root[data-theme=dark] :is(#root, body) .avatar {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+:is(#root, body) .brand-mark i,
+:is(#root, body) .brand-mark span {
+  display: none !important;
+}
+:is(#root, body) .masroof-custom-logo-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  display: block !important;
+  border-radius: 9px !important;
+}
+html:root[data-theme=dark] :is(#root, body) .masroof-custom-logo-img {
+  filter: drop-shadow(0 0 1px rgba(220, 196, 145, 0.7)) brightness(1.18) !important;
+}
+
+/* Note 4: Expenses table Amount column font +12% without overflow/overlap */
+:is(#root, body) .expenses-page-section .table-panel td:nth-child(3) {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  padding-inline: 5px !important;
+  white-space: nowrap !important;
+}
+
+/* Note 5: Trend comparison - integer amounts, keep ج.م on same line */
+:is(#root, body) .comparison-row > strong,
+:is(#root, body) .comparison-row > strong:nth-of-type(1),
+:is(#root, body) .comparison-row > strong:nth-of-type(2) {
+  white-space: nowrap !important;
+  font-variant-numeric: tabular-nums !important;
+  font-size: 10.5px !important;
+}
+:is(#root, body) .comparison-row em {
+  white-space: nowrap !important;
+  margin-inline-start: 2px !important;
+}
+
+/* Note 6: Data Safety storage usage progress bar */
+:is(#root, body) .masroof-storage-meter-wrap {
+  margin: 10px 0 12px !important;
+  display: grid !important;
+  gap: 5px !important;
+}
+:is(#root, body) .masroof-storage-meter-head {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  color: var(--ink-soft) !important;
+}
+:is(#root, body) .masroof-storage-meter-head b {
+  color: var(--gold-ink) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+:is(#root, body) .masroof-storage-meter-bar {
+  width: 100% !important;
+  height: 7px !important;
+  border-radius: 99px !important;
+  background: var(--line) !important;
+  overflow: hidden !important;
+}
+:is(#root, body) .masroof-storage-meter-fill {
+  height: 100% !important;
+  border-radius: 99px !important;
+  background: linear-gradient(90deg, var(--navy-3), var(--gold)) !important;
+  transition: width .25s ease !important;
+}
+
+/* Note 7: Local backup unified card header */
+:is(#root, body) .masroof-backup-unified-title {
+  grid-column: 1 / -1 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 0 0 4px !important;
+  padding-bottom: 8px !important;
+  border-bottom: 1px solid var(--line) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: var(--ink) !important;
+}
+
+/* Note 8: Month card currency spacing */
+:is(#root, body) .summary-grid .summary-card.month-card > strong,
+:is(#root, body) .summary-grid .summary-card.month-card .month-total-value {
+  gap: 12px !important;
+}
+:is(#root, body) .summary-grid .summary-card.month-card > strong em,
+:is(#root, body) .summary-grid .summary-card.month-card .month-total-currency {
+  margin-inline-start: 6px !important;
+}
+
+/* Note 9: Subcategory details modal matches Main Category modal (top-left close + floating red close + visible header) */
+.masroof-subcat-modal-backdrop {
+  justify-content: flex-start !important;
+  padding-top: max(58px, env(safe-area-inset-top, 58px)) !important;
+  padding-bottom: 88px !important;
+}
+.masroof-subcat-modal {
+  max-height: calc(100dvh - 154px) !important;
+}
+.masroof-subcat-modal-head {
+  flex-direction: row-reverse !important;
+  align-items: center !important;
+}
+.masroof-subcat-red-close {
+  position: fixed !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
+  z-index: 2147480005 !important;
+}
