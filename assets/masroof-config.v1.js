@@ -10,5 +10,5 @@ window.MASROOF_VOICE_API = "";
    - "initials" (default): crisp brand-colored initials (WCAG AA contrast), zero 404 image requests.
    - "auto": tries ./assets/logos/<id>.png and automatically falls back to initials if missing.
    - Or list only uploaded logo IDs in MASROOF_UPLOADED_LOGOS (e.g. ["carrefour","starbucks"]) for zero 404s. */
-window.MASROOF_BRAND_LOGOS_MODE = "initials";
+window.MASROOF_BRAND_LOGOS_MODE = "auto";
 window.MASROOF_UPLOADED_LOGOS = [];
