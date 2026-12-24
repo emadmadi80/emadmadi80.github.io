@@ -1,0 +1,936 @@
+/* MASROOF — Categories & Subcategories Database v4.0 (15 Groups / 55 Subcategories)
+   - 1 Income Group (3 Subcategories)
+   - 13 Expense Groups (48 Subcategories)
+   - 1 Transfers Group (4 Subcategories)
+   - Persistent custom tree in localStorage ("masroof-categories-tree-v2")
+   - Smart v4 Migration: updates masroof-categories-v1 AND intelligently re-classifies
+     existing expenses into Main Group + Subcategory (using merchant names, keywords, and legacy fallback).
+*/
+(function () {
+  'use strict';
+
+  var TREE_KEY = 'masroof-categories-tree-v2';
+  var MIG_KEY = 'masroof-legacy-cats-migrated-v4';
+
+  var DEFAULT_EXPENSE_GROUPS = [
+    {
+      code: 'HS', ar: 'السكن', en: 'Housing', icon: '🏠', color: '#2b6cb0',
+      subcategories: [
+        { id: 'mortgage', ar: 'قرض عقاري', en: 'Mortgage', icon: '📄', kw: ['قرض عقاري', 'تمويل عقاري', 'قسط شقة', 'قسط بيت', 'قسط عقار', 'كوست السخنة', 'كوست سخنة', 'coast sokhna', 'mortgage'] },
+        { id: 'rent', ar: 'إيجار منزل', en: 'Home Rent', icon: '🏠', kw: ['ايجار', 'إيجار', 'ايجار شقة', 'ايجار منزل', 'ايجار بيت', 'rent'] },
+        { id: 'home_services', ar: 'خدمات منزلية', en: 'Home Services', icon: '🪴', kw: ['خدمات منزلية', 'نظافة', 'شغالة', 'بواب', 'حارس', 'أمن', 'كمبوند', 'وديعة صيانة', 'home service', 'cleaning'] },
+        { id: 'home_maint', ar: 'صيانة منزلية', en: 'Home Maintenance', icon: '🔧', kw: ['صيانة منزلية', 'سباك', 'كهربائي', 'نجار', 'نقاش', 'تصليح', 'صيانة تكييف', 'صيانة غسالة', 'صيانة ثلاجة', 'maintenance', 'plumber'] }
+      ]
+    },
+    {
+      code: 'BL', ar: 'الفواتير والخدمات', en: 'Bills & Utilities', icon: '⚡', color: '#d97706',
+      subcategories: [
+        { id: 'internet', ar: 'إنترنت', en: 'Internet', icon: '📶', kw: ['انترنت', 'إنترنت', 'نت', 'واي فاي', 'راوتر', 'باقة نت', 'internet', 'wifi', 'dsl', 'adsl', 'we internet'] },
+        { id: 'digital_services', ar: 'خدمات رقمية', en: 'Digital Services', icon: '💻', kw: ['خدمات رقمية', 'اشتراك', 'تطبيق', 'اي كلاود', 'جوجل وان', 'شات جي بي تي', 'icloud', 'google one', 'chatgpt', 'subscription', 'app store', 'google play'] },
+        { id: 'gas', ar: 'غاز', en: 'Gas', icon: '🔥', kw: ['غاز', 'فاتورة غاز', 'بتروتريد', 'شحن غاز', 'انبوبة', 'petrotrade', 'gas bill'] },
+        { id: 'elec_water', ar: 'كهرباء وماء', en: 'Electricity & Water', icon: '⚡', kw: ['كهرباء', 'كهربا', 'نور', 'شحن كهرباء', 'كارت كهرباء', 'ماء', 'مياه', 'ميه', 'فاتورة مياه', 'electricity', 'water bill'] },
+        { id: 'mobile_bill', ar: 'فاتورة الموبايل', en: 'Mobile Bill', icon: '📱', kw: ['فاتورة الموبايل', 'فاتورة موبايل', 'رصيد', 'شحن رصيد', 'باقة موبايل', 'فودافون', 'اورنج', 'اتصالات', 'وي', 'فوري', 'vodafone', 'orange', 'etisalat', 'fawry', 'mobile bill'] }
+      ]
+    },
+    {
+      code: 'TR', ar: 'المواصلات', en: 'Transport', icon: '🚕', color: '#0284c7',
+      subcategories: [
+        { id: 'car_wash', ar: 'غسيل سيارة', en: 'Car Wash', icon: '🚿', kw: ['غسيل سيارة', 'غسيل عربية', 'مغسلة', 'car wash'] },
+        { id: 'car_maint', ar: 'صيانة سيارة', en: 'Car Maintenance', icon: '🛠️', kw: ['صيانة سيارة', 'صيانة عربية', 'ميكانيكي', 'تغيير زيت', 'كاوتش', 'بطارية عربية', 'قطع غيار', 'توكيل', 'car maintenance', 'oil change'] },
+        { id: 'rides', ar: 'توصيل مشاوير', en: 'Rides & Commute', icon: '🚕', kw: ['توصيل مشاوير', 'مشوار', 'اوبر', 'أوبر', 'كريم', 'ان درايف', 'ديدي', 'تاكسي', 'مترو', 'مواصلات', 'اتوبيس', 'سويفل', 'جو باص', 'بلو باص', 'uber', 'careem', 'indrive', 'didi', 'taxi', 'metro', 'swvl', 'go bus', 'blue bus'] },
+        { id: 'fuel', ar: 'وقود', en: 'Fuel', icon: '⛽', kw: ['وقود', 'بنزين', 'تفويل', 'سولار', 'بنزينة', 'توتال', 'موبيل', 'شل', 'وطنية', 'تشيل اوت', 'شيل اوت', 'طاقة', 'مصر للبترول', 'ماستر جاس', 'اولا انرجي', 'fuel', 'gasoline', 'petrol', 'total', 'mobil', 'shell', 'chillout', 'wataniya', 'taqa'] }
+      ]
+    },
+    {
+      code: 'HC', ar: 'الصحة والعناية', en: 'Health & Care', icon: '💊', color: '#0d9488',
+      subcategories: [
+        { id: 'optics', ar: 'بصريات', en: 'Optics', icon: '👓', kw: ['بصريات', 'نظارة', 'نضارة', 'عدسات', 'مغربي', 'بركة', 'جولي', 'optics', 'glasses', 'magrabi', 'baraka'] },
+        { id: 'salon', ar: 'صالون', en: 'Salon', icon: '💇', kw: ['صالون', 'حلاق', 'كوافير', 'حلاقة', 'قص شعر', 'عناية', 'سبا', 'salon', 'barber', 'haircut', 'spa'] },
+        { id: 'gym', ar: 'نادي', en: 'Gym & Club', icon: '💪', kw: ['نادي', 'جيم', 'اشتراك جيم', 'وادي دجلة', 'جولدز جيم', 'مدينتي', 'الرحاب', 'رياضة', 'سمارت جيم', 'اجنايت', 'باور هاوس', 'كيرفز', 'gym', 'fitness', 'club', 'golds gym', 'la7', 'wadi degla'] },
+        { id: 'pharmacy', ar: 'صيدلية', en: 'Pharmacy', icon: '💊', kw: ['صيدلية', 'صيدليات', 'دواء', 'دوا', 'علاج', 'العزبي', 'سيف', 'صيدليات مصر', 'رشدي', '19011', 'الطرشوبي', 'دلمار', 'فودة', 'سالي', 'pharmacy', 'medicine', 'ezaby', 'seif'] },
+        { id: 'hospitals', ar: 'مستشفيات وعيادات', en: 'Hospitals & Clinics', icon: '🏥', kw: ['مستشفى', 'مستشفيات', 'عيادة', 'عيادات', 'دكتور', 'طبيب', 'كشف', 'تحاليل', 'معمل', 'أشعة', 'اسنان', 'أسنان', 'hospital', 'clinic', 'doctor', 'lab', 'dentist'] }
+      ]
+    },
+    {
+      code: 'ED', ar: 'التعليم', en: 'Education', icon: '🏫', color: '#4f46e5',
+      subcategories: [
+        { id: 'school_fees', ar: 'رسوم المدارس', en: 'School Fees', icon: '🏫', kw: ['رسوم المدارس', 'مدرسة', 'مدارس', 'جامعة', 'حضانة', 'مصاريف مدرسة', 'دروس', 'درس خصوصي', 'كتب مدرسية', 'school', 'tuition', 'university', 'nursery'] },
+        { id: 'courses', ar: 'شهادات ودورات', en: 'Courses & Certificates', icon: '📜', kw: ['شهادات ودورات', 'كورس', 'كورسات', 'دورة', 'دورات', 'شهادة', 'تدريب', 'امتحان', 'course', 'udemy', 'coursera', 'certificate', 'training'] }
+      ]
+    },
+    {
+      code: 'GF', ar: 'الهدايا والتبرعات', en: 'Gifts & Charity', icon: '🎁', color: '#db2777',
+      subcategories: [
+        { id: 'charity', ar: 'صدقة', en: 'Charity', icon: '🤲', kw: ['صدقة', 'تبرع', 'تبرعات', 'زكاة', 'مصر الخير', 'رسالة', 'بهية', '57357', 'مجدي يعقوب', 'charity', 'donation', 'zakat'] },
+        { id: 'gifts', ar: 'هدايا', en: 'Gifts', icon: '🎁', kw: ['هدايا', 'هدية', 'عيد ميلاد', 'ورد', 'بوكيه', 'نقوط', 'عيدية', 'gift', 'present', 'flowers'] }
+      ]
+    },
+    {
+      code: 'FD', ar: 'الطعام', en: 'Food & Dining', icon: '🍽️', color: '#ea580c',
+      subcategories: [
+        { id: 'delivery_apps', ar: 'تطبيقات التوصيل', en: 'Delivery Apps', icon: '🛵', kw: ['تطبيقات التوصيل', 'توصيل طعام', 'دليفري', 'طلبات', 'بريدفاست', 'بريد فاست', 'رابيت', 'انستاشوب', 'المنيوز', 'مرسول', 'talabat', 'breadfast', 'rabbit', 'instashop', 'elmenus', 'mrsool', 'delivery'] },
+        { id: 'cafes', ar: 'مقاهي', en: 'Cafes', icon: '☕', kw: ['مقاهي', 'مقهى', 'كافيه', 'قهوة', 'كوفي', 'شاي', 'نسكافيه', 'ستاربكس', 'كوستا', 'سيلانترو', 'بينوز', 'دانكن', 'كاريبو', 'اسبريسو لاب', 'براون نوز', 'سكند كب', 'بوتري كافيه', 'هاريس كافيه', 'اوفيو', 'جلوريا جينز', 'مادو', 'cafe', 'coffee', 'starbucks', 'costa', 'cilantro', 'dunkin', 'caribou', 'tbs', 'paul'] },
+        { id: 'restaurants', ar: 'مطاعم', en: 'Restaurants', icon: '🍽️', kw: ['مطاعم', 'مطعم', 'اكل', 'أكل', 'غدا', 'غداء', 'عشا', 'عشاء', 'فطار', 'وجبة', 'سوشي', 'برجر', 'بيتزا', 'شاورما', 'كشري', 'مشويات', 'فرايد تشيكن', 'ماكدونالدز', 'كنتاكي', 'برجر كينج', 'بيتزا هت', 'دومينوز', 'بابا جونز', 'هارديز', 'كوك دور', 'مؤمن', 'بافلو برجر', 'بازوكا', 'هارت اتاك', 'كنساس', 'جاد', 'الشبراوي', 'التحرير', 'ابو طارق', 'ابو شقرة', 'صبحي كابر', 'البرنس', 'الدهان', 'حضرموت', 'كرم الشام', 'انس الدمشقي', 'ابو مازن', 'وهمي', 'بوتشرز', 'ويليز', 'هولمز', 'زوبا', 'تشيليز', 'سبكترا', 'كريف', 'موري سوشي', 'صب واي', 'تكساس تشيكن', 'فرايديز', 'بوسفور', 'سيد حنفي', 'زاكس', 'كاتسو', 'restaurant', 'sushi', 'katsu', 'burger', 'pizza', 'mcdonalds', 'kfc', 'dining', 'food'] },
+        { id: 'hypermarket', ar: 'هايبر ماركت', en: 'Hypermarket & Groceries', icon: '🛒', kw: ['هايبر ماركت', 'سوبر ماركت', 'سوبرماركت', 'بقالة', 'خضار', 'خضراوات', 'فاكهة', 'فواكه', 'مقاضي', 'كارفور', 'هايبر وان', 'سعودي', 'سبينيس', 'مترو ماركت', 'خير زمان', 'كازيون', 'بيم', 'فتح الله', 'اوسكار', 'جورميه', 'فريش فود', 'الفا ماركت', 'سيركل كيه', 'اون ذا ران', 'سامي سلامة', 'نجمة هليوبوليس', 'نجمة هليوبلس', 'منافذ امان', 'ابو عوف', 'لولو', 'اولاد رجب', 'الفرجاني', 'رويال هاوس', 'بيت الجملة', 'جملة ماركت', 'المحلاوي', 'وش الخير', 'الحسيني', 'hypermarket', 'supermarket', 'grocery', 'groceries', 'carrefour', 'spinneys', 'seoudi', 'kazyon', 'bim', 'fathalla', 'gourmet'] },
+        { id: 'meat_poultry', ar: 'توصيل لحوم و دواجن', en: 'Meat & Poultry', icon: '🍗', kw: ['توصيل لحوم', 'لحوم', 'لحمة', 'جزار', 'جزارة', 'دواجن', 'فراخ', 'سمك', 'أسماك', 'كبدة', 'meat', 'poultry', 'chicken', 'butcher', 'seafood'] },
+        { id: 'sweets', ar: 'حلويات', en: 'Sweets & Bakery', icon: '🍰', kw: ['حلويات', 'حلوى', 'حلواني', 'مخبز', 'فرن', 'عيش', 'تورتة', 'جاتوه', 'ايس كريم', 'العبد', 'تسيباس', 'تبسس', 'ايتوال', 'لابوار', 'مونجيني', 'نولا', 'ب لبن', 'بلبن', 'قويدر', 'المالكي', 'تورتينا', 'سالي سوكريه', 'دوكس', 'كريسبي كريم', 'سينابون', 'سدرا', 'كوبر ميلت', 'سيموندس', 'الخباز', 'ديب ان ديب', 'باسكن روبنز', 'كولد ستون', 'دولاتو', 'باتشي', 'جوديفا', 'بينك بيري', 'هاجن داز', 'sweets', 'dessert', 'bakery', 'cake', 'ice cream', 'cinnabon', 'blaban'] }
+      ]
+    },
+    {
+      code: 'SH', ar: 'التسوق', en: 'Shopping', icon: '🛍️', color: '#7c3aed',
+      subcategories: [
+        { id: 'store', ar: 'متجر', en: 'General Store', icon: '🛍️', kw: ['متجر', 'تسوق', 'مول', 'امازون', 'أمازون', 'نون', 'جوميا', 'مينيسو', 'موموسو', 'التوحيد والنور', 'كوكو اند اس', 'مكتبة', 'قرطاسية', 'سمير وعلي', 'بكير', 'فيرجن', 'amazon', 'noon', 'jumia', 'miniso', 'shopping', 'store'] },
+        { id: 'furniture', ar: 'أثاث', en: 'Furniture & Home', icon: '🛋️', kw: ['أثاث', 'اثاث', 'مفروشات', 'سجاد', 'ديكور', 'ايكيا', 'هوم سنتر', 'هوم بوكس', 'قباني', 'النساجون', 'زارا هوم', 'يسك', 'اريكا', 'هاب للاثاث', 'شطا', 'ikea', 'home centre', 'furniture', 'kabbani', 'zara home'] },
+        { id: 'clothing', ar: 'ملابس', en: 'Clothing & Shoes', icon: '👕', kw: ['ملابس', 'هدوم', 'لبس', 'أحذية', 'جزمة', 'شنطة', 'زارا', 'اتش اند ام', 'وايكيكي', 'ديفاكتو', 'ماكس فاشون', 'نايكي', 'اديداس', 'بوما', 'ريبوك', 'اندر ارمر', 'سكيتشرز', 'نيو بالانس', 'كونفرس', 'فانز', 'ديكاتلون', 'تاون تيم', 'كونكريت', 'موباكو', 'رافين', 'قطونيل', 'دايس', 'شي ان', 'بيرشكا', 'بول اند بير', 'ستراديفاريوس', 'ماسيمو دوتي', 'اويشو', 'ليفتيز', 'امريكان ايجل', 'مانجو', 'ماركس اند سبنسر', 'سنتربوينت', 'سبلاش', 'بيبي شوب', 'مذركير', 'كارترز', 'كوتون', 'تومي', 'كالفن كلاين', 'لاكوست', 'جيس', 'ليفايز', 'تمبرلاند', 'الدو', 'تشارلز اند كيث', 'كلاركس', 'كروكس', 'zara', 'h&m', 'lc waikiki', 'defacto', 'nike', 'adidas', 'shein', 'clothing', 'shoes'] },
+        { id: 'beauty', ar: 'تجميل و عطور', en: 'Beauty & Perfumes', icon: '💄', kw: ['تجميل', 'عطور', 'برفان', 'عطر', 'مكياج', 'ميك اب', 'بشرة', 'شعر', 'باث اند بودي', 'ذا بودي شوب', 'ماك كوزمتكس', 'كيكو ميلانو', 'مزايا', 'فيسز', 'فورتشن', 'انجلوت', 'فلورمار', 'نيكس', 'لوكسيتان', 'ريتوالز', 'ايف روشيه', 'جو مالون', 'سورس بيوتي', 'العربية للعود', 'القرشي', 'ماء الذهب', 'beauty', 'perfume', 'cosmetics', 'makeup', 'bath & body'] },
+        { id: 'jewelry', ar: 'مجوهرات و إكسسوارات', en: 'Jewelry & Accessories', icon: '💍', kw: ['مجوهرات', 'إكسسوارات', 'اكسسوارات', 'ساعة', 'ساعات', 'خاتم', 'باندورا', 'سواروفسكي', 'لازوردي', 'مس ال', 'داماس', 'ايرام', 'سواتش', 'كاسيو', 'عزام للساعات', 'كليرز', 'اكسيسورايز', 'jewelry', 'accessories', 'watch', 'pandora', 'swarovski'] },
+        { id: 'electronics', ar: 'إلكترونيات', en: 'Electronics', icon: '🔌', kw: ['إلكترونيات', 'الكترونيات', 'موبايل', 'هاتف', 'لابتوب', 'كمبيوتر', 'شاحن', 'سماعة', 'أجهزة كهربائية', 'بي تك', 'العربي جروب', 'تو بي', 'رنين', 'راية', 'دبي فون', 'تريدلاين', 'سويتش بلس', 'سامسونج', 'شاومي', 'هواوي', 'اوبو', 'دريم 2000', 'راديوشاك', 'موبايل شوب', 'سيجما كمبيوتر', 'فريش', 'electronics', 'b.tech', '2b', 'raneen', 'samsung', 'apple', 'xiaomi'] }
+      ]
+    },
+    {
+      code: 'TV', ar: 'السفر', en: 'Travel', icon: '✈️', color: '#0369a1',
+      subcategories: [
+        { id: 'flight', ar: 'تذكرة طيران', en: 'Flight Ticket', icon: '✈️', kw: ['تذكرة طيران', 'طيران', 'تذكرة سفر', 'سفر', 'مطار', 'مصر للطيران', 'flight', 'airline', 'egyptair', 'ticket', 'travel'] },
+        { id: 'lodging', ar: 'مسكن', en: 'Hotel & Lodging', icon: '🏨', kw: ['مسكن', 'فندق', 'حجز فندق', 'شاليه', 'منتجع', 'مصيف', 'ساحل', 'hotel', 'resort', 'booking', 'airbnb', 'stay'] }
+      ]
+    },
+    {
+      code: 'EN', ar: 'الترفيه', en: 'Entertainment', icon: '🎬', color: '#9333ea',
+      subcategories: [
+        { id: 'cinema', ar: 'سينما', en: 'Cinema', icon: '🎬', kw: ['سينما', 'فيلم', 'تذكرة سينما', 'فوكس سينما', 'رينيسانس', 'بوينت 90', 'جالاكسي', 'cinema', 'movie', 'vox'] },
+        { id: 'streaming', ar: 'خدمات البث', en: 'Streaming', icon: '📺', kw: ['خدمات البث', 'نتفليكس', 'شاهد', 'واتش ات', 'سبوتيفاي', 'انغامي', 'يوتيوب بريميوم', 'netflix', 'shahid', 'watch it', 'spotify', 'anghami', 'disney', 'youtube'] },
+        { id: 'events', ar: 'فعاليات', en: 'Events & Parks', icon: '🎪', kw: ['فعاليات', 'حفلة', 'مسرح', 'ملاهي', 'ماجيك بلانت', 'كيدزانيا', 'باونس', 'بيلي بيز', 'جرافيتي كود', 'هامليز', 'خروجة', 'فسحة', 'event', 'concert', 'magic planet', 'kidzania'] },
+        { id: 'gaming', ar: 'قيمنق', en: 'Gaming', icon: '🎮', kw: ['قيمنق', 'العاب', 'ألعاب', 'بلايستيشن', 'اكس بوكس', 'ستيم', 'ببجي', 'gaming', 'playstation', 'psn', 'xbox', 'steam', 'games'] },
+        { id: 'hobbies', ar: 'هوايات', en: 'Hobbies', icon: '🎨', kw: ['هوايات', 'رسم', 'كتب', 'رواية', 'تصوير', 'موسيقى', 'ديوان', 'مكتبة الف', 'الشروق', 'hobby', 'books', 'art', 'music'] }
+      ]
+    },
+    {
+      code: 'IN', ar: 'الاستثمار', en: 'Investment', icon: '📈', color: '#15803d',
+      subcategories: [
+        { id: 'precious_metals', ar: 'المعادن الثمينة', en: 'Precious Metals', icon: '🏅', kw: ['المعادن الثمينة', 'ذهب', 'دهب', 'سبيكة', 'جنيه ذهب', 'فضة', 'بي تي سي للذهب', 'gold', 'silver', 'btc gold'] },
+        { id: 'stocks', ar: 'أسهم', en: 'Stocks', icon: '📈', kw: ['أسهم', 'اسهم', 'بورصة', 'ثاندر', 'تداول', 'stocks', 'thndr', 'egx'] },
+        { id: 'funds', ar: 'صناديق استثمار', en: 'Investment Funds', icon: '💹', kw: ['صناديق استثمار', 'صندوق استثمار', 'شهادة استثمار', 'وديعة', 'mutual fund', 'investment fund'] },
+        { id: 'gamaya', ar: 'صرف جمعية', en: 'Savings Circle', icon: '🤝', kw: ['صرف جمعية', 'جمعية', 'قسط جمعية', 'ماني فيلوز', 'moneyfellows', 'gamaya'] },
+        { id: 'crypto', ar: 'عملات رقمية', en: 'Crypto', icon: '🪙', kw: ['عملات رقمية', 'بيتكوين', 'كريبتو', 'بينانس', 'usdt', 'crypto', 'bitcoin', 'binance'] }
+      ]
+    },
+    {
+      code: 'GV', ar: 'الحكومة', en: 'Government', icon: '🏛️', color: '#475569',
+      subcategories: [
+        { id: 'gov_fees', ar: 'رسوم حكومية', en: 'Government Fees', icon: '🏛️', kw: ['رسوم حكومية', 'مرور', 'مخالفة', 'مخالفات', 'رخصة', 'جواز سفر', 'بطاقة', 'شهر عقاري', 'ضرائب', 'تأمينات', 'حكومة', 'فوري حكومي', 'government', 'tax', 'traffic', 'passport', 'license'] }
+      ]
+    },
+    {
+      code: 'MX', ar: 'أخرى', en: 'Other', icon: '❓', color: '#64748b',
+      subcategories: [
+        { id: 'uncategorized', ar: 'غير مصنف', en: 'Uncategorized', icon: '❓', kw: ['غير مصنف', 'أخرى', 'اخرى', 'متنوع', 'نثريات', 'other', 'misc', 'uncategorized'] }
+      ]
+    }
+  ];
+
+  var DEFAULT_WALLET_INCOME = [
+    { id: 'other_income', ar: 'عوائد أخرى', en: 'Other Returns', icon: '💰' },
+    { id: 'cashback', ar: 'كاش باك', en: 'Cashback', icon: '💵' },
+    { id: 'salary', ar: 'الراتب الأساسي', en: 'Basic Salary', icon: '💼' }
+  ];
+
+  var DEFAULT_WALLET_TRANSFERS = [
+    { id: 'cash_withdrawal', ar: 'سحب نقدي', en: 'Cash Withdrawal', icon: '💵', kind: 'withdraw' },
+    { id: 'own_transfer', ar: 'تحويل بين حساباتي', en: 'Between My Accounts', icon: '🔄', kind: 'transfer' },
+    { id: 'transfer_others', ar: 'تحويل للآخرين', en: 'Transfer to Others', icon: '📤', kind: 'transfer' },
+    { id: 'other_transfers', ar: 'تحويلات أخرى', en: 'Other Transfers', icon: '🔀', kind: 'transfer' }
+  ];
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+  function loadTree() {
+    try {
+      var raw = localStorage.getItem(TREE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.expenses) && parsed.expenses.length) return parsed;
+      }
+    } catch (e) {}
+    return {
+      v: 4,
+      income: clone(DEFAULT_WALLET_INCOME),
+      expenses: clone(DEFAULT_EXPENSE_GROUPS),
+      transfers: clone(DEFAULT_WALLET_TRANSFERS)
+    };
+  }
+
+  var tree = loadTree();
+  var byCode = {};
+  var subById = {};
+  var flatRules = [];
+
+  function norm(s) {
+    return String(s || '')
+      .toLowerCase()
+      .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+      .replace(/[أإآٱ]/g, 'ا')
+      .replace(/ة/g, 'ه')
+      .replace(/[ىی]/g, 'ي')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function rebuildIndexes() {
+    byCode = {};
+    subById = {};
+    flatRules = [];
+    (tree.expenses || []).forEach(function (g) {
+      byCode[g.code] = g;
+      flatRules.push({ term: norm(g.ar), code: g.code, subId: '', subAr: '', subEn: '', icon: g.icon, prio: 1 });
+      flatRules.push({ term: norm(g.en), code: g.code, subId: '', subAr: '', subEn: '', icon: g.icon, prio: 1 });
+      (g.subcategories || []).forEach(function (sub) {
+        subById[sub.id] = { groupCode: g.code, sub: sub };
+        flatRules.push({ term: norm(sub.ar), code: g.code, subId: sub.id, subAr: sub.ar, subEn: sub.en, icon: sub.icon, prio: 2 });
+        flatRules.push({ term: norm(sub.en), code: g.code, subId: sub.id, subAr: sub.ar, subEn: sub.en, icon: sub.icon, prio: 2 });
+        (sub.kw || []).forEach(function (kw) {
+          flatRules.push({ term: norm(kw), code: g.code, subId: sub.id, subAr: sub.ar, subEn: sub.en, icon: sub.icon, prio: 3 });
+        });
+      });
+    });
+    flatRules = flatRules.filter(function (r) { return r.term.length >= 2; });
+    flatRules.sort(function (a, b) { return b.term.length - a.term.length || a.prio - b.prio; });
+  }
+
+  rebuildIndexes();
+
+  function syncAppCategoriesStorage() {
+    try {
+      if (typeof localStorage === 'undefined') return;
+      var flat = (tree.expenses || []).map(function (g) {
+        return { code: g.code, ar: g.ar, en: g.en, icon: g.icon, color: g.color };
+      });
+      localStorage.setItem('masroof-categories-v1', JSON.stringify(flat));
+      var rawOrd = localStorage.getItem('masroof-category-order-v1');
+      if (rawOrd && rawOrd.indexOf('DELETED_') !== -1) {
+        localStorage.setItem('masroof-category-order-v1', JSON.stringify(flat.map(function (g) { return g.code; })));
+      }
+    } catch (e) {}
+  }
+
+  function saveTree(nextTree) {
+    tree = nextTree || tree;
+    rebuildIndexes();
+    try {
+      localStorage.setItem(TREE_KEY, JSON.stringify(tree));
+      syncAppCategoriesStorage();
+      document.dispatchEvent(new CustomEvent('masroof-categories-updated'));
+    } catch (e) {}
+  }
+
+  var LEGACY_CODE_MAP = {
+    GR: { code: 'FD', sub: 'hypermarket' },
+    HM: { code: 'FD', sub: 'hypermarket' },
+    FR: { code: 'FD', sub: 'restaurants' },
+    FD: { code: 'FD', sub: '' },
+    MD: { code: 'FD', sub: 'meat_poultry' },
+    SW: { code: 'FD', sub: 'sweets' },
+    CO: { code: 'FD', sub: 'cafes' },
+    CS: { code: 'FD', sub: 'cafes' },
+    G:  { code: 'FD', sub: 'hypermarket' },
+    C:  { code: 'FD', sub: 'cafes' },
+    S:  { code: 'FD', sub: 'sweets' },
+    IE: { code: 'BL', sub: 'elec_water' },
+    GW: { code: 'BL', sub: 'gas' },
+    IT: { code: 'BL', sub: 'internet' },
+    IG: { code: 'BL', sub: 'gas' },
+    IW: { code: 'BL', sub: 'elec_water' },
+    IM: { code: 'BL', sub: 'mobile_bill' },
+    EI: { code: 'BL', sub: 'elec_water' },
+    TI: { code: 'BL', sub: 'internet' },
+    CG: { code: 'TR', sub: 'fuel' },
+    CM: { code: 'TR', sub: 'car_maint' },
+    FL: { code: 'TR', sub: 'fuel' },
+    T:  { code: 'TR', sub: 'rides' },
+    CL: { code: 'SH', sub: 'clothing' },
+    HA: { code: 'SH', sub: 'furniture' },
+    FA: { code: 'SH', sub: 'clothing' },
+    SP: { code: 'SH', sub: 'store' },
+    EL: { code: 'SH', sub: 'electronics' },
+    H:  { code: 'HS', sub: 'home_services' },
+    GMC:{ code: 'SH', sub: 'store' },
+    GM: { code: 'HC', sub: 'gym' },
+    PH: { code: 'HC', sub: 'pharmacy' },
+    HT: { code: 'HC', sub: 'hospitals' },
+    DR: { code: 'HC', sub: 'hospitals' },
+    ZK: { code: 'GF', sub: 'charity' },
+    E:  { code: 'EN', sub: 'events' },
+    O:  { code: 'MX', sub: 'uncategorized' }
+  };
+
+  function getIcon(codeOrName) {
+    if (!codeOrName) return '❓';
+    var key = String(codeOrName).trim();
+    if (byCode[key]) return byCode[key].icon;
+    if (subById[key]) return subById[key].sub.icon;
+    if (LEGACY_CODE_MAP[key] && byCode[LEGACY_CODE_MAP[key].code]) return byCode[LEGACY_CODE_MAP[key].code].icon;
+    var n = norm(key);
+    for (var i = 0; i < flatRules.length; i++) {
+      if (flatRules[i].term === n) return flatRules[i].icon;
+    }
+    return '🏷️';
+  }
+
+  function getSubcategory(subId) {
+    return subId && subById[subId] ? subById[subId].sub : null;
+  }
+
+  function getGroup(code) {
+    return code && byCode[code] ? byCode[code] : null;
+  }
+
+  function classifyText(text, availableCats) {
+    var n = ' ' + norm(text) + ' ';
+    if (!n.trim()) return null;
+    var allowed = null;
+    if (Array.isArray(availableCats) && availableCats.length) {
+      allowed = {};
+      availableCats.forEach(function (c) { allowed[c.code] = true; });
+    }
+    for (var i = 0; i < flatRules.length; i++) {
+      var r = flatRules[i];
+      if (allowed && !allowed[r.code]) continue;
+      if (n.indexOf(' ' + r.term + ' ') !== -1 || (r.term.length >= 4 && n.indexOf(r.term) !== -1)) {
+        return { code: r.code, subId: r.subId || '', subAr: r.subAr || '', subEn: r.subEn || '', icon: r.icon };
+      }
+    }
+    return null;
+  }
+
+  function stripDeleted(c) {
+    return typeof c === 'string' ? c.replace(/^DELETED_/i, '').trim() : '';
+  }
+
+  function smartClassifyItem(item) {
+    var txt = [item.shopName, item.shop, item.title, item.note, item.label].filter(Boolean).join(' ');
+    var hit = txt ? classifyText(txt) : null;
+    if (hit && hit.code && byCode[hit.code]) {
+      return { code: hit.code, sub: hit.subId || '' };
+    }
+    var oldCode = stripDeleted(item.category);
+    if (oldCode && byCode[oldCode]) {
+      return { code: oldCode, sub: item.subcategory || '' };
+    }
+    if (oldCode && LEGACY_CODE_MAP[oldCode]) {
+      return { code: LEGACY_CODE_MAP[oldCode].code, sub: item.subcategory || LEGACY_CODE_MAP[oldCode].sub };
+    }
+    return { code: 'MX', sub: 'uncategorized' };
+  }
+
+  function mapLegacyCode(code, itemOrText) {
+    if (itemOrText) {
+      var obj = typeof itemOrText === 'string' ? { shopName: itemOrText, category: code } : itemOrText;
+      return smartClassifyItem(obj).code;
+    }
+    if (!code || typeof code !== 'string') return 'MX';
+    var clean = stripDeleted(code);
+    if (byCode[clean]) return clean;
+    return LEGACY_CODE_MAP[clean] ? LEGACY_CODE_MAP[clean].code : 'MX';
+  }
+
+  function reclassifyAllExpenses(forceAll) {
+    var updatedCount = 0;
+    try {
+      if (typeof localStorage === 'undefined') return 0;
+      syncAppCategoriesStorage();
+
+      /* 1. Expenses */
+      var rawExp = localStorage.getItem('masroof-expenses-v1');
+      if (rawExp) {
+        var exp = JSON.parse(rawExp);
+        if (Array.isArray(exp)) {
+          var nextExp = exp.map(function (item) {
+            if (!item || typeof item !== 'object') return item;
+            var res = smartClassifyItem(item);
+            var changed = (res.code !== item.category) || (res.sub && res.sub !== item.subcategory);
+            if (changed || (forceAll && !item.subcategory && res.sub)) {
+              updatedCount++;
+              return Object.assign({}, item, {
+                category: res.code,
+                subcategory: res.sub || item.subcategory || ''
+              });
+            }
+            return item;
+          });
+          if (updatedCount > 0) {
+            localStorage.setItem('masroof-expenses-v1', JSON.stringify(nextExp));
+          }
+        }
+      }
+
+      /* 2. Budgets */
+      var rawBud = localStorage.getItem('masroof-budgets-v1');
+      if (rawBud) {
+        var bud = JSON.parse(rawBud);
+        if (bud && typeof bud === 'object' && !Array.isArray(bud)) {
+          var nextBud = {};
+          Object.keys(bud).forEach(function (k) {
+            var nk = mapLegacyCode(k);
+            var val = Number(bud[k]) || 0;
+            if (val > 0) nextBud[nk] = Math.round(((nextBud[nk] || 0) + val) * 100) / 100;
+          });
+          localStorage.setItem('masroof-budgets-v1', JSON.stringify(nextBud));
+        }
+      }
+
+      /* 3. Recurring & Prepaid */
+      ['masroof-recurring-expenses-v1', 'masroof-prepaid-expenses-v1'].forEach(function (k) {
+        var raw = localStorage.getItem(k);
+        if (!raw) return;
+        var arr = JSON.parse(raw);
+        if (!Array.isArray(arr)) return;
+        var ch = false;
+        var next = arr.map(function (it) {
+          if (!it || typeof it !== 'object') return it;
+          var res = smartClassifyItem(it);
+          if (res.code !== it.category || (res.sub && res.sub !== it.subcategory)) {
+            ch = true;
+            return Object.assign({}, it, { category: res.code, subcategory: res.sub || it.subcategory || '' });
+          }
+          return it;
+        });
+        if (ch) localStorage.setItem(k, JSON.stringify(next));
+      });
+
+      /* 4. Shop -> Category memory */
+      var rawMap = localStorage.getItem('masroof-category-map-v1');
+      if (rawMap) {
+        var mp = JSON.parse(rawMap);
+        if (mp && typeof mp === 'object' && !Array.isArray(mp)) {
+          var nextMp = {};
+          Object.keys(mp).forEach(function (shop) {
+            nextMp[shop] = mapLegacyCode(mp[shop], shop);
+          });
+          localStorage.setItem('masroof-category-map-v1', JSON.stringify(nextMp));
+        }
+      }
+
+      localStorage.setItem(MIG_KEY, '1');
+    } catch (e) {}
+    return updatedCount;
+  }
+
+  function needsCleanup() {
+    try {
+      if (typeof localStorage === 'undefined') return false;
+      if (!localStorage.getItem(MIG_KEY)) return true;
+      var rawCats = localStorage.getItem('masroof-categories-v1') || '';
+      if (rawCats.indexOf('DELETED_') !== -1 || rawCats.indexOf('تصنيف محذوف') !== -1 || rawCats.indexOf('Deleted category') !== -1) return true;
+      var parsedCats = JSON.parse(rawCats || '[]');
+      if (Array.isArray(parsedCats) && parsedCats.length) {
+        for (var i = 0; i < parsedCats.length; i++) {
+          if (!byCode[parsedCats[i].code] || parsedCats[i].ar !== byCode[parsedCats[i].code].ar) return true;
+        }
+      }
+      var rawExp = localStorage.getItem('masroof-expenses-v1') || '';
+      if (rawExp.indexOf('DELETED_') !== -1) return true;
+    } catch (e) {}
+    return false;
+  }
+
+  try {
+    if (needsCleanup()) {
+      reclassifyAllExpenses(true);
+    }
+  } catch (e) {}
+
+  window.MasroofCategoriesDB = {
+    version: '4.0.0',
+    get groups() { return tree.expenses; },
+    get walletIncome() { return tree.income; },
+    get walletTransfers() { return tree.transfers; },
+    getTree: function () { return tree; },
+    saveTree: saveTree,
+    getGroup: getGroup,
+    getSubcategory: getSubcategory,
+    getIcon: getIcon,
+    classifyText: classifyText,
+    smartClassifyItem: smartClassifyItem,
+    reclassifyAllExpenses: reclassifyAllExpenses,
+    getDefaultExpenseCategories: function () {
+      return (tree.expenses || []).map(function (g) {
+        return { code: g.code, ar: g.ar, en: g.en, icon: g.icon, color: g.color };
+      });
+    },
+    enrichCategoriesForAI: function (cats) {
+      return (cats || []).map(function (c) {
+        var g = byCode[c.code];
+        var subs = g ? g.subcategories.map(function (s) { return s.ar + ' (' + s.en + ')'; }) : [];
+        return { code: c.code, ar: c.ar, en: c.en, subcategories: subs };
+      });
+    },
+    mapLegacyCode: mapLegacyCode
+  };
+})();
+
+/* MASROOF — Hierarchical Categories UI Engine v4.1
+   1) Quick-Add (Overview):
+      - Shows only the 13 Main Expense Groups with Emoji Icon + Name (NO short codes like FD/SH/HS).
+      - Clicking a main group reveals a compact Subcategory Chip Bar underneath it.
+      - Automatically stamps the selected subcategory onto newly saved expenses.
+   2) Categories Tab:
+      - Full 15-Group / 55-Subcategory hierarchical view styled strictly with Masroof's luxury theme variables.
+   3) Recurring & Prepaid Forms (Option B):
+      - Two cascading dropdowns: Main Category -> Subcategory (without short codes).
+   4) Instant Bilingual Switch:
+      - Detects language live from .app-shell.is-english / .is-arabic and html[lang],
+        re-rendering all category views immediately when toggled.
+*/
+(function () {
+  'use strict';
+
+  var selectedMainCode = '';
+  var selectedSubId = '';
+  var collapsedSections = {};
+  var collapsedGroups = {};
+  var searchQuery = '';
+  var catsMount = null;
+  var lastLang = '';
+
+  function isAr() {
+    var shell = document.querySelector('.app-shell');
+    if (shell) {
+      if (shell.classList.contains('is-english')) return false;
+      if (shell.classList.contains('is-arabic')) return true;
+    }
+    return (document.documentElement.getAttribute('lang') || 'ar') !== 'en';
+  }
+  function curLang() { return isAr() ? 'ar' : 'en'; }
+  function T(a, e) { return isAr() ? a : e; }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function DB() { return window.MasroofCategoriesDB; }
+
+  /* ---------------- Intercept localStorage to stamp subcategory on new expenses ---------------- */
+  try {
+    var origSetItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (key === 'masroof-expenses-v1' && selectedSubId && typeof value === 'string') {
+        try {
+          var arr = JSON.parse(value);
+          if (Array.isArray(arr) && arr.length) {
+            var latest = arr[0];
+            if (latest && !latest.subcategory && (!selectedMainCode || latest.category === selectedMainCode)) {
+              var sub = DB() && DB().getSubcategory(selectedSubId);
+              if (sub) {
+                latest.subcategory = selectedSubId;
+                var subLabel = isAr() ? sub.ar : sub.en;
+                if (!latest.note) latest.note = sub.icon + ' ' + subLabel;
+                value = JSON.stringify(arr);
+                selectedSubId = '';
+              }
+            }
+          }
+        } catch (e) {}
+      }
+      return origSetItem.call(this, key, value);
+    };
+  } catch (e) {}
+
+  /* ---------------- 1. Quick-Add: Strip short codes & render Subcategory Bar ---------------- */
+  function findGroupByPill(pill) {
+    if (!DB()) return null;
+    var groups = DB().groups || [];
+    var span = pill.querySelector('span');
+    var txt = span ? span.textContent.trim() : '';
+    var b = pill.querySelector('b');
+    var bTxt = b ? b.textContent.trim() : '';
+    for (var i = 0; i < groups.length; i++) {
+      var g = groups[i];
+      if (g.code === bTxt || g.ar === txt || g.en === txt) return g;
+    }
+    return null;
+  }
+
+  function enhanceQuickAdd() {
+    var grid = document.querySelector('.add-panel .category-grid');
+    if (!grid || !DB()) return;
+
+    var pills = grid.querySelectorAll('.category-pill');
+    var activeGroup = null;
+
+    Array.prototype.forEach.call(pills, function (pill) {
+      var g = findGroupByPill(pill);
+      if (g) {
+        var b = pill.querySelector('b');
+        if (b && b.textContent !== g.icon) {
+          b.textContent = g.icon;
+          b.className = 'cat-emoji-badge';
+        }
+        var sp = pill.querySelector('span');
+        var desiredName = isAr() ? g.ar : g.en;
+        if (sp && sp.textContent !== desiredName) {
+          sp.textContent = desiredName;
+        }
+        if (pill.classList.contains('selected')) {
+          activeGroup = g;
+        }
+      }
+    });
+
+    if (activeGroup) {
+      if (selectedMainCode !== activeGroup.code) {
+        selectedMainCode = activeGroup.code;
+        selectedSubId = '';
+      }
+      renderSubcatBar(grid, activeGroup);
+    } else {
+      var oldBar = grid.parentNode.querySelector('.masroof-subcat-bar');
+      if (oldBar) oldBar.remove();
+    }
+  }
+
+  function renderSubcatBar(grid, group) {
+    var bar = grid.parentNode.querySelector('.masroof-subcat-bar');
+    if (!bar) {
+      bar = el('div', 'masroof-subcat-bar');
+      grid.parentNode.insertBefore(bar, grid.nextSibling);
+    }
+    var key = group.code + '|' + selectedSubId + '|' + curLang();
+    if (bar.getAttribute('data-key') === key) return;
+    bar.setAttribute('data-key', key);
+    bar.textContent = '';
+
+    var subs = group.subcategories || [];
+    if (!subs.length) { bar.style.display = 'none'; return; }
+    bar.style.display = '';
+
+    var head = el('div', 'masroof-subcat-head');
+    head.appendChild(el('span', '', group.icon + ' ' + T('التصنيف الفرعي لـ ' + group.ar, group.en + ' subcategory')));
+    if (selectedSubId) {
+      var clr = el('button', 'masroof-subcat-clear', T('إلغاء التحديد', 'Clear'));
+      clr.type = 'button';
+      clr.onclick = function () { selectedSubId = ''; renderSubcatBar(grid, group); };
+      head.appendChild(clr);
+    }
+    bar.appendChild(head);
+
+    var chips = el('div', 'masroof-subcat-chips');
+    subs.forEach(function (sub) {
+      var btn = el('button', 'masroof-subcat-chip' + (selectedSubId === sub.id ? ' active' : ''));
+      btn.type = 'button';
+      btn.appendChild(el('span', 'sub-ic', sub.icon));
+      btn.appendChild(el('span', 'sub-tx', isAr() ? sub.ar : sub.en));
+      btn.onclick = function () {
+        selectedSubId = (selectedSubId === sub.id) ? '' : sub.id;
+        renderSubcatBar(grid, group);
+      };
+      chips.appendChild(btn);
+    });
+    bar.appendChild(chips);
+  }
+
+  /* ---------------- 2. Recurring & Prepaid: Cascading Dropdowns (Option B) ---------------- */
+  function cleanSelectOptions(sel) {
+    if (!DB()) return;
+    Array.prototype.forEach.call(sel.options, function (opt) {
+      var g = DB().getGroup(opt.value);
+      if (g) {
+        var desired = g.icon + ' ' + (isAr() ? g.ar : g.en);
+        if (opt.textContent !== desired) opt.textContent = desired;
+      }
+    });
+  }
+
+  function enhancePlanningForm(form) {
+    if (!form || !DB()) return;
+    var catField = form.querySelector('.category-field');
+    if (!catField) return;
+    var mainSel = catField.querySelector('select');
+    if (!mainSel) return;
+
+    cleanSelectOptions(mainSel);
+
+    var subField = form.querySelector('.subcategory-field');
+    if (!subField) {
+      subField = el('div', 'subcategory-field');
+      var lbl = el('label', '', T('التصنيف الفرعي', 'Subcategory'));
+      var subSel = el('select');
+      subSel.setAttribute('aria-label', T('التصنيف الفرعي', 'Subcategory'));
+      subField.appendChild(lbl);
+      subField.appendChild(subSel);
+      catField.parentNode.insertBefore(subField, catField.nextSibling);
+
+      mainSel.addEventListener('change', function () {
+        populateSubSelect(mainSel, subSel);
+      });
+    } else {
+      var existingLbl = subField.querySelector('label');
+      var desiredLbl = T('التصنيف الفرعي', 'Subcategory');
+      if (existingLbl && existingLbl.textContent !== desiredLbl) {
+        existingLbl.textContent = desiredLbl;
+      }
+    }
+
+    var subSelect = subField.querySelector('select');
+    var ln = curLang();
+    if (subSelect && (subSelect.getAttribute('data-parent') !== mainSel.value || subSelect.getAttribute('data-lang') !== ln)) {
+      populateSubSelect(mainSel, subSelect);
+    }
+  }
+
+  function populateSubSelect(mainSel, subSel) {
+    var code = mainSel.value;
+    var prevVal = subSel.getAttribute('data-parent') === code ? subSel.value : '';
+    subSel.setAttribute('data-parent', code);
+    subSel.setAttribute('data-lang', curLang());
+    subSel.textContent = '';
+    var defOpt = el('option', '', T('— اختر التصنيف الفرعي —', '— Choose subcategory —'));
+    defOpt.value = '';
+    subSel.appendChild(defOpt);
+    var g = DB() && DB().getGroup(code);
+    if (g && g.subcategories) {
+      g.subcategories.forEach(function (s) {
+        var o = el('option', '', s.icon + ' ' + (isAr() ? s.ar : s.en));
+        o.value = s.id;
+        if (s.id === prevVal) o.selected = true;
+        subSel.appendChild(o);
+      });
+    }
+  }
+
+  /* ---------------- 3. Categories Tab: Full 15-Group / 55-Subcategory UI ---------------- */
+  function openSubModal(opts) {
+    var back = el('div', 'app-dialog-backdrop cat-modal-back');
+    var dlg = el('section', 'app-dialog rec-dialog cat-modal');
+    dlg.setAttribute('role', 'dialog');
+    dlg.setAttribute('aria-modal', 'true');
+    dlg.setAttribute('dir', isAr() ? 'rtl' : 'ltr');
+    dlg.onclick = function (e) { e.stopPropagation(); };
+
+    var head = el('div', 'rec-head');
+    head.appendChild(el('div', 'app-dialog-mark', opts.icon || '🏷️'));
+    var cp = el('div', 'app-dialog-copy');
+    cp.appendChild(el('h2', '', opts.title));
+    head.appendChild(cp);
+    dlg.appendChild(head);
+
+    var f1 = el('div', 'wl-fld');
+    f1.appendChild(el('label', '', T('الاسم بالعربية', 'Arabic Name')));
+    var inAr = el('input'); inAr.type = 'text'; inAr.value = opts.ar || ''; inAr.placeholder = T('مثال: مطاعم', 'e.g. Restaurants');
+    f1.appendChild(inAr);
+
+    var f2 = el('div', 'wl-fld');
+    f2.appendChild(el('label', '', T('الاسم بالإنجليزية', 'English Name')));
+    var inEn = el('input'); inEn.type = 'text'; inEn.value = opts.en || ''; inEn.placeholder = 'e.g. Restaurants';
+    f2.appendChild(inEn);
+
+    var f3 = el('div', 'wl-fld');
+    f3.appendChild(el('label', '', T('الأيقونة (إيموجي)', 'Icon (Emoji)')));
+    var inIc = el('input'); inIc.type = 'text'; inIc.value = opts.icon || '🏷️'; inIc.maxLength = 4;
+    f3.appendChild(inIc);
+
+    dlg.appendChild(f1); dlg.appendChild(f2); dlg.appendChild(f3);
+
+    var close = function () { back.remove(); };
+    var acts = el('div', 'app-dialog-actions');
+    var cancel = el('button', 'app-dialog-cancel', T('إلغاء', 'Cancel')); cancel.type = 'button'; cancel.onclick = close;
+    var save = el('button', 'app-dialog-confirm', T('حفظ', 'Save')); save.type = 'button';
+    save.onclick = function () {
+      var a = inAr.value.trim(), e = inEn.value.trim(), ic = inIc.value.trim() || '🏷️';
+      if (!a && !e) return;
+      opts.onSave({ ar: a || e, en: e || a, icon: ic });
+      close();
+    };
+    acts.appendChild(cancel); acts.appendChild(save);
+    dlg.appendChild(acts);
+    back.appendChild(dlg);
+    back.onclick = close;
+    document.body.appendChild(back);
+    inAr.focus();
+  }
+
+  function renderCategoriesTab() {
+    var sec = document.querySelector('.categories-page-section');
+    if (!sec || !DB()) return;
+
+    var oldMgr = sec.querySelector('.categories-manager');
+    if (oldMgr) oldMgr.style.display = 'none';
+
+    if (!catsMount || !sec.contains(catsMount)) {
+      catsMount = el('div', 'cats-v4-root');
+      sec.appendChild(catsMount);
+    }
+
+    var tree = DB().getTree();
+    var totalGroups = 1 + (tree.expenses ? tree.expenses.length : 0) + 1;
+    var totalSubs = (tree.income ? tree.income.length : 0) +
+      (tree.expenses || []).reduce(function (s, g) { return s + (g.subcategories ? g.subcategories.length : 0); }, 0) +
+      (tree.transfers ? tree.transfers.length : 0);
+
+    catsMount.textContent = '';
+
+    /* Summary Card (15 Groups | 55 Categories) */
+    var hero = el('div', 'cats-v4-hero');
+    var c1 = el('div', 'cats-v4-stat');
+    c1.appendChild(el('b', '', String(totalGroups)));
+    c1.appendChild(el('small', '', T('المجموعات', 'Groups')));
+    var div = el('div', 'cats-v4-div');
+    var c2 = el('div', 'cats-v4-stat');
+    c2.appendChild(el('b', '', String(totalSubs)));
+    c2.appendChild(el('small', '', T('الفئات', 'Categories')));
+    hero.appendChild(c1); hero.appendChild(div); hero.appendChild(c2);
+    catsMount.appendChild(hero);
+
+    /* Action Bar: Search + Smart Re-classify Old Expenses */
+    var tools = el('div', 'cats-v4-tools');
+    var sBox = el('div', 'cats-v4-search');
+    var sInp = el('input');
+    sInp.type = 'search';
+    sInp.value = searchQuery;
+    sInp.placeholder = T('🔍 البحث في الفئات...', '🔍 Search categories...');
+    sInp.oninput = function () { searchQuery = sInp.value; renderCategoriesTab(); };
+    sBox.appendChild(sInp);
+    tools.appendChild(sBox);
+
+    var reBtn = el('button', 'outline-button compact-button cats-v4-reclass', T('✨ إعادة تصنيف المصاريف القديمة ذكياً', '✨ Smart Re-classify Old Expenses'));
+    reBtn.type = 'button';
+    reBtn.onclick = function () {
+      var n = DB().reclassifyAllExpenses(true);
+      alert(T('تم تحديث وربط ' + n + ' مصروف بالتصنيفات الجديدة بنجاح. سيتم تحديث الصفحة الآن.', 'Successfully re-classified ' + n + ' expenses. Reloading now.'));
+      window.location.reload();
+    };
+    tools.appendChild(reBtn);
+    catsMount.appendChild(tools);
+
+    var q = searchQuery.trim().toLowerCase();
+    function matchSub(s) {
+      if (!q) return true;
+      return (s.ar && s.ar.toLowerCase().indexOf(q) !== -1) || (s.en && s.en.toLowerCase().indexOf(q) !== -1);
+    }
+
+    function buildSection(secKey, titleAr, titleEn, icon, groupsList, type) {
+      var wrap = el('div', 'cats-v4-sec');
+      var sh = el('button', 'cats-v4-sec-head'); sh.type = 'button';
+      sh.appendChild(el('span', 'cats-v4-sec-title', icon + ' ' + T(titleAr, titleEn)));
+      sh.appendChild(el('span', 'cats-v4-chev', collapsedSections[secKey] ? '▸' : '▾'));
+      sh.onclick = function () { collapsedSections[secKey] = !collapsedSections[secKey]; renderCategoriesTab(); };
+      wrap.appendChild(sh);
+
+      if (collapsedSections[secKey]) return wrap;
+
+      groupsList.forEach(function (g) {
+        var subs = (g.subcategories || []).filter(matchSub);
+        if (q && !subs.length && g.ar.toLowerCase().indexOf(q) === -1 && g.en.toLowerCase().indexOf(q) === -1) return;
+
+        var card = el('div', 'cats-v4-card');
+        var gh = el('div', 'cats-v4-card-head');
+        var left = el('button', 'cats-v4-card-toggle'); left.type = 'button';
+        left.appendChild(el('span', 'cats-v4-chev', collapsedGroups[g.id] ? '▸' : '▾'));
+        left.appendChild(el('b', '', (g.icon ? g.icon + ' ' : '') + (isAr() ? g.ar : g.en)));
+        left.onclick = function () { collapsedGroups[g.id] = !collapsedGroups[g.id]; renderCategoriesTab(); };
+
+        var right = el('div', 'cats-v4-card-meta');
+        right.appendChild(el('span', 'cats-v4-count', String(subs.length)));
+        gh.appendChild(left); gh.appendChild(right);
+        card.appendChild(gh);
+
+        if (!collapsedGroups[g.id]) {
+          var list = el('div', 'cats-v4-sublist');
+          subs.forEach(function (sub) {
+            var row = el('div', 'cats-v4-subrow');
+            var info = el('div', 'cats-v4-subinfo');
+            info.appendChild(el('span', 'cats-v4-subicon', sub.icon || '🏷️'));
+            info.appendChild(el('span', 'cats-v4-subname', isAr() ? sub.ar : sub.en));
+            row.appendChild(info);
+
+            var acts = el('div', 'cats-v4-subacts');
+            var ed = el('button', 'category-edit-button', '✏️'); ed.type = 'button'; ed.title = T('تعديل', 'Edit');
+            ed.onclick = function () {
+              openSubModal({
+                title: T('تعديل الفئة', 'Edit Category'),
+                ar: sub.ar, en: sub.en, icon: sub.icon,
+                onSave: function (v) {
+                  sub.ar = v.ar; sub.en = v.en; sub.icon = v.icon;
+                  DB().saveTree(tree);
+                  renderCategoriesTab();
+                }
+              });
+            };
+            var rm = el('button', 'delete-ghost', '🗑️'); rm.type = 'button'; rm.title = T('حذف', 'Delete');
+            rm.onclick = function () {
+              if (!confirm(T('هل تريد حذف فئة «' + sub.ar + '»؟', 'Delete "' + sub.en + '"?'))) return;
+              g.subcategories = g.subcategories.filter(function (x) { return x.id !== sub.id; });
+              if (type === 'income') tree.income = g.subcategories;
+              if (type === 'transfers') tree.transfers = g.subcategories;
+              DB().saveTree(tree);
+              renderCategoriesTab();
+            };
+            acts.appendChild(ed); acts.appendChild(rm);
+            row.appendChild(acts);
+            list.appendChild(row);
+          });
+          card.appendChild(list);
+
+          var addBtn = el('button', 'cats-v4-add-btn', T('+ إضافة فئة', '+ Add category'));
+          addBtn.type = 'button';
+          addBtn.onclick = function () {
+            openSubModal({
+              title: T('إضافة فئة جديدة في ' + g.ar, 'Add category to ' + g.en),
+              icon: g.icon || '🏷️',
+              onSave: function (v) {
+                var newSub = { id: 'sub_' + Date.now().toString(36), ar: v.ar, en: v.en, icon: v.icon, kw: [v.ar, v.en] };
+                if (type === 'transfers') newSub.kind = 'transfer';
+                g.subcategories.push(newSub);
+                if (type === 'income') tree.income = g.subcategories;
+                if (type === 'transfers') tree.transfers = g.subcategories;
+                DB().saveTree(tree);
+                renderCategoriesTab();
+              }
+            });
+          };
+          card.appendChild(addBtn);
+        }
+        wrap.appendChild(card);
+      });
+      return wrap;
+    }
+
+    catsMount.appendChild(buildSection('income', 'الإيرادات', 'Income', '💵', [{ id: 'grp_income', ar: 'الدخل', en: 'Income', icon: '💰', subcategories: tree.income || [] }], 'income'));
+    catsMount.appendChild(buildSection('expenses', 'المصروفات', 'Expenses', '🧾', (tree.expenses || []).map(function (g) { g.id = g.code; return g; }), 'expenses'));
+    catsMount.appendChild(buildSection('transfers', 'التحويلات', 'Transfers', '⇄', [{ id: 'grp_transfers', ar: 'التحويلات', en: 'Transfers', icon: '🔄', subcategories: tree.transfers || [] }], 'transfers'));
+  }
+
+  /* ---------------- Global Observer ---------------- */
+  var scheduled = false;
+  function tick() {
+    scheduled = false;
+    var ln = curLang();
+    var langChanged = (lastLang !== '' && lastLang !== ln);
+    lastLang = ln;
+
+    enhanceQuickAdd();
+    var recForm = document.querySelector('.recurring-create-form');
+    if (recForm) enhancePlanningForm(recForm);
+    var preForm = document.querySelector('.prepaid-create-form');
+    if (preForm) enhancePlanningForm(preForm);
+    if (document.querySelector('.categories-page-section')) {
+      if (langChanged || !catsMount || !document.body.contains(catsMount)) renderCategoriesTab();
+    }
+  }
+  function schedule() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(tick);
+  }
+
+  function boot() {
+    var root = document.getElementById('root') || document.body;
+    var obs = new MutationObserver(schedule);
+    obs.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'dir'] });
+    schedule();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+
