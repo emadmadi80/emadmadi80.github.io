@@ -550,7 +550,8 @@
   if (window.MasroofCategoriesDB) {
     window.MasroofCategoriesDB.applyOverrides = applyOverridesToExpenses;
     window.MasroofCategoriesDB.expFallbackKey = expFallbackKey;
-    window.MasroofCategoriesDB.uiVersion = '4.6-subcat-modal-range';
+    window.MasroofCategoriesDB.uiVersion = '4.8-auto-version';
+    window.MasroofCategoriesDB.appVersion = 'V2.26122469';
   }
 
   try {
@@ -956,6 +957,12 @@
 
   function cleanOverviewAndShortcuts() {
     var db = DB();
+    /* 0. Sync displayed app version in topbar & sidebar */
+    var targetVer = (db && db.appVersion) ? db.appVersion : 'V2.26122469';
+    var verEls = document.querySelectorAll('.app-version');
+    Array.prototype.forEach.call(verEls, function (elVer) {
+      if (elVer.textContent.trim() !== targetVer) elVer.textContent = targetVer;
+    });
     /* 1. Categories page heading: remove any mention of shortcuts */
     var catSec = document.querySelector('.categories-page-section');
     if (catSec) {
@@ -1527,7 +1534,11 @@
 
     if (/اليوم|today/.test(activeTxt)) {
       from = todayStr; to = todayStr;
-    } else if (/أسبوع|اسبوع|week|7/.test(activeTxt)) {
+    } else if (/30|٣٠/.test(activeTxt)) {
+      var w30 = new Date(now);
+      w30.setDate(w30.getDate() - 29);
+      from = ymd(w30); to = todayStr;
+    } else if (/أسبوع|اسبوع|week|7|٧/.test(activeTxt)) {
       var w = new Date(now);
       w.setDate(w.getDate() - 6);
       from = ymd(w); to = todayStr;
@@ -1611,18 +1622,14 @@
     var sec = document.querySelector('.reports-page-section');
     if (!sec || !DB()) return;
 
-    var reportPanel = sec.querySelector('.report-panel');
-    if (!reportPanel) return;
+    var reportPanel = sec.querySelector('.report-panel:not(.masroof-subcat-panel)');
+    if (!reportPanel || !reportPanel.parentNode) return;
 
-    var toggleBar = reportPanel.querySelector('.masroof-report-mode-toggle');
+    /* Mount toggleBar as a SIBLING right before .report-panel so React's DOM inside .report-panel is never mutated */
+    var toggleBar = sec.querySelector('.masroof-report-mode-toggle');
     if (!toggleBar) {
       toggleBar = el('div', 'masroof-report-mode-toggle');
-      var titleEl = reportPanel.querySelector('.panel-title');
-      if (titleEl && titleEl.nextSibling) {
-        reportPanel.insertBefore(toggleBar, titleEl.nextSibling);
-      } else {
-        reportPanel.appendChild(toggleBar);
-      }
+      reportPanel.parentNode.insertBefore(toggleBar, reportPanel);
     }
 
     var lang = isAr() ? 'ar' : 'en';
@@ -1645,28 +1652,25 @@
       toggleBar.appendChild(bSub);
     }
 
-    var subContainer = reportPanel.querySelector('.masroof-subcat-report-rows');
-    var origRows = [];
-    Array.prototype.forEach.call(reportPanel.querySelectorAll('.report-row, .empty-state'), function (ch) {
-      if (!ch.closest('.masroof-subcat-report-rows')) {
-        origRows.push(ch);
+    /* Mount subcatPanel as a SIBLING right after .report-panel */
+    var subPanel = sec.querySelector('.masroof-subcat-panel');
+    if (!subPanel) {
+      subPanel = el('section', 'panel masroof-subcat-panel');
+      if (reportPanel.nextSibling) {
+        reportPanel.parentNode.insertBefore(subPanel, reportPanel.nextSibling);
+      } else {
+        reportPanel.parentNode.appendChild(subPanel);
       }
-    });
+    }
 
     if (reportMode === 'main') {
-      reportPanel.classList.remove('masroof-subcat-mode');
-      origRows.forEach(function (n) { n.style.removeProperty('display'); });
-      if (subContainer) subContainer.style.setProperty('display', 'none', 'important');
+      reportPanel.classList.remove('masroof-subcat-hidden');
+      subPanel.style.setProperty('display', 'none', 'important');
       return;
     }
 
-    reportPanel.classList.add('masroof-subcat-mode');
-    origRows.forEach(function (n) { n.style.setProperty('display', 'none', 'important'); });
-    if (!subContainer) {
-      subContainer = el('div', 'masroof-subcat-report-rows');
-      reportPanel.appendChild(subContainer);
-    }
-    subContainer.style.setProperty('display', 'block', 'important');
+    reportPanel.classList.add('masroof-subcat-hidden');
+    subPanel.style.setProperty('display', 'block', 'important');
 
     var curEl = sec.querySelector('.report-total em');
     var cur = curEl ? curEl.textContent.trim() : T('ج.م', 'EGP');
@@ -1675,9 +1679,19 @@
     });
 
     var renderSig = stateKey + '|' + expenses.length + '|' + expenses.reduce(function (s, x) { return s + (+x.amount || 0); }, 0);
-    if (subContainer.getAttribute('data-sig') === renderSig) return;
-    subContainer.setAttribute('data-sig', renderSig);
-    subContainer.textContent = '';
+    if (subPanel.getAttribute('data-sig') === renderSig) return;
+    subPanel.setAttribute('data-sig', renderSig);
+    subPanel.textContent = '';
+
+    var pTitle = el('div', 'panel-title');
+    var pHead = el('div');
+    pHead.appendChild(el('h2', '', T('حسب التصنيف الفرعي', 'By Subcategory')));
+    pHead.appendChild(el('small', '', expenses.length + T(' عملية', ' entries')));
+    pTitle.appendChild(pHead);
+    subPanel.appendChild(pTitle);
+
+    var subContainer = el('div', 'masroof-subcat-report-rows');
+    subPanel.appendChild(subContainer);
 
     if (!expenses.length) {
       var emp = el('div', 'empty-state compact');
