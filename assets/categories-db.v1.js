@@ -1200,3 +1200,405 @@
   else init();
 })();
 
+/* MASROOF — Subcategory Display in Expenses List & Main/Subcategory Toggle in Reports v1.0 */
+(function () {
+  'use strict';
+
+  var reportMode = 'main'; // 'main' | 'sub'
+  var isRendering = false;
+  var sched = false;
+
+  function isAr() {
+    var shell = document.querySelector('.app-shell');
+    if (shell) {
+      if (shell.classList.contains('is-english')) return false;
+      if (shell.classList.contains('is-arabic')) return true;
+    }
+    return (document.documentElement.getAttribute('lang') || 'ar') !== 'en';
+  }
+  function T(a, e) { return isAr() ? a : e; }
+  function DB() { return window.MasroofCategoriesDB; }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function fmt(n) {
+    return (Math.round((+n || 0) * 100) / 100).toLocaleString('en-US', {
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 2
+    });
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+
+  function loadExpenses() {
+    try {
+      var arr = JSON.parse(localStorage.getItem('masroof-expenses-v1') || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+
+  function parseAmt(str) {
+    var s = String(str || '')
+      .replace(/[٠-٩]/g, function (c) { return String(c.charCodeAt(0) - 1632); })
+      .replace(/[^0-9.]/g, '');
+    var n = parseFloat(s);
+    return isFinite(n) ? n : NaN;
+  }
+
+  function getItemMeta(item) {
+    var db = DB();
+    if (!db || !item) return null;
+    var catCode = item.category || '';
+    var subId = item.subcategory || '';
+    if (!subId && db.smartClassifyItem) {
+      var hit = db.smartClassifyItem(item);
+      if (hit) {
+        if (!catCode && hit.code) catCode = hit.code;
+        if (hit.sub) subId = hit.sub;
+      }
+    }
+    var grp = db.getGroup ? db.getGroup(catCode) : null;
+    var sub = subId && db.getSubcategory ? db.getSubcategory(subId) : null;
+    return { grp: grp, sub: sub, catCode: catCode, subId: subId };
+  }
+
+  function findExpenseMatch(list, dateText, amtNum, shopText) {
+    var dateMatch = String(dateText || '').match(/\d{4}-\d{2}-\d{2}/);
+    var dt = dateMatch ? dateMatch[0] : '';
+    var timeMatch = String(dateText || '').match(/\d{2}:\d{2}/);
+    var tm = timeMatch ? timeMatch[0] : '';
+    var sh = String(shopText || '').trim();
+
+    var best = null, bestScore = -1;
+    for (var i = 0; i < list.length; i++) {
+      var it = list[i];
+      if (!it) continue;
+      if (dt && it.date !== dt) continue;
+      if (isFinite(amtNum) && Math.abs((+it.amount || 0) - amtNum) > 0.01) continue;
+      var score = 10;
+      if (tm && it.time && it.time.indexOf(tm) === 0) score += 5;
+      if (sh && it.shopName && sh.indexOf(it.shopName) !== -1) score += 8;
+      if (sh && it.note && sh.indexOf(it.note) !== -1) score += 3;
+      if (score > bestScore) {
+        bestScore = score;
+        best = it;
+      }
+    }
+    return best;
+  }
+
+  /* 1) Show Main Category + Subcategory in Expenses Table & Report Period List */
+  function enhanceExpensesList() {
+    var db = DB();
+    if (!db) return;
+    var list = loadExpenses();
+    if (!list.length) return;
+    var lang = isAr() ? 'ar' : 'en';
+
+    var rows = document.querySelectorAll('.expenses-page-section .table-panel tbody tr');
+    Array.prototype.forEach.call(rows, function (tr) {
+      var tds = tr.querySelectorAll('td');
+      if (tds.length < 4) return;
+      var catCell = tds[1];
+      var dateTxt = tds[0].textContent || '';
+      var amtNum = parseAmt(tds[2].textContent || '');
+      var shopTxt = tds[3].textContent || '';
+      var key = dateTxt.trim() + '|' + amtNum + '|' + shopTxt.trim().slice(0, 30) + '|' + lang;
+      if (catCell.getAttribute('data-subcat-key') === key) return;
+
+      var item = findExpenseMatch(list, dateTxt, amtNum, shopTxt);
+      var meta = getItemMeta(item);
+      if (!meta || !meta.grp) return;
+
+      catCell.setAttribute('data-subcat-key', key);
+      var wrap = el('div', 'exp-cat-stack');
+      var mainLine = el('span', 'table-category exp-cat-main');
+      var dot = el('i');
+      dot.style.background = meta.grp.color || 'var(--gold)';
+      mainLine.appendChild(dot);
+      mainLine.appendChild(el('span', '', (meta.grp.icon ? meta.grp.icon + ' ' : '') + (isAr() ? meta.grp.ar : meta.grp.en)));
+      wrap.appendChild(mainLine);
+
+      if (meta.sub) {
+        var subLine = el('span', 'exp-subcat-badge', (meta.sub.icon ? meta.sub.icon + ' ' : '') + (isAr() ? meta.sub.ar : meta.sub.en));
+        wrap.appendChild(subLine);
+      }
+
+      catCell.textContent = '';
+      catCell.appendChild(wrap);
+    });
+
+    var repRows = document.querySelectorAll('.report-expenses-list .period-expense-row');
+    Array.prototype.forEach.call(repRows, function (row) {
+      var dateEl = row.querySelector('span');
+      var catEl = row.querySelector('b');
+      var shopEl = row.querySelector('small');
+      var amtEl = row.querySelector('strong');
+      if (!dateEl || !catEl || !amtEl) return;
+
+      var dateTxt = dateEl.textContent || '';
+      var amtNum = parseAmt(amtEl.textContent || '');
+      var shopTxt = shopEl ? shopEl.textContent || '' : '';
+      var key = dateTxt.trim() + '|' + amtNum + '|' + shopTxt.trim().slice(0, 25) + '|' + lang;
+      if (catEl.getAttribute('data-subcat-key') === key) return;
+
+      var item = findExpenseMatch(list, dateTxt, amtNum, shopTxt);
+      var meta = getItemMeta(item);
+      if (!meta || !meta.grp) return;
+
+      catEl.setAttribute('data-subcat-key', key);
+      catEl.textContent = '';
+      var dot = el('i');
+      dot.style.background = meta.grp.color || 'var(--gold)';
+      catEl.appendChild(dot);
+      var txt = (meta.grp.icon ? meta.grp.icon + ' ' : '') + (isAr() ? meta.grp.ar : meta.grp.en);
+      if (meta.sub) {
+        txt += ' › ' + (meta.sub.icon ? meta.sub.icon + ' ' : '') + (isAr() ? meta.sub.ar : meta.sub.en);
+      }
+      catEl.appendChild(el('span', '', txt));
+    });
+  }
+
+  /* 2) Toggle Reports between Main Category and Subcategory */
+  function getActiveReportRange() {
+    var tabs = document.querySelectorAll('.reports-page-section .range-tabs button');
+    var activeIdx = 2;
+    Array.prototype.forEach.call(tabs, function (b, idx) {
+      if (b.classList.contains('active')) activeIdx = idx;
+    });
+
+    var now = new Date();
+    var todayStr = ymd(now);
+    var from = todayStr, to = todayStr;
+
+    if (activeIdx === 0) {
+      from = todayStr; to = todayStr;
+    } else if (activeIdx === 1) {
+      var w = new Date(now);
+      w.setDate(w.getDate() - 6);
+      from = ymd(w); to = todayStr;
+    } else if (activeIdx === 2) {
+      from = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-01';
+      to = todayStr;
+    } else if (activeIdx === 3) {
+      from = now.getFullYear() + '-01-01';
+      to = todayStr;
+    } else {
+      var inputs = document.querySelectorAll('.reports-page-section .custom-range-fields input[type="date"], .custom-range-fields input[type="date"]');
+      if (inputs.length >= 2) {
+        from = inputs[0].value || '2000-01-01';
+        to = inputs[1].value || '2099-12-31';
+      }
+    }
+    return { idx: activeIdx, from: from, to: to };
+  }
+
+  function openSubcatDetailsModal(entry, cur) {
+    var back = el('div', 'report-details-backdrop');
+    var box = el('section', 'panel report-details');
+    box.setAttribute('dir', isAr() ? 'rtl' : 'ltr');
+    box.onclick = function (e) { e.stopPropagation(); };
+
+    var closeBtn = el('button', 'report-details-close', '✕');
+    closeBtn.type = 'button';
+    var close = function () { back.remove(); };
+    closeBtn.onclick = close;
+    box.appendChild(closeBtn);
+
+    var head = el('div', 'panel-title');
+    var hWrap = el('div');
+    hWrap.appendChild(el('div', 'section-kicker', entry.grpIcon + ' ' + entry.grpName));
+    hWrap.appendChild(el('h2', '', entry.subIcon + ' ' + entry.subName + ' · ' + fmt(entry.total) + ' ' + cur));
+    head.appendChild(hWrap);
+    box.appendChild(head);
+
+    var listEl = el('div', 'details-list');
+    entry.items.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }).forEach(function (it) {
+      var row = el('div', 'detail-item');
+      row.appendChild(el('span', '', it.date || ''));
+      row.appendChild(el('b', '', [it.shopName, it.note].filter(Boolean).join(' · ') || '—'));
+      var st = el('strong', '', fmt(it.amount) + ' ');
+      st.appendChild(el('em', '', cur));
+      row.appendChild(st);
+      listEl.appendChild(row);
+    });
+    box.appendChild(listEl);
+
+    back.appendChild(box);
+    back.onclick = close;
+    document.body.appendChild(back);
+  }
+
+  function enhanceReportsView() {
+    var sec = document.querySelector('.reports-page-section');
+    if (!sec || !DB()) return;
+
+    var reportPanel = sec.querySelector('.report-panel');
+    if (!reportPanel) return;
+
+    var toggleBar = reportPanel.querySelector('.masroof-report-mode-toggle');
+    if (!toggleBar) {
+      toggleBar = el('div', 'masroof-report-mode-toggle');
+      var titleEl = reportPanel.querySelector('.panel-title');
+      if (titleEl && titleEl.nextSibling) {
+        reportPanel.insertBefore(toggleBar, titleEl.nextSibling);
+      } else {
+        reportPanel.appendChild(toggleBar);
+      }
+    }
+
+    var lang = isAr() ? 'ar' : 'en';
+    var range = getActiveReportRange();
+    var stateKey = reportMode + '|' + lang + '|' + range.idx + '|' + range.from + '|' + range.to;
+
+    if (toggleBar.getAttribute('data-state') !== stateKey) {
+      toggleBar.setAttribute('data-state', stateKey);
+      toggleBar.textContent = '';
+
+      var bMain = el('button', 'rmode-btn' + (reportMode === 'main' ? ' active' : ''), T('التصنيف الأساسي', 'Main Category'));
+      bMain.type = 'button';
+      bMain.onclick = function () { reportMode = 'main'; ping(); };
+
+      var bSub = el('button', 'rmode-btn' + (reportMode === 'sub' ? ' active' : ''), T('التصنيف الفرعي', 'Subcategory'));
+      bSub.type = 'button';
+      bSub.onclick = function () { reportMode = 'sub'; ping(); };
+
+      toggleBar.appendChild(bMain);
+      toggleBar.appendChild(bSub);
+    }
+
+    var subContainer = reportPanel.querySelector('.masroof-subcat-report-rows');
+    var origRows = [];
+    Array.prototype.forEach.call(reportPanel.children, function (ch) {
+      if (ch.classList && (ch.classList.contains('report-row') || ch.classList.contains('empty-state'))) {
+        origRows.push(ch);
+      }
+    });
+
+    if (reportMode === 'main') {
+      origRows.forEach(function (n) { n.style.display = ''; });
+      if (subContainer) subContainer.style.display = 'none';
+      return;
+    }
+
+    origRows.forEach(function (n) { n.style.display = 'none'; });
+    if (!subContainer) {
+      subContainer = el('div', 'masroof-subcat-report-rows');
+      reportPanel.appendChild(subContainer);
+    }
+    subContainer.style.display = '';
+
+    var curEl = sec.querySelector('.report-total em');
+    var cur = curEl ? curEl.textContent.trim() : T('ج.م', 'EGP');
+    var expenses = loadExpenses().filter(function (it) {
+      return it && it.date && it.date >= range.from && it.date <= range.to;
+    });
+
+    var renderSig = stateKey + '|' + expenses.length + '|' + expenses.reduce(function (s, x) { return s + (+x.amount || 0); }, 0);
+    if (subContainer.getAttribute('data-sig') === renderSig) return;
+    subContainer.setAttribute('data-sig', renderSig);
+    subContainer.textContent = '';
+
+    if (!expenses.length) {
+      var emp = el('div', 'empty-state compact');
+      emp.appendChild(el('b', '', T('لا توجد مصروفات في هذه الفترة', 'No expenses in this period')));
+      subContainer.appendChild(emp);
+      return;
+    }
+
+    var groupsMap = {};
+    var grandTotal = 0;
+
+    expenses.forEach(function (it) {
+      var amt = +it.amount || 0;
+      grandTotal += amt;
+      var meta = getItemMeta(it);
+      var g = meta && meta.grp ? meta.grp : { code: 'MX', ar: 'أخرى', en: 'Other', icon: '❓', color: '#64748b' };
+      var s = meta && meta.sub ? meta.sub : { id: g.code + '__none', ar: 'عام (' + g.ar + ')', en: 'General (' + g.en + ')', icon: g.icon || '🏷️' };
+      var key = g.code + '::' + s.id;
+      if (!groupsMap[key]) {
+        groupsMap[key] = {
+          key: key,
+          grpName: isAr() ? g.ar : g.en,
+          grpIcon: g.icon || '',
+          color: g.color || 'var(--gold)',
+          subName: isAr() ? s.ar : s.en,
+          subIcon: s.icon || '🏷️',
+          total: 0,
+          count: 0,
+          items: []
+        };
+      }
+      groupsMap[key].total += amt;
+      groupsMap[key].count += 1;
+      groupsMap[key].items.push(it);
+    });
+
+    var sorted = Object.keys(groupsMap).map(function (k) { return groupsMap[k]; })
+      .sort(function (a, b) { return b.total - a.total; });
+
+    sorted.forEach(function (entry) {
+      var pct = grandTotal > 0 ? Math.round((entry.total / grandTotal) * 1000) / 10 : 0;
+      var row = el('div', 'report-row');
+      row.onclick = function () { openSubcatDetailsModal(entry, cur); };
+
+      var head = el('div', 'report-row-head');
+      var name = el('div', 'report-name');
+      var dot = el('i');
+      dot.style.background = entry.color;
+      name.appendChild(dot);
+      name.appendChild(el('span', '', entry.subIcon + ' ' + entry.subName));
+      name.appendChild(el('span', 'rmode-parent-tag', entry.grpName));
+      head.appendChild(name);
+
+      var val = el('strong', '', fmt(entry.total) + ' ');
+      val.appendChild(el('em', '', cur));
+      head.appendChild(val);
+      row.appendChild(head);
+
+      var bar = el('div', 'report-bar');
+      var fill = el('span');
+      fill.style.width = Math.max(2, pct) + '%';
+      fill.style.background = entry.color;
+      bar.appendChild(fill);
+      row.appendChild(bar);
+
+      row.appendChild(el('small', '', pct + '% · ' + entry.count + T(' عملية', ' entries')));
+      subContainer.appendChild(row);
+    });
+  }
+
+  function run() {
+    sched = false;
+    if (isRendering) return;
+    isRendering = true;
+    try {
+      enhanceExpensesList();
+      enhanceReportsView();
+    } finally {
+      isRendering = false;
+    }
+  }
+
+  function ping() {
+    if (!sched) {
+      sched = true;
+      requestAnimationFrame(run);
+    }
+  }
+
+  function init() {
+    var root = document.getElementById('root') || document.body;
+    new MutationObserver(ping).observe(root, { childList: true, subtree: true });
+    document.addEventListener('change', function (e) {
+      if (e.target && e.target.type === 'date') ping();
+    });
+    ping();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
