@@ -550,8 +550,8 @@
   if (window.MasroofCategoriesDB) {
     window.MasroofCategoriesDB.applyOverrides = applyOverridesToExpenses;
     window.MasroofCategoriesDB.expFallbackKey = expFallbackKey;
-    window.MasroofCategoriesDB.uiVersion = '5.5-polish-verified';
-    window.MasroofCategoriesDB.appVersion = 'V2.26122577';
+    window.MasroofCategoriesDB.uiVersion = '5.6-hard-scrub';
+    window.MasroofCategoriesDB.appVersion = 'V2.26122578';
   }
 
   try {
@@ -1016,7 +1016,7 @@
   function cleanOverviewAndShortcuts() {
     var db = DB();
     /* 0. Sync displayed app version in topbar & sidebar */
-    var targetVer = (db && db.appVersion) ? db.appVersion : 'V2.26122577';
+    var targetVer = (db && db.appVersion) ? db.appVersion : 'V2.26122578';
     var verEls = document.querySelectorAll('.app-version');
     Array.prototype.forEach.call(verEls, function (elVer) {
       if (elVer.textContent.trim() !== targetVer) elVer.textContent = targetVer;
@@ -2463,4 +2463,81 @@
   var root = document.getElementById('root') || document.body;
   if (root) new MutationObserver(ping).observe(root, { childList: true, subtree: true });
   ping();
+})();
+
+
+/* MASROOF — Hardened Shop/Notes Subcategory Scrubber v5.6 */
+(function () {
+  'use strict';
+  function getDB() { return window.MasroofCategoriesDB; }
+
+  function buildSubcatRegexList(db) {
+    var labels = [];
+    if (db && Array.isArray(db.groups)) {
+      db.groups.forEach(function (g) {
+        (g.subcategories || []).forEach(function (sc) {
+          if (sc && sc.ar) labels.push(String(sc.ar));
+          if (sc && sc.en) labels.push(String(sc.en));
+        });
+      });
+    }
+    labels.sort(function (a, b) { return b.length - a.length; });
+    return labels.map(function (t) { return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).filter(Boolean);
+  }
+
+  function cleanText(raw, escapedLabels) {
+    var s = String(raw || '');
+    if (!s.trim()) return s;
+    var emojiRun = '[\\u{1F300}-\\u{1FAFF}\\u{2600}-\\u{27BF}\\u{FE00}-\\u{FE0F}\\u{200D}\\s]*';
+    if (escapedLabels.length) {
+      var union = '(?:' + escapedLabels.join('|') + ')';
+      s = s.replace(new RegExp('(?:^|\\s*[·•|،\\-]\\s*)' + emojiRun + union + '(?=\\s*(?:[·•|،\\-]|$))', 'giu'), ' ');
+      s = s.replace(new RegExp(emojiRun + union + '\\s*[·•|،\\-]\\s*', 'giu'), ' ');
+    }
+    s = s
+      .replace(/^\s*[·•|\-]+\s*|\s*[·•|\-]+\s*$/g, '')
+      .replace(/(\s*[·•|]\s*){2,}/g, ' · ')
+      .replace(/\s{2,}/g, ' ');
+    return s;
+  }
+
+  function scrubExpensesShopColumn() {
+    var db = getDB();
+    var escaped = buildSubcatRegexList(db);
+    var cells = document.querySelectorAll('.expenses-page-section .table-panel tbody tr td:nth-child(4)');
+    Array.prototype.forEach.call(cells, function (cell) {
+      Array.prototype.forEach.call(cell.querySelectorAll('.exp-subcat-badge, .subcat-badge, .subcat-chip'), function (b) {
+        b.remove();
+      });
+      var walker = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT, null, false);
+      var node;
+      while ((node = walker.nextNode())) {
+        if (node.parentElement && node.parentElement.closest && node.parentElement.closest('.brand-badge')) continue;
+        var orig = node.nodeValue || '';
+        var next = cleanText(orig, escaped);
+        if (next !== orig) node.nodeValue = next;
+      }
+    });
+  }
+
+  var pending = false;
+  function scheduleScrub() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(function () {
+      pending = false;
+      scrubExpensesShopColumn();
+    });
+  }
+
+  function init() {
+    var root = document.getElementById('root') || document.body;
+    if (root) {
+      new MutationObserver(scheduleScrub).observe(root, { childList: true, subtree: true, characterData: true });
+    }
+    scheduleScrub();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();
