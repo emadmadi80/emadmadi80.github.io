@@ -3061,3 +3061,5 @@ html body #root .app-shell .managed-category input {
   background: var(--gold-pale, #f7f1e2) !important;
 }
 
+/* Hide legacy categories manager completely in favor of v4 hierarchical UI */
+:is(#root, body) .categories-page-section .categories-manager { display: none !important; }

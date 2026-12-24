@@ -38,7 +38,7 @@
         { id: 'car_wash', ar: 'غسيل سيارة', en: 'Car Wash', icon: '🚿', kw: ['غسيل سيارة', 'غسيل عربية', 'مغسلة', 'car wash'] },
         { id: 'car_maint', ar: 'صيانة سيارة', en: 'Car Maintenance', icon: '🛠️', kw: ['صيانة سيارة', 'صيانة عربية', 'ميكانيكي', 'تغيير زيت', 'كاوتش', 'بطارية عربية', 'قطع غيار', 'توكيل', 'car maintenance', 'oil change'] },
         { id: 'rides', ar: 'توصيل مشاوير', en: 'Rides & Commute', icon: '🚕', kw: ['توصيل مشاوير', 'مشوار', 'اوبر', 'أوبر', 'كريم', 'ان درايف', 'ديدي', 'تاكسي', 'مترو', 'مواصلات', 'اتوبيس', 'سويفل', 'جو باص', 'بلو باص', 'uber', 'careem', 'indrive', 'didi', 'taxi', 'metro', 'swvl', 'go bus', 'blue bus'] },
-        { id: 'fuel', ar: 'وقود', en: 'Fuel', icon: '⛽', kw: ['وقود', 'بنزين', 'تفويل', 'سولار', 'بنزينة', 'توتال', 'موبيل', 'شل', 'وطنية', 'تشيل اوت', 'طاقة', 'مصر للبترول', 'ماستر جاس', 'اولا انرجي', 'fuel', 'gasoline', 'petrol', 'total', 'mobil', 'shell', 'chillout', 'wataniya', 'taqa'] }
+        { id: 'fuel', ar: 'وقود', en: 'Fuel', icon: '⛽', kw: ['وقود', 'بنزين', 'تفويل', 'سولار', 'بنزينة', 'توتال', 'موبيل', 'شل', 'وطنية', 'تشيل اوت', 'شيل اوت', 'طاقة', 'مصر للبترول', 'ماستر جاس', 'اولا انرجي', 'fuel', 'gasoline', 'petrol', 'total', 'mobil', 'shell', 'chillout', 'wataniya', 'taqa'] }
       ]
     },
     {
@@ -68,12 +68,12 @@
     {
       code: 'FD', ar: 'الطعام', en: 'Food & Dining', icon: '🍽️', color: '#ea580c',
       subcategories: [
-        { id: 'delivery_apps', ar: 'تطبيقات التوصيل', en: 'Delivery Apps', icon: '🛵', kw: ['تطبيقات التوصيل', 'توصيل طعام', 'دليفري', 'طلبات', 'بريدفاست', 'رابيت', 'انستاشوب', 'المنيوز', 'مرسول', 'talabat', 'breadfast', 'rabbit', 'instashop', 'elmenus', 'mrsool', 'delivery'] },
+        { id: 'delivery_apps', ar: 'تطبيقات التوصيل', en: 'Delivery Apps', icon: '🛵', kw: ['تطبيقات التوصيل', 'توصيل طعام', 'دليفري', 'طلبات', 'بريدفاست', 'بريد فاست', 'رابيت', 'انستاشوب', 'المنيوز', 'مرسول', 'talabat', 'breadfast', 'rabbit', 'instashop', 'elmenus', 'mrsool', 'delivery'] },
         { id: 'cafes', ar: 'مقاهي', en: 'Cafes', icon: '☕', kw: ['مقاهي', 'مقهى', 'كافيه', 'قهوة', 'كوفي', 'شاي', 'نسكافيه', 'ستاربكس', 'كوستا', 'سيلانترو', 'بينوز', 'دانكن', 'كاريبو', 'اسبريسو لاب', 'براون نوز', 'سكند كب', 'بوتري كافيه', 'هاريس كافيه', 'اوفيو', 'جلوريا جينز', 'مادو', 'cafe', 'coffee', 'starbucks', 'costa', 'cilantro', 'dunkin', 'caribou', 'tbs', 'paul'] },
         { id: 'restaurants', ar: 'مطاعم', en: 'Restaurants', icon: '🍽️', kw: ['مطاعم', 'مطعم', 'اكل', 'أكل', 'غدا', 'غداء', 'عشا', 'عشاء', 'فطار', 'وجبة', 'سوشي', 'برجر', 'بيتزا', 'شاورما', 'كشري', 'مشويات', 'فرايد تشيكن', 'ماكدونالدز', 'كنتاكي', 'برجر كينج', 'بيتزا هت', 'دومينوز', 'بابا جونز', 'هارديز', 'كوك دور', 'مؤمن', 'بافلو برجر', 'بازوكا', 'هارت اتاك', 'كنساس', 'جاد', 'الشبراوي', 'التحرير', 'ابو طارق', 'ابو شقرة', 'صبحي كابر', 'البرنس', 'الدهان', 'حضرموت', 'كرم الشام', 'انس الدمشقي', 'ابو مازن', 'وهمي', 'بوتشرز', 'ويليز', 'هولمز', 'زوبا', 'تشيليز', 'سبكترا', 'كريف', 'موري سوشي', 'صب واي', 'تكساس تشيكن', 'فرايديز', 'بوسفور', 'سيد حنفي', 'زاكس', 'كاتسو', 'restaurant', 'sushi', 'katsu', 'burger', 'pizza', 'mcdonalds', 'kfc', 'dining', 'food'] },
-        { id: 'hypermarket', ar: 'هايبر ماركت', en: 'Hypermarket & Groceries', icon: '🛒', kw: ['هايبر ماركت', 'سوبر ماركت', 'سوبرماركت', 'بقالة', 'خضار', 'خضراوات', 'فاكهة', 'فواكه', 'مقاضي', 'كارفور', 'هايبر وان', 'سعودي', 'سبينيس', 'مترو ماركت', 'خير زمان', 'كازيون', 'بيم', 'فتح الله', 'اوسكار', 'جورميه', 'فريش فود', 'الفا ماركت', 'سيركل كيه', 'اون ذا ران', 'سامي سلامة', 'نجمة هليوبوليس', 'منافذ امان', 'ابو عوف', 'لولو', 'اولاد رجب', 'الفرجاني', 'رويال هاوس', 'بيت الجملة', 'جملة ماركت', 'المحلاوي', 'وش الخير', 'الحسيني', 'hypermarket', 'supermarket', 'grocery', 'groceries', 'carrefour', 'spinneys', 'seoudi', 'kazyon', 'bim', 'fathalla', 'gourmet'] },
+        { id: 'hypermarket', ar: 'هايبر ماركت', en: 'Hypermarket & Groceries', icon: '🛒', kw: ['هايبر ماركت', 'سوبر ماركت', 'سوبرماركت', 'بقالة', 'خضار', 'خضراوات', 'فاكهة', 'فواكه', 'مقاضي', 'كارفور', 'هايبر وان', 'سعودي', 'سبينيس', 'مترو ماركت', 'خير زمان', 'كازيون', 'بيم', 'فتح الله', 'اوسكار', 'جورميه', 'فريش فود', 'الفا ماركت', 'سيركل كيه', 'اون ذا ران', 'سامي سلامة', 'نجمة هليوبوليس', 'نجمة هليوبلس', 'منافذ امان', 'ابو عوف', 'لولو', 'اولاد رجب', 'الفرجاني', 'رويال هاوس', 'بيت الجملة', 'جملة ماركت', 'المحلاوي', 'وش الخير', 'الحسيني', 'hypermarket', 'supermarket', 'grocery', 'groceries', 'carrefour', 'spinneys', 'seoudi', 'kazyon', 'bim', 'fathalla', 'gourmet'] },
         { id: 'meat_poultry', ar: 'توصيل لحوم و دواجن', en: 'Meat & Poultry', icon: '🍗', kw: ['توصيل لحوم', 'لحوم', 'لحمة', 'جزار', 'جزارة', 'دواجن', 'فراخ', 'سمك', 'أسماك', 'كبدة', 'meat', 'poultry', 'chicken', 'butcher', 'seafood'] },
-        { id: 'sweets', ar: 'حلويات', en: 'Sweets & Bakery', icon: '🍰', kw: ['حلويات', 'حلوى', 'حلواني', 'مخبز', 'فرن', 'عيش', 'تورتة', 'جاتوه', 'ايس كريم', 'العبد', 'تسيباس', 'ايتوال', 'لابوار', 'مونجيني', 'نولا', 'ب لبن', 'بلبن', 'قويدر', 'المالكي', 'تورتينا', 'سالي سوكريه', 'دوكس', 'كريسبي كريم', 'سينابون', 'سدرا', 'كوبر ميلت', 'سيموندس', 'الخباز', 'ديب ان ديب', 'باسكن روبنز', 'كولد ستون', 'دولاتو', 'باتشي', 'جوديفا', 'بينك بيري', 'هاجن داز', 'sweets', 'dessert', 'bakery', 'cake', 'ice cream', 'cinnabon', 'blaban'] }
+        { id: 'sweets', ar: 'حلويات', en: 'Sweets & Bakery', icon: '🍰', kw: ['حلويات', 'حلوى', 'حلواني', 'مخبز', 'فرن', 'عيش', 'تورتة', 'جاتوه', 'ايس كريم', 'العبد', 'تسيباس', 'تبسس', 'ايتوال', 'لابوار', 'مونجيني', 'نولا', 'ب لبن', 'بلبن', 'قويدر', 'المالكي', 'تورتينا', 'سالي سوكريه', 'دوكس', 'كريسبي كريم', 'سينابون', 'سدرا', 'كوبر ميلت', 'سيموندس', 'الخباز', 'ديب ان ديب', 'باسكن روبنز', 'كولد ستون', 'دولاتو', 'باتشي', 'جوديفا', 'بينك بيري', 'هاجن داز', 'sweets', 'dessert', 'bakery', 'cake', 'ice cream', 'cinnabon', 'blaban'] }
       ]
     },
     {
@@ -205,6 +205,10 @@
         return { code: g.code, ar: g.ar, en: g.en, icon: g.icon, color: g.color };
       });
       localStorage.setItem('masroof-categories-v1', JSON.stringify(flat));
+      var rawOrd = localStorage.getItem('masroof-category-order-v1');
+      if (rawOrd && rawOrd.indexOf('DELETED_') !== -1) {
+        localStorage.setItem('masroof-category-order-v1', JSON.stringify(flat.map(function (g) { return g.code; })));
+      }
     } catch (e) {}
   }
 
@@ -297,13 +301,17 @@
     return null;
   }
 
+  function stripDeleted(c) {
+    return typeof c === 'string' ? c.replace(/^DELETED_/i, '').trim() : '';
+  }
+
   function smartClassifyItem(item) {
     var txt = [item.shopName, item.shop, item.title, item.note, item.label].filter(Boolean).join(' ');
     var hit = txt ? classifyText(txt) : null;
     if (hit && hit.code && byCode[hit.code]) {
       return { code: hit.code, sub: hit.subId || '' };
     }
-    var oldCode = item.category;
+    var oldCode = stripDeleted(item.category);
     if (oldCode && byCode[oldCode]) {
       return { code: oldCode, sub: item.subcategory || '' };
     }
@@ -319,8 +327,9 @@
       return smartClassifyItem(obj).code;
     }
     if (!code || typeof code !== 'string') return 'MX';
-    if (byCode[code]) return code;
-    return LEGACY_CODE_MAP[code] ? LEGACY_CODE_MAP[code].code : code;
+    var clean = stripDeleted(code);
+    if (byCode[clean]) return clean;
+    return LEGACY_CODE_MAP[clean] ? LEGACY_CODE_MAP[clean].code : 'MX';
   }
 
   function reclassifyAllExpenses(forceAll) {
@@ -405,8 +414,26 @@
     return updatedCount;
   }
 
+  function needsCleanup() {
+    try {
+      if (typeof localStorage === 'undefined') return false;
+      if (!localStorage.getItem(MIG_KEY)) return true;
+      var rawCats = localStorage.getItem('masroof-categories-v1') || '';
+      if (rawCats.indexOf('DELETED_') !== -1 || rawCats.indexOf('تصنيف محذوف') !== -1 || rawCats.indexOf('Deleted category') !== -1) return true;
+      var parsedCats = JSON.parse(rawCats || '[]');
+      if (Array.isArray(parsedCats) && parsedCats.length) {
+        for (var i = 0; i < parsedCats.length; i++) {
+          if (!byCode[parsedCats[i].code] || parsedCats[i].ar !== byCode[parsedCats[i].code].ar) return true;
+        }
+      }
+      var rawExp = localStorage.getItem('masroof-expenses-v1') || '';
+      if (rawExp.indexOf('DELETED_') !== -1) return true;
+    } catch (e) {}
+    return false;
+  }
+
   try {
-    if (typeof localStorage !== 'undefined' && !localStorage.getItem(MIG_KEY)) {
+    if (needsCleanup()) {
       reclassifyAllExpenses(true);
     }
   } catch (e) {}
