@@ -1,4 +1,4 @@
-const CACHE_NAME = "masroof-pwa-v76-polish-fixes";
+const CACHE_NAME = "masroof-pwa-v77-polish-verified";
 const BASE_PATH = new URL("./", self.location.href).pathname;
 const ROOT_FILES = new Set([
   BASE_PATH,
