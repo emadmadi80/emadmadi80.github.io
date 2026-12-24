@@ -3486,3 +3486,24 @@ html:root[data-theme=dark] :is(#root, body) .masroof-custom-logo-img {
   bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
   z-index: 2147480005 !important;
 }
+
+/* ===== Polish Fixes v5.4 ===== */
+.masroof-subcat-red-close {
+  position: fixed !important;
+  left: 50% !important;
+  bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+  transform: translateX(-50%) !important;
+  z-index: 2147483647 !important;
+}
+.masroof-subcat-modal-head,
+.report-details .panel-title {
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+:is(#root, body) .masroof-backup-unified-title {
+  border-top: 0 !important;
+  border-bottom: 1px solid var(--line) !important;
+  padding-top: 2px !important;
+  padding-bottom: 10px !important;
+}

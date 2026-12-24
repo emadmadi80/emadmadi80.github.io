@@ -550,8 +550,8 @@
   if (window.MasroofCategoriesDB) {
     window.MasroofCategoriesDB.applyOverrides = applyOverridesToExpenses;
     window.MasroofCategoriesDB.expFallbackKey = expFallbackKey;
-    window.MasroofCategoriesDB.uiVersion = '5.3-polish-batch';
-    window.MasroofCategoriesDB.appVersion = 'V2.26122575';
+    window.MasroofCategoriesDB.uiVersion = '5.4-polish-fixes';
+    window.MasroofCategoriesDB.appVersion = 'V2.26122576';
   }
 
   try {
@@ -564,19 +564,30 @@
   function stripSubcatFromNote(noteText, subObj) {
     var s = String(noteText || '').trim();
     if (!s) return '';
-    if (subObj) {
-      var names = [subObj.ar, subObj.en].filter(Boolean);
-      var ic = subObj.icon || '';
-      names.forEach(function (nm) {
-        var escNm = nm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        var escIc = ic ? ic.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') : '';
-        if (escIc) {
-          s = s.replace(new RegExp('(?:^|[·•\-]\s*)' + escIc + '\s*' + escNm + '(?:\s*[·•\-]|$)', 'gi'), ' ');
-        }
-        s = s.replace(new RegExp('(?:^|[·•\-]\s*)' + escNm + '(?:\s*[·•\-]|$)', 'gi'), ' ');
+    var subList = [];
+    if (subObj) subList.push(subObj);
+    if (DB() && Array.isArray(DB().groups)) {
+      DB().groups.forEach(function (g) {
+        (g.subcategories || []).forEach(function (sc) { subList.push(sc); });
       });
     }
-    s = s.replace(/^[\s·•\-]+|[\s·•\-]+$/g, '').replace(/\s*[·•]\s*[·•]\s*/g, ' · ').replace(/\s+/g, ' ').trim();
+    subList.forEach(function (sc) {
+      if (!sc) return;
+      var names = [sc.ar, sc.en].filter(Boolean);
+      var ic = sc.icon || '';
+      names.forEach(function (nm) {
+        var escNm = String(nm).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        var escIc = ic ? String(ic).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') : '';
+        if (escIc) {
+          s = s.replace(new RegExp('(?:^|[·•\|،\-]\s*)' + escIc + '\s*' + escNm + '(?=\s*(?:[·•\|،\-]|$))', 'gi'), ' ');
+        }
+        s = s.replace(new RegExp('(?:^|[·•\|،\-]\s*)' + escNm + '(?=\s*(?:[·•\|،\-]|$))', 'gi'), ' ');
+      });
+    });
+    s = s.replace(/^[\s·•\|\-]+|[\s·•\|\-]+$/g, '')
+      .replace(/(\s*[·•\|]\s*){2,}/g, ' · ')
+      .replace(/\s+/g, ' ')
+      .trim();
     return s;
   }
 
@@ -1005,7 +1016,7 @@
   function cleanOverviewAndShortcuts() {
     var db = DB();
     /* 0. Sync displayed app version in topbar & sidebar */
-    var targetVer = (db && db.appVersion) ? db.appVersion : 'V2.26122575';
+    var targetVer = (db && db.appVersion) ? db.appVersion : 'V2.26122576';
     var verEls = document.querySelectorAll('.app-version');
     Array.prototype.forEach.call(verEls, function (elVer) {
       if (elVer.textContent.trim() !== targetVer) elVer.textContent = targetVer;
@@ -1544,14 +1555,20 @@
       catCell.appendChild(wrap);
 
       /* Clean duplicated subcategory label from Shop/Notes column */
-      if (meta.sub && tds[3] && db.stripSubcatFromNote) {
-        var noteEl = tds[3].querySelector('.table-note');
-        if (noteEl && noteEl.textContent) {
-          var cleanedNote = db.stripSubcatFromNote(noteEl.textContent, meta.sub);
-          if (cleanedNote !== noteEl.textContent.trim()) {
-            noteEl.textContent = cleanedNote;
+      if (tds[3] && db.stripSubcatFromNote) {
+        Array.prototype.forEach.call(tds[3].querySelectorAll('.exp-subcat-badge, .subcat-badge, .subcat-chip'), function (b) {
+          b.remove();
+        });
+        Array.prototype.forEach.call(tds[3].querySelectorAll('.table-shop-name, .table-note, span, b, small'), function (elNode) {
+          if (elNode.children && elNode.children.length > 0) return;
+          if (elNode.closest && elNode.closest('.brand-badge')) return;
+          var orig = elNode.textContent || '';
+          if (!orig.trim()) return;
+          var cleaned = db.stripSubcatFromNote(orig, meta.sub);
+          if (cleaned !== orig.trim()) {
+            elNode.textContent = cleaned;
           }
-        }
+        });
       }
     });
 
@@ -1643,7 +1660,14 @@
   function openSubcatDetailsModal(entry, cur) {
     var back = el('div', 'report-details-backdrop masroof-subcat-modal-backdrop');
     back.setAttribute('dir', isAr() ? 'rtl' : 'ltr');
-    var close = function () { back.remove(); };
+    var redCloseBtn = el('button', 'masroof-subcat-red-close', '✕');
+    redCloseBtn.type = 'button';
+    redCloseBtn.setAttribute('aria-label', T('إغلاق', 'Close'));
+
+    var close = function () {
+      try { redCloseBtn.remove(); } catch (e) {}
+      try { back.remove(); } catch (e) {}
+    };
 
     var box = el('section', 'panel report-details masroof-subcat-modal');
     box.setAttribute('role', 'dialog');
@@ -1661,15 +1685,18 @@
     topCloseBtn.setAttribute('aria-label', T('إغلاق', 'Close'));
     topCloseBtn.onclick = close;
 
-    head.appendChild(hWrap);
     head.appendChild(topCloseBtn);
+    head.appendChild(hWrap);
     box.appendChild(head);
 
     var listEl = el('div', 'details-list masroof-subcat-details-list');
+    var db = DB();
     entry.items.slice().sort(function (a, b) { return (a.date || '') < (b.date || '') ? 1 : -1; }).forEach(function (it) {
       var row = el('div', 'detail-item');
       row.appendChild(el('span', '', it.date || ''));
-      row.appendChild(el('b', '', [it.shopName, it.note].filter(Boolean).join(' · ') || '—'));
+      var rawDesc = [it.shopName, it.note].filter(Boolean).join(' · ');
+      var cleanDesc = (db && db.stripSubcatFromNote) ? db.stripSubcatFromNote(rawDesc, entry.subObj || null) : rawDesc;
+      row.appendChild(el('b', '', cleanDesc || '—'));
       var st = el('strong', '', fmt(it.amount) + ' ');
       st.appendChild(el('em', '', cur));
       row.appendChild(st);
@@ -1677,15 +1704,12 @@
     });
     box.appendChild(listEl);
 
-    var redCloseBtn = el('button', 'masroof-subcat-red-close', '✕');
-    redCloseBtn.type = 'button';
-    redCloseBtn.setAttribute('aria-label', T('إغلاق', 'Close'));
     redCloseBtn.onclick = function (e) { e.stopPropagation(); close(); };
 
     back.appendChild(box);
-    back.appendChild(redCloseBtn);
     back.onclick = close;
     document.body.appendChild(back);
+    document.body.appendChild(redCloseBtn);
   }
 
 
@@ -1920,15 +1944,41 @@
     }
   }
 
+  function triggerNativeExport(kind) {
+    var sec = document.querySelector('.reports-page-section');
+    if (!sec) return false;
+    var btns = sec.querySelectorAll('.report-export-actions:not(.masroof-subcat-export-actions):not(.masroof-det-export-actions) button, .report-export-button:not(.masroof-subcat-export-actions button):not(.masroof-det-export-actions button)');
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      if (b.closest('.masroof-subcat-panel') || b.closest('.masroof-subcat-export-actions') || b.closest('.masroof-det-export-actions')) continue;
+      var tx = (b.textContent || '').toLowerCase();
+      if (kind === 'excel' && (tx.indexOf('excel') !== -1 || tx.indexOf('csv') !== -1 || tx.indexOf('xls') !== -1)) {
+        b.click();
+        return true;
+      }
+      if (kind === 'pdf' && tx.indexOf('pdf') !== -1) {
+        b.click();
+        return true;
+      }
+    }
+    return false;
+  }
+
   function buildExportButtonsBar(onExcel, onPdf, extraClass) {
     var acts = el('div', 'report-export-actions' + (extraClass ? ' ' + extraClass : ''));
-    var bXls = el('button', 'report-export-button', T('📊 Excel', '📊 Excel'));
+    var bXls = el('button', 'report-export-button', T('تصدير Excel', 'Export Excel'));
     bXls.type = 'button';
-    bXls.onclick = function (e) { e.stopPropagation(); onExcel(); };
+    bXls.onclick = function (e) {
+      e.stopPropagation();
+      if (!triggerNativeExport('excel')) onExcel();
+    };
 
-    var bPdf = el('button', 'report-export-button', T('📄 PDF', '📄 PDF'));
+    var bPdf = el('button', 'report-export-button', T('تصدير PDF', 'Export PDF'));
     bPdf.type = 'button';
-    bPdf.onclick = function (e) { e.stopPropagation(); onPdf(); };
+    bPdf.onclick = function (e) {
+      e.stopPropagation();
+      if (!triggerNativeExport('pdf')) onPdf();
+    };
 
     acts.appendChild(bXls);
     acts.appendChild(bPdf);
@@ -2270,23 +2320,25 @@
     stats.parentNode.insertBefore(wrap, stats);
   }
 
-  /* Note 7: Unify local backup card title to "بيانات النسخة المحلية" */
+  /* Note 7: Remove duplicate first header, keep single floppy-disk header at top of Local Backup card */
   function unifyBackupCardTitle() {
     var grid = document.querySelector('.more-page-section .backup-grid');
     if (!grid) return;
-    if (!grid.querySelector('.masroof-backup-unified-title')) {
-      var h = document.createElement('div');
-      h.className = 'masroof-backup-unified-title';
-      h.textContent = '💾 ' + T('بيانات النسخة المحلية', 'Local Backup Data');
-      grid.insertBefore(h, grid.firstChild);
-    }
     var heads = grid.querySelectorAll('.backup-card-head');
+    if (heads.length > 0) {
+      heads[0].style.setProperty('display', 'none', 'important');
+    }
+    var titleEl = grid.querySelector('.masroof-backup-unified-title');
+    if (!titleEl) {
+      titleEl = document.createElement('div');
+      titleEl.className = 'masroof-backup-unified-title';
+      titleEl.textContent = '💾 ' + T('بيانات النسخة المحلية', 'Local Backup Data');
+    }
+    if (grid.firstChild !== titleEl) {
+      grid.insertBefore(titleEl, grid.firstChild);
+    }
     Array.prototype.forEach.call(heads, function (hd, idx) {
       if (idx > 0) hd.style.setProperty('display', 'none', 'important');
-      else {
-        var h2 = hd.querySelector('h2');
-        if (h2) h2.textContent = T('بيانات النسخة المحلية', 'Local Backup Data');
-      }
     });
   }
 
