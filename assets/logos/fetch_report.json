@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-12-24T20:14:55Z",
+  "timestamp": "2026-12-24T20:17:44Z",
   "total_brands": 427,
-  "downloaded_count": 271,
-  "failed_count": 156,
+  "downloaded_count": 272,
+  "failed_count": 155,
   "downloaded_ids": [
     "abdel_wahab",
     "abdul_samad_al_qurashi",
@@ -82,6 +82,7 @@
     "dominos",
     "dubai_phone",
     "dukes",
+    "dunkin",
     "e_and_etisalat",
     "ecco",
     "el_abd",
@@ -322,7 +323,6 @@
     "didi",
     "dolato",
     "dream_2000",
-    "dunkin",
     "eatery",
     "egyptair",
     "el_khabaz",
@@ -1176,8 +1176,8 @@
     {
       "id": "dunkin",
       "filename": "dunkin.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "source": "wikipedia:Dunkin'"
     },
     {
       "id": "e_and_etisalat",
@@ -1663,7 +1663,7 @@
       "id": "iram_jewelry",
       "filename": "iram_jewelry.png",
       "ok": true,
-      "source": "official-site:http://iramjewelry.com/cdn/shop/files/10426215_994582390568017_6319878909555128921_n.jpg?v=1691577512"
+      "source": "cached-disk"
     },
     {
       "id": "jo_malone",
