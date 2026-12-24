@@ -512,6 +512,11 @@
   /* ---------------- Intercept localStorage: stamp subcategory + protect edits ---------------- */
   var OVERRIDES_KEY = 'masroof-subcat-overrides-v1';
 
+  function expFallbackKey(it) {
+    if (!it) return '';
+    return 'fb|' + (it.date || '') + '|' + (+it.amount || 0) + '|' + String(it.shopName || it.note || '').trim();
+  }
+
   function loadOverrides() {
     try {
       var o = JSON.parse(localStorage.getItem(OVERRIDES_KEY) || '{}');
@@ -527,8 +532,9 @@
     var changed = false;
     for (var i = 0; i < arr.length; i++) {
       var it = arr[i];
-      if (!it || !it.id || !ov[it.id]) continue;
-      var p = ov[it.id];
+      if (!it) continue;
+      var p = (it.id && ov[it.id]) || ov[expFallbackKey(it)];
+      if (!p) continue;
       if (p.category && it.category !== p.category) { it.category = p.category; changed = true; }
       if (typeof p.subcategory === 'string' && it.subcategory !== p.subcategory) { it.subcategory = p.subcategory; changed = true; }
       if (p.paymentMethod && it.paymentMethod !== p.paymentMethod) { it.paymentMethod = p.paymentMethod; changed = true; }
@@ -539,6 +545,12 @@
       }
     }
     return changed;
+  }
+
+  if (window.MasroofCategoriesDB) {
+    window.MasroofCategoriesDB.applyOverrides = applyOverridesToExpenses;
+    window.MasroofCategoriesDB.expFallbackKey = expFallbackKey;
+    window.MasroofCategoriesDB.uiVersion = '4.4-ui-polish';
   }
 
   try {
@@ -942,6 +954,53 @@
     catsMount.appendChild(buildSection('transfers', 'التحويلات', 'Transfers', '⇄', [{ id: 'grp_transfers', ar: 'التحويلات', en: 'Transfers', icon: '🔄', subcategories: tree.transfers || [] }], 'transfers'));
   }
 
+  function cleanOverviewAndShortcuts() {
+    var db = DB();
+    /* 1. Categories page heading: remove any mention of shortcuts */
+    var catSec = document.querySelector('.categories-page-section');
+    if (catSec) {
+      var h1 = catSec.querySelector('.page-heading h1');
+      if (h1) {
+        var desiredH1 = T('التصنيفات', 'Categories');
+        if (h1.textContent.trim() !== desiredH1) h1.textContent = desiredH1;
+      }
+      var p = catSec.querySelector('.page-heading p');
+      if (p) {
+        var desiredP = T('عدّل الأسماء أو أضف تصنيفات وفئات فرعية تناسبك.', 'Edit names or add categories and subcategories that fit you.');
+        if (p.textContent.trim() !== desiredP) p.textContent = desiredP;
+      }
+    }
+
+    /* 2. Overview: hide Tip of the Day & remove "قل: GM 42" from voice button */
+    var tip = document.querySelector('.tip-card');
+    if (tip) tip.style.setProperty('display', 'none', 'important');
+
+    var voiceBtns = document.querySelectorAll('.capture-row > button.capture-button');
+    Array.prototype.forEach.call(voiceBtns, function (btn) {
+      if (btn.classList.contains('ai-capture') || btn.classList.contains('ai-receipt-capture')) return;
+      var sm = btn.querySelector('small');
+      if (sm && /(GM|42|قل:|Say:)/i.test(sm.textContent || '')) {
+        sm.style.setProperty('display', 'none', 'important');
+      }
+    });
+
+    /* 3. Replace remaining short codes (FD, TR, SH, etc.) in recent expenses icons with emoji */
+    if (db) {
+      var icons = document.querySelectorAll('.expense-icon:not(.has-brand)');
+      Array.prototype.forEach.call(icons, function (ic) {
+        var txt = (ic.textContent || '').trim();
+        if (!txt) return;
+        if (/^[A-Z]{1,4}$/.test(txt)) {
+          var emoji = db.getIcon(txt);
+          if (emoji && emoji !== txt) {
+            ic.textContent = emoji;
+            ic.classList.add('cat-emoji-icon');
+          }
+        }
+      });
+    }
+  }
+
   /* ---------------- Global Observer ---------------- */
   var scheduled = false;
   function tick() {
@@ -951,6 +1010,7 @@
     lastLang = ln;
 
     enhanceQuickAdd();
+    cleanOverviewAndShortcuts();
     var recForm = document.querySelector('.recurring-create-form');
     if (recForm) enhancePlanningForm(recForm);
     var preForm = document.querySelector('.prepaid-create-form');
@@ -1014,7 +1074,10 @@
   function loadExpenses() {
     try {
       var arr = JSON.parse(localStorage.getItem('masroof-expenses-v1') || '[]');
-      return Array.isArray(arr) ? arr : [];
+      if (!Array.isArray(arr)) return [];
+      var db = DB();
+      if (db && db.applyOverrides) db.applyOverrides(arr);
+      return arr;
     } catch (e) { return []; }
   }
 
@@ -1169,7 +1232,8 @@
         var nextSub = subSel.value || optVal || chosenSub || '';
         var nextPay = paySel.value;
 
-        needReload = (nextCat !== cur.category) || (nextPay !== cur.paymentMethod);
+        var origPay = cur.paymentMethod || (methods[0] ? methods[0].id : 'cash');
+        needReload = (nextCat !== (cur.category || '')) || (nextPay !== origPay);
 
         var updated = Object.assign({}, cur, {
           category: nextCat,
@@ -1186,15 +1250,15 @@
         try {
           var ov = JSON.parse(localStorage.getItem('masroof-subcat-overrides-v1') || '{}');
           if (!ov || typeof ov !== 'object') ov = {};
-          if (updated.id) {
-            ov[updated.id] = {
-              category: nextCat,
-              subcategory: nextSub,
-              paymentMethod: nextPay,
-              walletSourceId: updated.walletSourceId || ''
-            };
-            localStorage.setItem('masroof-subcat-overrides-v1', JSON.stringify(ov));
-          }
+          var patch = {
+            category: nextCat,
+            subcategory: nextSub,
+            paymentMethod: nextPay,
+            walletSourceId: updated.walletSourceId || ''
+          };
+          if (updated.id) ov[updated.id] = patch;
+          if (db && db.expFallbackKey) ov[db.expFallbackKey(updated)] = patch;
+          localStorage.setItem('masroof-subcat-overrides-v1', JSON.stringify(ov));
           localStorage.setItem('masroof-expenses-v1', JSON.stringify(list));
           localStorage.setItem('masroof-sync-dirty', '1');
         } catch (e) {}
@@ -1316,7 +1380,10 @@
   function loadExpenses() {
     try {
       var arr = JSON.parse(localStorage.getItem('masroof-expenses-v1') || '[]');
-      return Array.isArray(arr) ? arr : [];
+      if (!Array.isArray(arr)) return [];
+      var db = DB();
+      if (db && db.applyOverrides) db.applyOverrides(arr);
+      return arr;
     } catch (e) { return []; }
   }
 
@@ -1559,12 +1626,14 @@
     });
 
     if (reportMode === 'main') {
-      origRows.forEach(function (n) { n.style.display = ''; });
-      if (subContainer) subContainer.style.display = 'none';
+      reportPanel.classList.remove('masroof-subcat-mode');
+      origRows.forEach(function (n) { n.style.removeProperty('display'); });
+      if (subContainer) subContainer.style.setProperty('display', 'none', 'important');
       return;
     }
 
-    origRows.forEach(function (n) { n.style.display = 'none'; });
+    reportPanel.classList.add('masroof-subcat-mode');
+    origRows.forEach(function (n) { n.style.setProperty('display', 'none', 'important'); });
     if (!subContainer) {
       subContainer = el('div', 'masroof-subcat-report-rows');
       reportPanel.appendChild(subContainer);

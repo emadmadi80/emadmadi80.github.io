@@ -3125,3 +3125,86 @@ html:root[data-theme=dark] :is(#root, body) .masroof-report-mode-toggle .rmode-b
   color: var(--ink-soft, #5a6b7d) !important;
   margin-inline-start: 4px !important;
 }
+
+/* ===== UI Polish v4.4: Hide Tip of the Day, Subcategory Report Mode, Compact Expenses Table, Emoji Icons ===== */
+:is(#root, body) .tip-card {
+  display: none !important;
+}
+
+/* Hide main-category report rows when Subcategory mode is active */
+:is(#root, body) .report-panel.masroof-subcat-mode > .report-row,
+:is(#root, body) .report-panel.masroof-subcat-mode > .empty-state {
+  display: none !important;
+}
+
+/* Recent expenses emoji icon (replaces FD/TR/SH codes) */
+:is(#root, body) .expense-icon.cat-emoji-icon {
+  font-size: 16px !important;
+  line-height: 1 !important;
+}
+
+/* Compact Expenses Table (~20% narrower columns, minimal start margin before Date, 5-6 digit amounts safe) */
+:is(#root, body) .expenses-page-section .table-panel {
+  padding: 6px 2px !important;
+}
+:is(#root, body) .expenses-page-section .table-panel table {
+  min-width: 580px !important;
+  width: 100% !important;
+}
+:is(#root, body) .expenses-page-section .table-panel thead th {
+  padding: 8px 4px !important;
+  font-size: 10px !important;
+}
+:is(#root, body) .expenses-page-section .table-panel td {
+  padding: 8px 4px !important;
+  font-size: 10.5px !important;
+}
+:is(#root, body) .expenses-page-section .table-panel th:nth-child(1),
+:is(#root, body) .expenses-page-section .table-panel td:nth-child(1) {
+  width: 12% !important;
+  min-width: 68px !important;
+  padding-inline-start: 2px !important;
+}
+:is(#root, body) .expenses-page-section .table-panel th:nth-child(2),
+:is(#root, body) .expenses-page-section .table-panel td:nth-child(2) {
+  width: 19% !important;
+  min-width: 106px !important;
+}
+:is(#root, body) .expenses-page-section .table-panel th:nth-child(3),
+:is(#root, body) .expenses-page-section .table-panel td:nth-child(3) {
+  width: 13% !important;
+  min-width: 76px !important;
+  white-space: nowrap !important;
+  font-variant-numeric: tabular-nums !important;
+}
+:is(#root, body) .expenses-page-section .table-panel th:nth-child(4),
+:is(#root, body) .expenses-page-section .table-panel td:nth-child(4) {
+  width: 26% !important;
+  min-width: 150px !important;
+}
+:is(#root, body) .expenses-page-section .table-panel th:nth-child(5),
+:is(#root, body) .expenses-page-section .table-panel td:nth-child(5) {
+  width: 11% !important;
+  min-width: 66px !important;
+}
+:is(#root, body) .expenses-page-section .table-panel th:nth-child(6),
+:is(#root, body) .expenses-page-section .table-panel td:nth-child(6) {
+  width: 10% !important;
+  min-width: 58px !important;
+}
+:is(#root, body) .expenses-page-section .table-panel th:nth-child(7),
+:is(#root, body) .expenses-page-section .table-panel td:nth-child(7) {
+  width: 9% !important;
+  min-width: 56px !important;
+}
+@media (max-width: 720px) {
+  :is(#root, body) .expenses-page-section .table-panel table {
+    min-width: 580px !important;
+    width: 580px !important;
+  }
+  :is(#root, body) .expenses-page-section .table-panel th:nth-child(4),
+  :is(#root, body) .expenses-page-section .table-panel td:nth-child(4) {
+    width: 150px !important;
+    min-width: 150px !important;
+  }
+}
