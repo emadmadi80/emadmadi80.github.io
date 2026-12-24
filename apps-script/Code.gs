@@ -7,7 +7,7 @@
  */
 
 const CONFIG = {
-  WEBHOOK_SECRET: "CHANGE_THIS_TO_A_LONG_PRIVATE_SECRET",
+  WEBHOOK_SECRET: "Masroof-2026-product-key-emad@2374480",
   BACKUP_FOLDER_NAME: "MASROOF Background Sync",
   DEVICE_FILE_PREFIX: "MASROOF-",
   MAX_DEVICE_NAME_LENGTH: 60,
@@ -348,7 +348,8 @@ function parseReceipt_(request) {
     "Rules:",
     "- amount: the FINAL total paid (الإجمالي النهائي / الصافي / Total / Grand Total). Do NOT use Subtotal (المجموع الفرعي), VAT alone, Cash tendered (المدفوع) when change exists, or Change (الباقي). Must be a positive number.",
     "- shop: the store, market, pharmacy, or restaurant name printed at the top or bottom of the receipt (clean name without phone numbers or addresses). If a well-known brand logo/name appears, write it cleanly.",
-    "- category: choose the best matching category CODE from the list below based on the store name AND the purchased items (e.g., vegetables/fruits -> groceries/produce, sushi/food -> restaurant).",
+    "- category: choose the best matching main category CODE from the list below based on the store name AND the purchased items (e.g., vegetables/fruits -> FD, cafe -> FD, sweets -> FD).",
+    "- subcategory: choose the most specific subcategory name from the parentheses of that category (e.g., hypermarket, cafes, sweets, restaurants, pharmacy, fuel). If unsure, use empty string.",
     "- payment: choose the payment method ID from the list if clearly shown on the receipt (e.g., Visa/Card/Mastercard/نقدي/Cash/Wallet). Otherwise use an empty string.",
     "- date: YYYY-MM-DD extracted from the receipt (convert DD/MM/YYYY or MM/DD/YYYY carefully; in Egypt DD/MM/YYYY is common unless month > 12). If missing or unreadable, default to " + today + ".",
     "- note: a very short summary of key purchased items or branch if helpful (max 60 chars), otherwise empty string.",
