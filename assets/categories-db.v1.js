@@ -942,3 +942,261 @@
   else boot();
 })();
 
+/* MASROOF — Quick Edit Expense (Category + Payment Method only) v1.0
+   - Adds a ✏️ edit button next to the delete button in the Expenses table and Overview recent list.
+   - Allows editing ONLY:
+     1) Main Category + Subcategory (cascading dropdowns)
+     2) Payment Method (auto-updates walletSourceId if linked in Wallet)
+*/
+(function () {
+  'use strict';
+
+  function isAr() {
+    var shell = document.querySelector('.app-shell');
+    if (shell) {
+      if (shell.classList.contains('is-english')) return false;
+      if (shell.classList.contains('is-arabic')) return true;
+    }
+    return (document.documentElement.getAttribute('lang') || 'ar') !== 'en';
+  }
+  function T(a, e) { return isAr() ? a : e; }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function DB() { return window.MasroofCategoriesDB; }
+
+  function loadExpenses() {
+    try {
+      var arr = JSON.parse(localStorage.getItem('masroof-expenses-v1') || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+
+  function loadPaymentMethods() {
+    var ids = ['cash', 'card', 'wallet'];
+    var names = { cash: { ar: 'نقد', en: 'Cash' }, card: { ar: 'بطاقة', en: 'Card' }, wallet: { ar: 'محفظة', en: 'Wallet' } };
+    try {
+      var p = JSON.parse(localStorage.getItem('masroof-payment-methods-v1') || 'null');
+      if (Array.isArray(p) && p.length) ids = p;
+    } catch (e) {}
+    try {
+      var n = JSON.parse(localStorage.getItem('masroof-payment-method-names-v1') || 'null');
+      if (n && typeof n === 'object') names = Object.assign(names, n);
+    } catch (e) {}
+    return ids.map(function (id) {
+      var nm = names[id] || {};
+      return { id: id, label: isAr() ? (nm.ar || nm.en || id) : (nm.en || nm.ar || id) };
+    });
+  }
+
+  function parseAmt(str) {
+    var s = String(str || '')
+      .replace(/[٠-٩]/g, function (c) { return String(c.charCodeAt(0) - 1632); })
+      .replace(/[^0-9.]/g, '');
+    var n = parseFloat(s);
+    return isFinite(n) ? n : NaN;
+  }
+
+  function findExpenseMatch(dateText, amtNum, shopText) {
+    var list = loadExpenses();
+    var dateMatch = String(dateText || '').match(/\d{4}-\d{2}-\d{2}/);
+    var dt = dateMatch ? dateMatch[0] : '';
+    var timeMatch = String(dateText || '').match(/\d{2}:\d{2}/);
+    var tm = timeMatch ? timeMatch[0] : '';
+    var sh = String(shopText || '').trim();
+
+    var bestIdx = -1, bestScore = -1;
+    for (var i = 0; i < list.length; i++) {
+      var it = list[i];
+      if (!it) continue;
+      if (dt && it.date !== dt) continue;
+      if (isFinite(amtNum) && Math.abs((+it.amount || 0) - amtNum) > 0.01) continue;
+      var score = 10;
+      if (tm && it.time && it.time.indexOf(tm) === 0) score += 5;
+      if (sh && it.shopName && sh.indexOf(it.shopName) !== -1) score += 8;
+      if (sh && it.note && sh.indexOf(it.note) !== -1) score += 3;
+      if (score > bestScore) {
+        bestScore = score;
+        bestIdx = i;
+      }
+    }
+    return bestIdx >= 0 ? { list: list, index: bestIdx, item: list[bestIdx] } : null;
+  }
+
+  function openEditExpenseModal(match) {
+    if (!match || !match.item) return;
+    var item = match.item;
+    var db = DB();
+
+    var back = el('div', 'app-dialog-backdrop');
+    var dlg = el('section', 'app-dialog rec-dialog');
+    dlg.setAttribute('role', 'dialog');
+    dlg.setAttribute('aria-modal', 'true');
+    dlg.setAttribute('dir', isAr() ? 'rtl' : 'ltr');
+    dlg.onclick = function (e) { e.stopPropagation(); };
+
+    var head = el('div', 'rec-head');
+    head.appendChild(el('div', 'app-dialog-mark', '✏️'));
+    var cp = el('div', 'app-dialog-copy');
+    cp.appendChild(el('h2', '', T('تعديل المصروف', 'Edit Expense')));
+    var summaryTxt = [item.shopName || item.note || '', (+item.amount || 0).toLocaleString('en-US'), item.date || ''].filter(Boolean).join(' · ');
+    cp.appendChild(el('p', '', summaryTxt));
+    head.appendChild(cp);
+    dlg.appendChild(head);
+
+    /* 1. Main Category */
+    var fCat = el('div', 'wl-fld');
+    fCat.appendChild(el('label', '', T('التصنيف الرئيسي', 'Main Category')));
+    var mainSel = el('select');
+    var groups = (db && db.groups) || [];
+    groups.forEach(function (g) {
+      var o = el('option', '', (g.icon ? g.icon + ' ' : '') + (isAr() ? g.ar : g.en));
+      o.value = g.code;
+      if (g.code === item.category) o.selected = true;
+      mainSel.appendChild(o);
+    });
+    fCat.appendChild(mainSel);
+    dlg.appendChild(fCat);
+
+    /* 2. Subcategory (cascading) */
+    var fSub = el('div', 'wl-fld');
+    fSub.appendChild(el('label', '', T('التصنيف الفرعي', 'Subcategory')));
+    var subSel = el('select');
+    function fillSubs(code, preSub) {
+      subSel.textContent = '';
+      var def = el('option', '', T('— بدون تصنيف فرعي —', '— No subcategory —'));
+      def.value = '';
+      subSel.appendChild(def);
+      var g = db && db.getGroup ? db.getGroup(code) : null;
+      if (g && g.subcategories) {
+        g.subcategories.forEach(function (s) {
+          var o = el('option', '', (s.icon ? s.icon + ' ' : '') + (isAr() ? s.ar : s.en));
+          o.value = s.id;
+          if (preSub && s.id === preSub) o.selected = true;
+          subSel.appendChild(o);
+        });
+      }
+    }
+    fillSubs(mainSel.value, item.subcategory || '');
+    mainSel.addEventListener('change', function () { fillSubs(mainSel.value, ''); });
+    fSub.appendChild(subSel);
+    dlg.appendChild(fSub);
+
+    /* 3. Payment Method */
+    var fPay = el('div', 'wl-fld');
+    fPay.appendChild(el('label', '', T('وسيلة الدفع', 'Payment Method')));
+    var paySel = el('select');
+    var methods = loadPaymentMethods();
+    methods.forEach(function (m) {
+      var o = el('option', '', m.label);
+      o.value = m.id;
+      if (m.id === item.paymentMethod) o.selected = true;
+      paySel.appendChild(o);
+    });
+    fPay.appendChild(paySel);
+    dlg.appendChild(fPay);
+
+    var close = function () { back.remove(); };
+    var acts = el('div', 'app-dialog-actions');
+    var cancel = el('button', 'app-dialog-cancel', T('إلغاء', 'Cancel'));
+    cancel.type = 'button';
+    cancel.onclick = close;
+
+    var save = el('button', 'app-dialog-confirm', T('حفظ التعديل', 'Save Changes'));
+    save.type = 'button';
+    save.onclick = function () {
+      var list = loadExpenses();
+      var idx = list.findIndex(function (x) { return x && x.id === item.id; });
+      if (idx < 0) idx = match.index;
+      if (idx >= 0 && list[idx]) {
+        var nextCat = mainSel.value;
+        var nextSub = subSel.value || '';
+        var nextPay = paySel.value;
+        var updated = Object.assign({}, list[idx], {
+          category: nextCat,
+          subcategory: nextSub,
+          paymentMethod: nextPay
+        });
+        if (window.MasroofWallet && typeof window.MasroofWallet.resolve === 'function') {
+          var resolvedSid = window.MasroofWallet.resolve(nextPay);
+          if (resolvedSid) updated.walletSourceId = resolvedSid;
+          else delete updated.walletSourceId;
+        }
+        list[idx] = updated;
+        try {
+          localStorage.setItem('masroof-expenses-v1', JSON.stringify(list));
+          localStorage.setItem('masroof-sync-dirty', '1');
+        } catch (e) {}
+      }
+      close();
+      window.location.reload();
+    };
+
+    acts.appendChild(cancel);
+    acts.appendChild(save);
+    dlg.appendChild(acts);
+    back.appendChild(dlg);
+    back.onclick = close;
+    document.body.appendChild(back);
+  }
+
+  function injectExpenseEditButtons() {
+    /* 1. Expenses Table rows */
+    var rows = document.querySelectorAll('.expenses-page-section .table-panel tbody tr');
+    Array.prototype.forEach.call(rows, function (tr) {
+      if (tr.querySelector('.masroof-exp-edit-btn')) return;
+      var delBtn = tr.querySelector('.delete-ghost');
+      if (!delBtn) return;
+      var editBtn = el('button', 'edit-ghost masroof-exp-edit-btn', '✏️');
+      editBtn.type = 'button';
+      editBtn.title = T('تعديل التصنيف أو وسيلة الدفع', 'Edit category or payment method');
+      editBtn.style.marginInlineEnd = '4px';
+      editBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var tds = tr.querySelectorAll('td');
+        var dateTxt = tds[0] ? tds[0].textContent : '';
+        var amtNum = parseAmt(tds[2] ? tds[2].textContent : '');
+        var shopTxt = tds[3] ? tds[3].textContent : '';
+        var m = findExpenseMatch(dateTxt, amtNum, shopTxt);
+        if (m) openEditExpenseModal(m);
+      });
+      delBtn.parentNode.insertBefore(editBtn, delBtn);
+    });
+
+    /* 2. Overview recent expenses items */
+    var items = document.querySelectorAll('.recent-panel .expense-item');
+    Array.prototype.forEach.call(items, function (row) {
+      if (row.querySelector('.masroof-exp-edit-btn')) return;
+      var delBtn = row.querySelector('.delete-ghost');
+      if (!delBtn) return;
+      var editBtn = el('button', 'edit-ghost masroof-exp-edit-btn', '✏️');
+      editBtn.type = 'button';
+      editBtn.title = T('تعديل التصنيف أو وسيلة الدفع', 'Edit category or payment method');
+      editBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var smallTxt = (row.querySelector('.expense-main small') || {}).textContent || '';
+        var bTxt = (row.querySelector('.expense-main b') || {}).textContent || '';
+        var amtNum = parseAmt((row.querySelector('strong') || {}).textContent || '');
+        var m = findExpenseMatch(smallTxt, amtNum, bTxt + ' ' + smallTxt);
+        if (m) openEditExpenseModal(m);
+      });
+      delBtn.parentNode.insertBefore(editBtn, delBtn);
+    });
+  }
+
+  var sched = false;
+  function run() { sched = false; injectExpenseEditButtons(); }
+  function ping() { if (!sched) { sched = true; requestAnimationFrame(run); } }
+
+  function init() {
+    var root = document.getElementById('root') || document.body;
+    new MutationObserver(ping).observe(root, { childList: true, subtree: true });
+    ping();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
