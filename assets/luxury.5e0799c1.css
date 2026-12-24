@@ -3507,3 +3507,27 @@ html:root[data-theme=dark] :is(#root, body) .masroof-custom-logo-img {
   padding-top: 2px !important;
   padding-bottom: 10px !important;
 }
+
+/* ===== Polish Verified v5.5 ===== */
+/* Overview category pills: shift text slightly closer to emoji icon & prevent clipping */
+:is(#root, body) .category-pill,
+:is(#root, body) .overview-grid .category-pill {
+  gap: 3px !important;
+  padding: 5px 6px !important;
+}
+:is(#root, body) .category-pill span {
+  margin-inline-start: 0 !important;
+  padding-inline-start: 0 !important;
+  font-size: 10px !important;
+}
+/* Main & Subcategory details modals: top close button on top-right */
+.report-details .panel-title {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+}
+.report-details .panel-title > button:last-child {
+  margin-inline-start: auto !important;
+}

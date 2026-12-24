@@ -550,8 +550,8 @@
   if (window.MasroofCategoriesDB) {
     window.MasroofCategoriesDB.applyOverrides = applyOverridesToExpenses;
     window.MasroofCategoriesDB.expFallbackKey = expFallbackKey;
-    window.MasroofCategoriesDB.uiVersion = '5.4-polish-fixes';
-    window.MasroofCategoriesDB.appVersion = 'V2.26122576';
+    window.MasroofCategoriesDB.uiVersion = '5.5-polish-verified';
+    window.MasroofCategoriesDB.appVersion = 'V2.26122577';
   }
 
   try {
@@ -1016,7 +1016,7 @@
   function cleanOverviewAndShortcuts() {
     var db = DB();
     /* 0. Sync displayed app version in topbar & sidebar */
-    var targetVer = (db && db.appVersion) ? db.appVersion : 'V2.26122576';
+    var targetVer = (db && db.appVersion) ? db.appVersion : 'V2.26122577';
     var verEls = document.querySelectorAll('.app-version');
     Array.prototype.forEach.call(verEls, function (elVer) {
       if (elVer.textContent.trim() !== targetVer) elVer.textContent = targetVer;
@@ -1514,6 +1514,54 @@
     return best;
   }
 
+  function scrubSubcatFromNode(rootNode, db) {
+    if (!rootNode || !db) return;
+    Array.prototype.forEach.call(rootNode.querySelectorAll('.exp-subcat-badge, .subcat-badge, .subcat-chip'), function (b) {
+      b.remove();
+    });
+    var walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, null, false);
+    var textNodes = [];
+    var n;
+    while ((n = walker.nextNode())) {
+      if (n.parentElement && n.parentElement.closest && n.parentElement.closest('.brand-badge')) continue;
+      textNodes.push(n);
+    }
+    var subTerms = [];
+    if (Array.isArray(db.groups)) {
+      db.groups.forEach(function (g) {
+        (g.subcategories || []).forEach(function (sc) {
+          if (sc.ar) subTerms.push(sc.ar);
+          if (sc.en) subTerms.push(sc.en);
+        });
+      });
+    }
+    subTerms.sort(function (a, b) { return b.length - a.length; });
+    var escTerms = subTerms.map(function (t) { return String(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).filter(Boolean);
+    var emojiRange = '[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE00}-\u{FE0F}\u{200D}]*';
+    var termPattern = escTerms.length ? '(?:' + escTerms.join('|') + ')' : '';
+
+    textNodes.forEach(function (tn) {
+      var orig = tn.nodeValue || '';
+      if (!orig.trim()) return;
+      var s = orig;
+      if (termPattern) {
+        /* Remove " · [emojis] [subcat]" */
+        s = s.replace(new RegExp('\s*[·•\|]\s*' + emojiRange + '\s*' + termPattern + '\s*(?=\s*(?:[·•\|]|$))', 'giu'), ' ');
+        /* Remove "[emojis] [subcat] · " */
+        s = s.replace(new RegExp('(?:^|\s)' + emojiRange + '\s*' + termPattern + '\s*[·•\|]\s*', 'giu'), ' ');
+        /* Remove standalone "[emojis] [subcat]" if exact/trimmed */
+        var trimmed = s.trim();
+        if (new RegExp('^' + emojiRange + '\s*' + termPattern + '$', 'iu').test(trimmed)) {
+          s = '';
+        }
+      }
+      s = s.replace(/^[\s·•\|\-]+|[\s·•\|\-]+$/g, '')
+        .replace(/(\s*[·•\|]\s*){2,}/g, ' · ')
+        .replace(/\s{2,}/g, ' ');
+      if (s !== orig) tn.nodeValue = s;
+    });
+  }
+
   /* 1) Show Main Category + Subcategory in Expenses Table & Report Period List */
   function enhanceExpensesList() {
     var db = DB();
@@ -1555,21 +1603,13 @@
       catCell.appendChild(wrap);
 
       /* Clean duplicated subcategory label from Shop/Notes column */
-      if (tds[3] && db.stripSubcatFromNote) {
-        Array.prototype.forEach.call(tds[3].querySelectorAll('.exp-subcat-badge, .subcat-badge, .subcat-chip'), function (b) {
-          b.remove();
-        });
-        Array.prototype.forEach.call(tds[3].querySelectorAll('.table-shop-name, .table-note, span, b, small'), function (elNode) {
-          if (elNode.children && elNode.children.length > 0) return;
-          if (elNode.closest && elNode.closest('.brand-badge')) return;
-          var orig = elNode.textContent || '';
-          if (!orig.trim()) return;
-          var cleaned = db.stripSubcatFromNote(orig, meta.sub);
-          if (cleaned !== orig.trim()) {
-            elNode.textContent = cleaned;
-          }
-        });
+      if (tds[3]) {
+        scrubSubcatFromNode(tds[3], db);
       }
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('.expenses-page-section .table-panel tbody tr td:nth-child(4)'), function (cell) {
+      scrubSubcatFromNode(cell, db);
     });
 
     var repRows = document.querySelectorAll('.report-expenses-list .period-expense-row');
@@ -1964,17 +2004,50 @@
     return false;
   }
 
+  function getNativeExportButton(kind) {
+    var sec = document.querySelector('.reports-page-section');
+    if (!sec) return null;
+    var btns = sec.querySelectorAll('.report-export-actions:not(.masroof-subcat-export-actions):not(.masroof-det-export-actions) button, .report-export-button:not(.masroof-subcat-export-actions button):not(.masroof-det-export-actions button)');
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      if (b.closest('.masroof-subcat-panel') || b.closest('.masroof-subcat-export-actions') || b.closest('.masroof-det-export-actions')) continue;
+      var tx = (b.textContent || '').toLowerCase();
+      if (kind === 'excel' && (tx.indexOf('excel') !== -1 || tx.indexOf('csv') !== -1 || tx.indexOf('xls') !== -1)) return b;
+      if (kind === 'pdf' && tx.indexOf('pdf') !== -1) return b;
+    }
+    return null;
+  }
+
+  function triggerNativeExport(kind) {
+    var b = getNativeExportButton(kind);
+    if (b) { b.click(); return true; }
+    return false;
+  }
+
   function buildExportButtonsBar(onExcel, onPdf, extraClass) {
     var acts = el('div', 'report-export-actions' + (extraClass ? ' ' + extraClass : ''));
-    var bXls = el('button', 'report-export-button', T('تصدير Excel', 'Export Excel'));
+    var nativeXls = getNativeExportButton('excel');
+    var nativePdf = getNativeExportButton('pdf');
+
+    var bXls = el('button', 'report-export-button');
     bXls.type = 'button';
+    if (nativeXls && nativeXls.innerHTML) {
+      bXls.innerHTML = nativeXls.innerHTML;
+    } else {
+      bXls.textContent = T('تصدير Excel', 'Export Excel');
+    }
     bXls.onclick = function (e) {
       e.stopPropagation();
       if (!triggerNativeExport('excel')) onExcel();
     };
 
-    var bPdf = el('button', 'report-export-button', T('تصدير PDF', 'Export PDF'));
+    var bPdf = el('button', 'report-export-button');
     bPdf.type = 'button';
+    if (nativePdf && nativePdf.innerHTML) {
+      bPdf.innerHTML = nativePdf.innerHTML;
+    } else {
+      bPdf.textContent = T('تصدير PDF', 'Export PDF');
+    }
     bPdf.onclick = function (e) {
       e.stopPropagation();
       if (!triggerNativeExport('pdf')) onPdf();
@@ -2365,4 +2438,29 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+})();
+
+
+(function () {
+  'use strict';
+  function moveMainModalCloseToRight() {
+    var modals = document.querySelectorAll('.report-details:not(.masroof-subcat-modal)');
+    Array.prototype.forEach.call(modals, function (dlg) {
+      var head = dlg.querySelector('.panel-title');
+      if (!head) return;
+      var btns = head.querySelectorAll('button');
+      if (!btns.length) return;
+      var closeBtn = btns[btns.length - 1];
+      if (head.firstElementChild !== closeBtn) {
+        head.insertBefore(closeBtn, head.firstElementChild);
+      }
+      closeBtn.style.marginInlineStart = '0';
+      closeBtn.style.marginInlineEnd = 'auto';
+    });
+  }
+  var s = false;
+  function ping() { if (!s) { s = true; requestAnimationFrame(function () { s = false; moveMainModalCloseToRight(); }); } }
+  var root = document.getElementById('root') || document.body;
+  if (root) new MutationObserver(ping).observe(root, { childList: true, subtree: true });
+  ping();
 })();
