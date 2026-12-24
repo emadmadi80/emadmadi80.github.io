@@ -550,7 +550,7 @@
   if (window.MasroofCategoriesDB) {
     window.MasroofCategoriesDB.applyOverrides = applyOverridesToExpenses;
     window.MasroofCategoriesDB.expFallbackKey = expFallbackKey;
-    window.MasroofCategoriesDB.uiVersion = '4.4-ui-polish';
+    window.MasroofCategoriesDB.uiVersion = '4.5-subcat-report-fix';
   }
 
   try {
@@ -1619,8 +1619,8 @@
 
     var subContainer = reportPanel.querySelector('.masroof-subcat-report-rows');
     var origRows = [];
-    Array.prototype.forEach.call(reportPanel.children, function (ch) {
-      if (ch.classList && (ch.classList.contains('report-row') || ch.classList.contains('empty-state'))) {
+    Array.prototype.forEach.call(reportPanel.querySelectorAll('.report-row, .empty-state'), function (ch) {
+      if (!ch.closest('.masroof-subcat-report-rows')) {
         origRows.push(ch);
       }
     });
@@ -1638,7 +1638,7 @@
       subContainer = el('div', 'masroof-subcat-report-rows');
       reportPanel.appendChild(subContainer);
     }
-    subContainer.style.display = '';
+    subContainer.style.setProperty('display', 'block', 'important');
 
     var curEl = sec.querySelector('.report-total em');
     var cur = curEl ? curEl.textContent.trim() : T('ج.م', 'EGP');

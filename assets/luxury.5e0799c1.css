@@ -3131,10 +3131,14 @@ html:root[data-theme=dark] :is(#root, body) .masroof-report-mode-toggle .rmode-b
   display: none !important;
 }
 
-/* Hide main-category report rows when Subcategory mode is active */
-:is(#root, body) .report-panel.masroof-subcat-mode > .report-row,
-:is(#root, body) .report-panel.masroof-subcat-mode > .empty-state {
+/* Hide main-category report rows (even when nested in a wrapper div) when Subcategory mode is active */
+:is(#root, body) .report-panel.masroof-subcat-mode .report-row,
+:is(#root, body) .report-panel.masroof-subcat-mode .empty-state {
   display: none !important;
+}
+:is(#root, body) .report-panel.masroof-subcat-mode .masroof-subcat-report-rows .report-row,
+:is(#root, body) .report-panel.masroof-subcat-mode .masroof-subcat-report-rows .empty-state {
+  display: grid !important;
 }
 
 /* Recent expenses emoji icon (replaces FD/TR/SH codes) */
