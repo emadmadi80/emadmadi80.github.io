@@ -3531,3 +3531,12 @@ html:root[data-theme=dark] :is(#root, body) .masroof-custom-logo-img {
 .report-details .panel-title > button:last-child {
   margin-inline-start: auto !important;
 }
+
+/* ===== Shop / Notes spacing fix v5.7 ===== */
+:is(#root, body) .expenses-page-section .table-panel td:nth-child(4) .table-shop-name {
+  margin-inline-end: 6px !important;
+}
+:is(#root, body) .expenses-page-section .table-panel td:nth-child(4) .table-note {
+  margin-inline-start: 6px !important;
+  display: inline-block !important;
+}

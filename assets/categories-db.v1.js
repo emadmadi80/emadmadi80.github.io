@@ -550,8 +550,8 @@
   if (window.MasroofCategoriesDB) {
     window.MasroofCategoriesDB.applyOverrides = applyOverridesToExpenses;
     window.MasroofCategoriesDB.expFallbackKey = expFallbackKey;
-    window.MasroofCategoriesDB.uiVersion = '5.6-hard-scrub';
-    window.MasroofCategoriesDB.appVersion = 'V2.26122578';
+    window.MasroofCategoriesDB.uiVersion = '5.7-shop-note-spacing';
+    window.MasroofCategoriesDB.appVersion = 'V2.26122579';
   }
 
   try {
@@ -1016,7 +1016,7 @@
   function cleanOverviewAndShortcuts() {
     var db = DB();
     /* 0. Sync displayed app version in topbar & sidebar */
-    var targetVer = (db && db.appVersion) ? db.appVersion : 'V2.26122578';
+    var targetVer = (db && db.appVersion) ? db.appVersion : 'V2.26122579';
     var verEls = document.querySelectorAll('.app-version');
     Array.prototype.forEach.call(verEls, function (elVer) {
       if (elVer.textContent.trim() !== targetVer) elVer.textContent = targetVer;
@@ -2491,12 +2491,15 @@
     var emojiRun = '[\\u{1F300}-\\u{1FAFF}\\u{2600}-\\u{27BF}\\u{FE00}-\\u{FE0F}\\u{200D}\\s]*';
     if (escapedLabels.length) {
       var union = '(?:' + escapedLabels.join('|') + ')';
+      // Keep separator " · " when subcategory sits between shop and note
+      s = s.replace(new RegExp('(\\S)\\s*[·•|،\\-]\\s*' + emojiRun + union + '\\s*[·•|،\\-]\\s*(\\S)', 'giu'), '$1 · $2');
       s = s.replace(new RegExp('(?:^|\\s*[·•|،\\-]\\s*)' + emojiRun + union + '(?=\\s*(?:[·•|،\\-]|$))', 'giu'), ' ');
       s = s.replace(new RegExp(emojiRun + union + '\\s*[·•|،\\-]\\s*', 'giu'), ' ');
     }
     s = s
       .replace(/^\s*[·•|\-]+\s*|\s*[·•|\-]+\s*$/g, '')
       .replace(/(\s*[·•|]\s*){2,}/g, ' · ')
+      .replace(/([A-Za-z\u0600-\u06FF])([·•|])([A-Za-z\u0600-\u06FF])/g, '$1 $2 $3')
       .replace(/\s{2,}/g, ' ');
     return s;
   }
@@ -2511,11 +2514,22 @@
       });
       var walker = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT, null, false);
       var node;
+      var textList = [];
       while ((node = walker.nextNode())) {
         if (node.parentElement && node.parentElement.closest && node.parentElement.closest('.brand-badge')) continue;
-        var orig = node.nodeValue || '';
+        textList.push(node);
+      }
+      for (var i = 0; i < textList.length; i++) {
+        var tn = textList[i];
+        var orig = tn.nodeValue || '';
         var next = cleanText(orig, escaped);
-        if (next !== orig) node.nodeValue = next;
+        if (i > 0 && orig && !/^\s/.test(orig)) {
+          var prevVal = textList[i - 1].nodeValue || '';
+          if (prevVal && !/\s$/.test(prevVal) && !/[·•|]$/.test(prevVal)) {
+            next = ' · ' + next.trim();
+          }
+        }
+        if (next !== orig) tn.nodeValue = next;
       }
     });
   }
