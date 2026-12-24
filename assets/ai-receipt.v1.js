@@ -108,6 +108,74 @@
     });
   }
 
+  function resolveSubAndGroup(it) {
+    var db = window.MasroofCategoriesDB;
+    var cat = (it && it.category) || '';
+    var sub = (it && it.subcategory) || '';
+    if (db) {
+      if (sub && db.getSubcategory && db.getSubcategory(sub)) {
+        var grp = db.groups.filter(function (g) {
+          return (g.subcategories || []).some(function (s) { return s.id === sub; });
+        })[0];
+        if (grp) cat = grp.code;
+      } else if (db.smartClassifyItem) {
+        var hit = db.smartClassifyItem({ shopName: it && it.shop, note: it && it.note, category: cat });
+        if (hit) {
+          if (hit.code) cat = hit.code;
+          if (hit.sub) sub = hit.sub;
+        }
+      }
+      if (!sub && cat && db.getGroup) {
+        var g2 = db.getGroup(cat);
+        if (g2 && g2.subcategories && g2.subcategories.length) sub = g2.subcategories[0].id;
+      }
+    }
+    return { category: cat, subcategory: sub };
+  }
+
+  function buildSubcatSelect(currentSubId, currentCatCode, onChange) {
+    var s = el('select');
+    var db = window.MasroofCategoriesDB;
+    if (db && Array.isArray(db.groups) && db.groups.length) {
+      var matched = false;
+      db.groups.forEach(function (g) {
+        var og = el('optgroup');
+        og.label = (g.icon ? g.icon + ' ' : '') + (ctx.Q !== false ? g.ar : g.en);
+        (g.subcategories || []).forEach(function (sub) {
+          var op = el('option', '', (sub.icon ? sub.icon + ' ' : '') + (ctx.Q !== false ? sub.ar : sub.en));
+          op.value = g.code + '|' + sub.id;
+          if (currentSubId && sub.id === currentSubId) { op.selected = true; matched = true; }
+          og.appendChild(op);
+        });
+        s.appendChild(og);
+      });
+      if (!matched && currentCatCode) {
+        for (var i = 0; i < s.options.length; i++) {
+          if (s.options[i].value.indexOf(currentCatCode + '|') === 0) {
+            s.options[i].selected = true;
+            break;
+          }
+        }
+      }
+      s.addEventListener('change', function () {
+        var parts = String(s.value || '').split('|');
+        onChange(parts[0] || currentCatCode, parts[1] || '');
+      });
+      return s;
+    }
+    (ctx.cats || []).forEach(function (k) {
+      var op = el('option', '', (ctx.Q !== false ? k.ar : k.en) || k.code);
+      op.value = k.code + '|';
+      if (k.code === currentCatCode) op.selected = true;
+      s.appendChild(op);
+    });
+    s.addEventListener('change', function () {
+      var parts = String(s.value || '').split('|');
+      onChange(parts[0] || '', '');
+    });
+    return s;
+  }
+
   /* Single-receipt helper used by the standard "Add receipt image" button */
   function parseSingleImage(fileOrUrl) {
     if (!canUseAI()) return Promise.resolve({ ok: false, code: configured() ? 'OFFLINE' : 'NO_CONFIG' });
@@ -115,6 +183,12 @@
       return callAIReceipt(prep.base64, prep.mimeType).then(function (items) {
         var it = items && items[0];
         if (!it) return { ok: false, code: 'EMPTY_RESULT' };
+        var res = resolveSubAndGroup(it);
+        it.category = res.category || it.category;
+        it.subcategory = res.subcategory || '';
+        if (it.subcategory && window.MasroofCategoriesDB && window.MasroofCategoriesDB.selectSubcategory) {
+          window.MasroofCategoriesDB.selectSubcategory(it.category, it.subcategory);
+        }
         return { ok: true, item: it, thumbUrl: prep.thumbUrl };
       });
     }).catch(function (err) {
@@ -265,9 +339,11 @@
         return callAIReceipt(prep.base64, prep.mimeType).then(function (items) {
           var it = items && items[0];
           if (it) {
+            var res = resolveSubAndGroup(it);
             results[myIdx] = {
               amount: it.amount || 0,
-              category: it.category || fallbackCat.code,
+              category: res.category || it.category || fallbackCat.code,
+              subcategory: res.subcategory || '',
               payment: it.payment || '',
               shop: it.shop || '',
               date: it.date || today(),
@@ -330,10 +406,12 @@
 
   function stageReview(d, items, origFiles) {
     var list = items.map(function (it, i) {
+      var res = resolveSubAndGroup(it);
       return {
         id: i, on: true,
         amount: it.amount || 0,
-        category: it.category,
+        category: res.category || it.category,
+        subcategory: res.subcategory || '',
         payment: it.payment || '',
         shop: it.shop || '',
         date: it.date || today(),
@@ -404,7 +482,7 @@
         c.appendChild(top);
 
         var g1 = el('div', 'ai-grid');
-        g1.appendChild(sel((ctx.cats || []).map(function (k) { var ic = (window.MasroofCategoriesDB && window.MasroofCategoriesDB.getIcon(k.code)) || ""; return [k.code, (ic ? ic + " " : "") + ((ctx.Q !== false ? k.ar : k.en) || k.code)]; }), x.category, function (v) { x.category = v; }));
+        g1.appendChild(buildSubcatSelect(x.subcategory, x.category, function (catCode, subId) { x.category = catCode; x.subcategory = subId; }));
         g1.appendChild(sel([['', T('بدون وسيلة محددة', 'No method')]].concat((ctx.methods || []).map(function (m) { return [m.id, m.name]; })), x.payment, function (v) { x.payment = v; }));
         c.appendChild(g1);
 
@@ -437,13 +515,20 @@
       }
       if (!ok.length || !ctx.addExpenses) return;
       ctx.addExpenses(ok.map(function (x) {
+        var subObj = x.subcategory && window.MasroofCategoriesDB && window.MasroofCategoriesDB.getSubcategory ? window.MasroofCategoriesDB.getSubcategory(x.subcategory) : null;
+        var subTag = subObj ? (subObj.icon + ' ' + (ctx.Q !== false ? subObj.ar : subObj.en)) : '';
+        var finalNote = x.note || '';
+        if (subTag && finalNote.indexOf(subObj.ar) === -1 && finalNote.indexOf(subObj.en) === -1) {
+          finalNote = finalNote ? (subTag + ' · ' + finalNote) : subTag;
+        }
         return {
           amount: x.amount,
           category: x.category,
+          subcategory: x.subcategory || '',
           payment: x.payment,
           shop: x.shop,
           date: x.date,
-          note: x.note,
+          note: finalNote,
           source: 'image',
           receiptImage: x.thumbUrl || undefined,
           receiptImages: x.thumbUrl ? [x.thumbUrl] : undefined

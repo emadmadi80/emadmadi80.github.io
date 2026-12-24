@@ -930,6 +930,14 @@
     schedule();
   }
 
+  if (window.MasroofCategoriesDB) {
+    window.MasroofCategoriesDB.selectSubcategory = function (groupCode, subId) {
+      if (groupCode) selectedMainCode = groupCode;
+      selectedSubId = subId || '';
+      schedule();
+    };
+  }
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
