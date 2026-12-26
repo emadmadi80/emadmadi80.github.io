@@ -2485,3 +2485,49 @@ html:root[data-theme=dark] :is(#root,body) .masroof-period-tab.active {
     letter-spacing: -0.01em !important;
   }
 }
+
+/* ===== Phase 1b Tweaks: Luxury Navy/Gold Wallet SVG & '+ Manual Entry' Button ===== */
+:is(#root,body) .masroof-kpi-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+:is(#root,body) .masroof-wallet-svg {
+  width: 20px !important;
+  height: 20px !important;
+  display: block !important;
+}
+:is(#root,body) .masroof-quick-add-plus {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: 36px !important;
+  padding: 0 12px !important;
+  border-radius: 11px !important;
+  border: 1px solid var(--gold-line) !important;
+  background: var(--gold-pale) !important;
+  color: var(--gold-ink) !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  transition: border-color .16s, filter .16s !important;
+}
+:is(#root,body) .masroof-quick-add-plus:hover {
+  border-color: var(--gold) !important;
+  filter: brightness(0.97) !important;
+}
+:is(#root,body) .masroof-plus-sign {
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+}
+:is(#root,body) .masroof-plus-label {
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.1 !important;
+}

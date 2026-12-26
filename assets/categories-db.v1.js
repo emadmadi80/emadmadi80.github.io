@@ -2522,7 +2522,11 @@
     head.className = 'masroof-kpi-head';
     var ic = document.createElement('span');
     ic.className = 'masroof-kpi-icon';
-    ic.textContent = opts.icon;
+    if (opts.iconHtml) {
+      ic.innerHTML = opts.iconHtml;
+    } else {
+      ic.textContent = opts.icon || '';
+    }
     var titleWrap = document.createElement('div');
     titleWrap.className = 'masroof-kpi-title-wrap';
     var ttl = document.createElement('span');
@@ -2621,7 +2625,7 @@
 
     /* 2. Wallet Balance */
     cardsWrap.appendChild(buildCard({
-      icon: '👛',
+      iconHtml: '<svg class="masroof-wallet-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14.5" rx="3" fill="#0d2036" stroke="#b08d57" stroke-width="1.5"/><path d="M4.5 5.2L16.5 3.2C17.8 3 19 4 19 5.3V6" stroke="#dcc491" stroke-width="1.4" stroke-linecap="round"/><path d="M15.2 10.2H21.5V14.8H15.2C14.1 14.8 13.2 13.9 13.2 12.8V12.2C13.2 11.1 14.1 10.2 15.2 10.2Z" fill="#173555" stroke="#dcc491" stroke-width="1.3"/><circle cx="16.2" cy="12.5" r="1.15" fill="#dcc491"/></svg>',
       title: T('رصيد المحفظة', 'Wallet Balance'),
       value: fmtNum(walletBal),
       cur: cur,
@@ -2655,7 +2659,22 @@
       cur: cur,
       sub: budSub,
       extraClass: (totalBudget > 0 && budRem < 0) ? 'is-negative' : '',
-      onClick: function () { navigateTab(4); }
+      onClick: function () {
+        navigateTab(4);
+        var tries = 0;
+        function openWalletBudgets() {
+          var links = document.querySelectorAll('.wl-page .wl-link');
+          for (var i = 0; i < links.length; i++) {
+            var txt = (links[i].textContent || '').trim();
+            if (/الميزانيات|budgets/i.test(txt)) {
+              links[i].click();
+              return;
+            }
+          }
+          if (++tries < 20) setTimeout(openWalletBudgets, 40);
+        }
+        setTimeout(openWalletBudgets, 40);
+      }
     }));
   }
 
@@ -2989,14 +3008,26 @@
       plusBtn = document.createElement('button');
       plusBtn.type = 'button';
       plusBtn.className = 'masroof-quick-add-plus';
-      plusBtn.setAttribute('aria-label', T('فتح إضافة مصروف سريع', 'Open quick add expense'));
-      plusBtn.textContent = '+';
       plusBtn.addEventListener('click', function (e) {
         e.preventDefault();
         e.stopPropagation();
         openModal(panel);
       });
       titleRow.appendChild(plusBtn);
+    }
+    var pLang = isAr() ? 'ar' : 'en';
+    if (plusBtn.getAttribute('data-lang') !== pLang) {
+      plusBtn.setAttribute('data-lang', pLang);
+      plusBtn.setAttribute('aria-label', T('إدخال يدوي لمصروف سريع', 'Manual quick expense entry'));
+      plusBtn.textContent = '';
+      var pSign = document.createElement('span');
+      pSign.className = 'masroof-plus-sign';
+      pSign.textContent = '+';
+      var pLbl = document.createElement('span');
+      pLbl.className = 'masroof-plus-label';
+      pLbl.textContent = T('إدخال يدوي', 'Manual entry');
+      plusBtn.appendChild(pSign);
+      plusBtn.appendChild(pLbl);
     }
 
     ensureOutsideAIButtons(panel);
