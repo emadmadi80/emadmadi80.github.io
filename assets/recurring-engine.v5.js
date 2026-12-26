@@ -366,4 +366,25 @@
 
   window.MasroofRecurring = { takeQuota: takeQuota, ppNew: ppNew, ppNormalize: ppNormalize, ppCheck: ppCheck, ppEdit: ppEdit, ppSummary: ppSummary, ppRemaining: ppRemaining, ppPending: ppPending, pendingAll: pendingAll, ppMark: ppMark, occurrences: occurrences, pending: pending, nextDate: nextDate, addLedger: addLedger, ledgerList: ledgerList, mergeLedger: mergeLedger,
     ui: { retro: retro, due: due, ppSummary: ppSummaryDialog }, whenUnlocked: whenUnlocked, isOpen: function () { return !!openDlg; } };
+
+  /* v87: lightweight summary helper for overview pending-dues card */
+  if (window.MasroofRecurring) {
+    window.MasroofRecurring.version = "v87-20261226";
+    window.MasroofRecurring.getPendingSummary = function (expenses, todayStr) {
+      try {
+        var rec = JSON.parse(localStorage.getItem("masroof-recurring-expenses-v1") || "[]");
+        var pre = JSON.parse(localStorage.getItem("masroof-prepaid-expenses-v1") || "[]");
+        var exp = Array.isArray(expenses) ? expenses : JSON.parse(localStorage.getItem("masroof-expenses-v1") || "[]");
+        var d = todayStr || new Date().toISOString().slice(0, 10);
+        var list = pendingAll(Array.isArray(rec) ? rec : [], Array.isArray(pre) ? pre : [], Array.isArray(exp) ? exp : [], d);
+        var total = list.reduce(function (s, p) {
+          return s + (+(p.kind === "prepaid" ? p.amount : (p.item && p.item.amount)) || 0);
+        }, 0);
+        return { count: list.length, total: Math.round(total * 100) / 100, items: list };
+      } catch (e) {
+        return { count: 0, total: 0, items: [] };
+      }
+    };
+  }
+
 })();
