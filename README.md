@@ -1,4 +1,4 @@
-# MASROOF — GitHub Pages PWA (v86-20261226 / V2.26122686)
+# MASROOF — GitHub Pages PWA (v87-20261226 / V2.26122687)
 
 
 Static PWA: upload the contents of this folder to the repository root. Do not rename files.
@@ -73,3 +73,8 @@ Speak several expenses, review/edit the extracted list, approve one by one or al
 - Fixed Reports `.period-expense-row` (switched from squeezed flex to clean responsive CSS grid) and `.detail-item` grid alignment.
 - Balanced the 3 quick-add capture buttons (including AI continuous voice), stacked mobile `.entry-layout` full-width, gave `.managed-category` 2 clean rows on narrow phones (`<=520px`), balanced recurring/prepaid category selector + Add button (`13/30` + `17/30`), and removed fixed-height / `nowrap` clipping on buttons, selects, category pills, budget inputs, range tabs, stats, dialog actions, backup/Drive/Apps Script buttons, and mobile navigation.
 - Hardened `assets/pdf-export.v1.js` (XML control-character sanitization, safe bottom page margin, font fallback on `.pdfpage`, global `.total td` replacement) and added `table-layout: fixed`, explicit column widths (including 19% / 17% amount column for large totals), wrapping, and RTL/LTR number isolation to both Expense and Wallet PDF reports.
+
+## v87 Refinements & Cleanup (2026-12-26)
+- Hierarchical Categories v4 (`assets/categories-db.v1.js`): 15 groups / 55 subcategories, quick-add subcategory chips, cascading dropdowns in recurring/prepaid forms, and Main vs. Subcategory toggle in Reports with Excel/PDF export.
+- Quick-Add (`+`) modal drawer, Period Filter bar (Today / Month / Custom), and Recurring/Prepaid modal drawers.
+- Performance & code hygiene: unified 9 separate DOM `MutationObserver` instances into a single `__masroofUIHub`, removed duplicate functions and inline `<style>` bloat from `index.html`, deduplicated legacy CSS rules, and synced all version tags to `v87-20261226 / V2.26122687`.
