@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <meta name="theme-color" content="#0d2036" />
+    <meta name="description" content="Masroof — bilingual daily expense tracker" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./masroof-icon-192.png" />
+    <title>مصروفي — Masroof</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:wght@400;700&family=Playfair+Display:wght@600;700&display=swap" />
+    <script src="./assets/masroof-config.v1.js?v=brands-20261220-6"></script>
+    <script src="./assets/categories-db.v1.js?v=brands-2500-v78"></script>
+    <script src="./assets/voice-mode.v1.js?v=brands-20261220-6"></script>
+    <script src="./assets/recurring-engine.v5.js?v=brands-20261220-6"></script>
+    <script src="./assets/select-popover.v1.js?v=brands-20261220-6"></script>
+    <script src="./assets/wallet.v1.js?v=cats-v2-20261223-4"></script>
+    <script src="./assets/ai-voice.v1.js?v=cats-v2-20261223-4"></script>
+    <script src="./assets/ai-receipt.v1.js?v=cats-v4-20261224-subrec"></script>
+    <script src="./assets/pdf-export.v1.js?v=brands-20261220-6"></script>
+    <script src="./assets/merchant-badges.v1.js?v=brands-2500-v70"></script>
+    <script type="module" crossorigin src="./assets/index.standalone-DKnZgvMP.js?v=cats-v2-20261223-4"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DyFaBKJm.css?v=brands-20261220-6">
+    <link rel="stylesheet" href="./assets/luxury.5e0799c1.css?v=brands-2500-v78">
+    <style id="masroof-critical-layout-v6">
+/* ===== MASROOF CRITICAL LAYOUT LOCK (v5) ===== */
+/* 1) Quick-Add 3-Row Layout:
+      Row 1: Date + Shop Name + Notes (all 3 on one single horizontal line)
+      Row 2: Voice Input + Receipt Image (2 buttons side-by-side)
+      Row 3: Continuous Voice AI (1 full-width button) */
+html body #root .app-shell .entry-layout {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 7px !important;
+  margin-bottom: 8px !important;
+  align-items: stretch !important;
+  direction: inherit !important;
+}
+html body #root .app-shell .entry-fields,
+html body #root .app-shell .entry-actions {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  direction: inherit !important;
+}
+html body #root .app-shell .input-row,
+html body #root .app-shell .entry-fields .input-row {
+  display: grid !important;
+  grid-template-columns: minmax(112px, 0.94fr) minmax(0, 0.92fr) minmax(0, 1.14fr) !important;
+  gap: 6px !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+html body #root .app-shell .input-row > .date-input {
+  grid-column: 1 / 2 !important;
+  grid-row: 1 !important;
+  min-width: 0 !important;
+  width: 100% !important;
+}
+html body #root .app-shell .input-row > .note-input:nth-child(2) {
+  grid-column: 2 / 3 !important;
+  grid-row: 1 !important;
+  min-width: 0 !important;
+  width: 100% !important;
+}
+html body #root .app-shell .input-row > .note-input:nth-child(3),
+html body #root .app-shell .input-row > .note-input:last-child {
+  grid-column: 3 / 4 !important;
+  grid-row: 1 !important;
+  min-width: 0 !important;
+  width: 100% !important;
+}
+html body #root .app-shell .date-input::before,
+html body #root .app-shell .input-row .date-input::before {
+  content: none !important;
+  display: none !important;
+}
+html body #root .app-shell .date-input,
+html body #root .app-shell .note-input,
+html body #root .app-shell .add-panel .entry-fields .date-input,
+html body #root .app-shell .add-panel .entry-fields .note-input,
+html body #root .app-shell .overview-grid .entry-fields .date-input,
+html body #root .app-shell .overview-grid .entry-fields .note-input {
+  height: auto !important;
+  min-height: 38px !important;
+  padding: 0 8px !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+html body #root .app-shell .date-input input,
+html body #root .app-shell .note-input input,
+html body #root .app-shell .add-panel .entry-fields .date-input input,
+html body #root .app-shell .add-panel .entry-fields .note-input input,
+html body #root .app-shell .overview-grid .entry-fields .date-input input,
+html body #root .app-shell .overview-grid .entry-fields .note-input input {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 36px !important;
+  padding: 4px 0 !important;
+  font-size: 11px !important;
+  line-height: 1.3 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+html body #root .app-shell .date-input input[type="date"] {
+  direction: ltr !important;
+  text-align: center !important;
+}
+html body #root .app-shell .date-input input[type="date"]::-webkit-calendar-picker-indicator {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 13px !important;
+  height: 13px !important;
+  flex-shrink: 0 !important;
+}
+html body #root .app-shell .capture-row,
+html body #root .app-shell .entry-actions .capture-row {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 6.5px !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+html body #root .app-shell .capture-row > button.capture-button:nth-of-type(1) {
+  grid-column: 1 / 2 !important;
+  grid-row: 1 !important;
+}
+html body #root .app-shell .capture-row > button.capture-button:nth-of-type(2) {
+  grid-column: 2 / 3 !important;
+  grid-row: 1 !important;
+}
+html body #root .app-shell .capture-row > button.capture-button.ai-capture,
+html body #root .app-shell .capture-button.ai-capture {
+  grid-column: 1 / 2 !important;
+  grid-row: 2 !important;
+}
+html body #root .app-shell .capture-row > button.capture-button.ai-receipt-capture,
+html body #root .app-shell .capture-button.ai-receipt-capture {
+  grid-column: 2 / 3 !important;
+  grid-row: 2 !important;
+}
+html body #root .app-shell .capture-button,
+html body #root .app-shell .entry-actions .capture-row .capture-button {
+  height: auto !important;
+  min-height: 48px !important;
+  padding: 7px 10px !important;
+  align-items: center !important;
+  gap: 7px !important;
+}
+
+/* 2) Managed Categories: strictly ONE single horizontal row per category on ALL screens:
+      [dot] + [short code] + [Arabic name] + [English name] + [edit] + [delete] */
+html body #root .app-shell .managed-category-list,
+html body #root .app-shell .categories-page-section .managed-category-list {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 6px !important;
+}
+html body #root .app-shell .managed-category,
+html body #root .app-shell .categories-page-section .managed-category {
+  display: grid !important;
+  grid-template-columns: 8px minmax(46px, 0.44fr) minmax(0, 1fr) minmax(0, 1.2fr) 28px 28px !important;
+  grid-template-areas: none !important;
+  align-items: center !important;
+  gap: 5px !important;
+  padding: 6px 8px !important;
+}
+html body #root .app-shell .managed-category > .managed-dot {
+  grid-column: 1 / 2 !important;
+  grid-row: 1 !important;
+  grid-area: auto !important;
+}
+html body #root .app-shell .managed-category > input:nth-of-type(1) {
+  grid-column: 2 / 3 !important;
+  grid-row: 1 !important;
+  grid-area: auto !important;
+  direction: ltr !important;
+  text-align: center !important;
+  font-weight: 700 !important;
+  padding-inline: 3px !important;
+}
+html body #root .app-shell .managed-category > input:nth-of-type(2) {
+  grid-column: 3 / 4 !important;
+  grid-row: 1 !important;
+  grid-area: auto !important;
+  direction: rtl !important;
+  text-align: right !important;
+}
+html body #root .app-shell .managed-category > input:nth-of-type(3) {
+  grid-column: 4 / 5 !important;
+  grid-row: 1 !important;
+  grid-area: auto !important;
+  direction: ltr !important;
+  text-align: left !important;
+}
+html body #root .app-shell .managed-category > .category-edit-button {
+  grid-column: 5 / 6 !important;
+  grid-row: 1 !important;
+  grid-area: auto !important;
+  width: 28px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 !important;
+}
+html body #root .app-shell .managed-category > .delete-ghost {
+  grid-column: 6 / 7 !important;
+  grid-row: 1 !important;
+  grid-area: auto !important;
+  width: 28px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 !important;
+}
+html body #root .app-shell .managed-category input {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 32px !important;
+  padding: 4px 7px !important;
+  font-size: 11px !important;
+  line-height: 1.3 !important;
+}
+
+@media (max-width: 720px) {
+  html body #root .app-shell .input-row,
+  html body #root .app-shell .entry-fields .input-row {
+    grid-template-columns: minmax(94px, 0.96fr) minmax(0, 0.84fr) minmax(0, 1.20fr) !important;
+    gap: 4px !important;
+  }
+  html body #root .app-shell .date-input,
+  html body #root .app-shell .note-input,
+  html body #root .app-shell .add-panel .entry-fields .date-input,
+  html body #root .app-shell .add-panel .entry-fields .note-input,
+  html body #root .app-shell .overview-grid .entry-fields .date-input,
+  html body #root .app-shell .overview-grid .entry-fields .note-input {
+    min-height: 36px !important;
+    padding: 0 5px !important;
+  }
+  html body #root .app-shell .date-input input,
+  html body #root .app-shell .note-input input,
+  html body #root .app-shell .add-panel .entry-fields .date-input input,
+  html body #root .app-shell .add-panel .entry-fields .note-input input,
+  html body #root .app-shell .overview-grid .entry-fields .date-input input,
+  html body #root .app-shell .overview-grid .entry-fields .note-input input {
+    min-height: 34px !important;
+    font-size: 10px !important;
+    padding: 3px 0 !important;
+  }
+  html body #root .app-shell .capture-row,
+  html body #root .app-shell .entry-actions .capture-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 5.5px !important;
+  }
+  html body #root .app-shell .capture-button,
+  html body #root .app-shell .entry-actions .capture-row .capture-button {
+    min-height: 46px !important;
+    padding: 6px 8px !important;
+    gap: 6px !important;
+  }
+  html body #root .app-shell .managed-category,
+  html body #root .app-shell .categories-page-section .managed-category {
+    grid-template-columns: 7px minmax(36px, 0.40fr) minmax(0, 0.98fr) minmax(0, 1.22fr) 26px 26px !important;
+    gap: 4px !important;
+    padding: 5px 6px !important;
+  }
+  html body #root .app-shell .managed-category input {
+    min-height: 31px !important;
+    padding: 3px 5px !important;
+    font-size: 10px !important;
+  }
+  html body #root .app-shell .managed-category > input:nth-of-type(1) {
+    padding-inline: 2px !important;
+  }
+  html body #root .app-shell .managed-category > .category-edit-button,
+  html body #root .app-shell .managed-category > .delete-ghost {
+    width: 26px !important;
+    height: 26px !important;
+    min-height: 26px !important;
+  }
+}
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js", { scope: "./", updateViaCache: "none" }).catch(() => {});
+        });
+      }
+    </script>
+  </body>
+</html>
