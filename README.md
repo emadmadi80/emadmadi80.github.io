@@ -1,4 +1,5 @@
-# MASROOF — GitHub Pages PWA (iPhone build, improved)
+# MASROOF — GitHub Pages PWA (v86-20261226 / V2.26122686)
+
 
 Static PWA: upload the contents of this folder to the repository root. Do not rename files.
 
