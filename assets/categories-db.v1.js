@@ -550,8 +550,8 @@
   if (window.MasroofCategoriesDB) {
     window.MasroofCategoriesDB.applyOverrides = applyOverridesToExpenses;
     window.MasroofCategoriesDB.expFallbackKey = expFallbackKey;
-    window.MasroofCategoriesDB.uiVersion = '5.6-hard-scrub';
-    window.MasroofCategoriesDB.appVersion = 'V2.26122578';
+    window.MasroofCategoriesDB.uiVersion = '5.7-hard-scrub';
+    window.MasroofCategoriesDB.appVersion = 'V2.26122686';
   }
 
   try {
@@ -595,59 +595,46 @@
     window.MasroofCategoriesDB.stripSubcatFromNote = stripSubcatFromNote;
   }
 
-  try {
-    var origSetItem = Storage.prototype.setItem;
-    Storage.prototype.setItem = function (key, value) {
-      if (key === 'masroof-expenses-v1' && typeof value === 'string') {
-        try {
-          var prevIds = Object.create(null);
-          try {
-            var prevArr = JSON.parse(localStorage.getItem('masroof-expenses-v1') || '[]');
-            if (Array.isArray(prevArr)) {
-              for (var pi = 0; pi < prevArr.length; pi++) {
-                if (prevArr[pi] && prevArr[pi].id) prevIds[prevArr[pi].id] = true;
-              }
-            }
-          } catch (ePrev) {}
-
-          var arr = JSON.parse(value);
-          if (Array.isArray(arr) && arr.length) {
-            var modified = false;
-            if (selectedSubId) {
-              var latest = arr[0];
-              if (latest && !latest.subcategory && (!selectedMainCode || latest.category === selectedMainCode)) {
-                var sub = DB() && DB().getSubcategory(selectedSubId);
-                if (sub) {
-                  latest.subcategory = selectedSubId;
-                  selectedSubId = '';
-                  modified = true;
-                }
-              }
-            }
-            /* Cap newly extracted receipt/image notes to 25 chars & strip duplicated subcategory prefix */
-            for (var ni = 0; ni < arr.length; ni++) {
-              var it = arr[ni];
-              if (!it || !it.id || prevIds[it.id]) continue;
-              var isReceipt = (it.source === 'receipt' || it.source === 'image' || it.source === 'ocr' ||
-                !!it.receiptImage || (Array.isArray(it.receiptImages) && it.receiptImages.length > 0));
-              if (isReceipt && typeof it.note === 'string' && it.note.trim()) {
-                var subObj = (it.subcategory && DB() && DB().getSubcategory) ? DB().getSubcategory(it.subcategory) : null;
-                var cleaned = stripSubcatFromNote(it.note, subObj);
-                if (cleaned.length > 25) cleaned = cleaned.slice(0, 25).trim();
-                if (cleaned !== it.note) {
-                  it.note = cleaned;
-                  modified = true;
-                }
-              }
-            }
-            if (applyOverridesToExpenses(arr)) modified = true;
-            if (modified) value = JSON.stringify(arr);
+  window.MasroofStore = {
+    saveExpenses: function (arr, opts) {
+      opts = opts || {};
+      if (!Array.isArray(arr)) return;
+      var prevIds = Object.create(null);
+      try {
+        var prevArr = JSON.parse(localStorage.getItem('masroof-expenses-v1') || '[]');
+        if (Array.isArray(prevArr)) {
+          for (var pi = 0; pi < prevArr.length; pi++) {
+            if (prevArr[pi] && prevArr[pi].id) prevIds[prevArr[pi].id] = true;
           }
-        } catch (e) {}
+        }
+      } catch (ePrev) {}
+      if (selectedSubId && arr.length) {
+        var latest = arr[0];
+        if (latest && !latest.subcategory && (!selectedMainCode || latest.category === selectedMainCode)) {
+          var sub = DB() && DB().getSubcategory(selectedSubId);
+          if (sub) { latest.subcategory = selectedSubId; selectedSubId = ''; }
+        }
       }
-      return origSetItem.call(this, key, value);
-    };
-  } catch (e) {}
+      for (var ni = 0; ni < arr.length; ni++) {
+        var it = arr[ni];
+        if (!it || !it.id || prevIds[it.id]) continue;
+        var isReceipt = (it.source === 'receipt' || it.source === 'image' || it.source === 'ocr' ||
+          !!it.receiptImage || (Array.isArray(it.receiptImages) && it.receiptImages.length > 0));
+        if (isReceipt && typeof it.note === 'string' && it.note.trim()) {
+          var subObj = (it.subcategory && DB() && DB().getSubcategory) ? DB().getSubcategory(it.subcategory) : null;
+          var cleaned = stripSubcatFromNote(it.note, subObj);
+          if (cleaned.length > 25) cleaned = cleaned.slice(0, 25).trim();
+          it.note = cleaned;
+        }
+      }
+      applyOverridesToExpenses(arr);
+      try {
+        localStorage.setItem('masroof-expenses-v1', JSON.stringify(arr));
+        document.dispatchEvent(new CustomEvent('masroof-expenses-updated', { detail: { count: arr.length } }));
+      } catch (e) {}
+      if (opts.reload) window.location.reload();
+    }
+  };
 
   /* ---------------- 1. Quick-Add: Strip short codes & render Subcategory Bar ---------------- */
   function findGroupByPill(pill) {
@@ -1016,7 +1003,7 @@
   function cleanOverviewAndShortcuts() {
     var db = DB();
     /* 0. Sync displayed app version in topbar & sidebar */
-    var targetVer = (db && db.appVersion) ? db.appVersion : 'V2.26122578';
+    var targetVer = (db && db.appVersion) ? db.appVersion : 'V2.26122686';
     var verEls = document.querySelectorAll('.app-version');
     Array.prototype.forEach.call(verEls, function (elVer) {
       if (elVer.textContent.trim() !== targetVer) elVer.textContent = targetVer;
@@ -2331,7 +2318,7 @@
         var emoji = db.getIcon(raw);
         if (emoji && emoji !== raw) {
           t.textContent = emoji;
-          t.setAttribute('font-size', '14');
+          t.setAttribute('font-size', '25');
         }
       });
     });
@@ -2540,4 +2527,575 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+})();
+
+
+/* MASROOF — Step 1: Period Filter Bar (Today / Month / Custom Range) & 2x2 Summary Sync */
+(function () {
+  'use strict';
+  var state = { mode: 'month', from: '', to: '' };
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  function monthStartStr() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-01';
+  }
+  function isAr() {
+    return (document.documentElement.getAttribute('lang') || 'ar') !== 'en';
+  }
+  function mountPeriodFilter() {
+    var grid = document.querySelector('.summary-grid');
+    if (!grid || !grid.parentNode) return;
+    grid.classList.add('masroof-grid-2x2');
+
+    var bar = grid.parentNode.querySelector('.masroof-period-bar');
+    var dates = grid.parentNode.querySelector('.masroof-period-dates');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.className = 'masroof-period-bar';
+      var defs = [
+        ['today', 'اليوم', 'Today'],
+        ['month', 'الشهر', 'Month'],
+        ['custom', 'فترة محددة', 'Custom range']
+      ];
+      defs.forEach(function (d) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'masroof-period-tab' + (state.mode === d[0] ? ' active' : '');
+        btn.dataset.mode = d[0];
+        btn.textContent = isAr() ? d[1] : d[2];
+        btn.addEventListener('click', function () {
+          state.mode = d[0];
+          Array.prototype.forEach.call(bar.querySelectorAll('.masroof-period-tab'), function (b) {
+            b.classList.toggle('active', b.dataset.mode === state.mode);
+          });
+          if (dates) dates.classList.toggle('is-open', state.mode === 'custom');
+          document.dispatchEvent(new CustomEvent('masroof-period-changed', { detail: Object.assign({}, state) }));
+        });
+        bar.appendChild(btn);
+      });
+      grid.parentNode.insertBefore(bar, grid);
+    }
+
+    if (!dates) {
+      dates = document.createElement('div');
+      dates.className = 'masroof-period-dates' + (state.mode === 'custom' ? ' is-open' : '');
+      var fromWrap = document.createElement('label');
+      fromWrap.className = 'date-input';
+      fromWrap.textContent = isAr() ? 'من:' : 'From:';
+      var fromIn = document.createElement('input');
+      fromIn.type = 'date';
+      fromIn.value = state.from || monthStartStr();
+      fromIn.addEventListener('change', function () { state.from = fromIn.value; });
+      fromWrap.appendChild(fromIn);
+
+      var toWrap = document.createElement('label');
+      toWrap.className = 'date-input';
+      toWrap.textContent = isAr() ? 'إلى:' : 'To:';
+      var toIn = document.createElement('input');
+      toIn.type = 'date';
+      toIn.value = state.to || todayStr();
+      toIn.addEventListener('change', function () { state.to = toIn.value; });
+      toWrap.appendChild(toIn);
+
+      dates.appendChild(fromWrap);
+      dates.appendChild(toWrap);
+      grid.parentNode.insertBefore(dates, grid);
+    }
+  }
+
+  var pSched = false;
+  function ping() {
+    if (pSched) return;
+    pSched = true;
+    requestAnimationFrame(function () { pSched = false; mountPeriodFilter(); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ping);
+  else ping();
+  var root = document.getElementById('root') || document.body;
+  if (root) new MutationObserver(ping).observe(root, { childList: true, subtree: true });
+})();
+
+
+/* MASROOF — Step 2: Quick-Add (+) Modal Controller */
+(function () {
+  'use strict';
+  var isOpen = false;
+  var backdrop = null;
+  var placeholders = [];
+
+  function isAr() {
+    return (document.documentElement.getAttribute('lang') || 'ar') !== 'en';
+  }
+
+  function closeModal() {
+    if (!isOpen) return;
+    isOpen = false;
+    placeholders.forEach(function (ph) {
+      if (ph.node && ph.marker && ph.marker.parentNode) {
+        ph.marker.parentNode.insertBefore(ph.node, ph.marker);
+        ph.marker.remove();
+      }
+    });
+    placeholders = [];
+    if (backdrop && backdrop.parentNode) backdrop.remove();
+    backdrop = null;
+    var panel = document.querySelector('.add-panel');
+    if (panel) panel.classList.add('is-collapsed-to-plus');
+  }
+
+  function openModal(panel) {
+    if (isOpen || !panel) return;
+    isOpen = true;
+    panel.classList.remove('is-collapsed-to-plus');
+
+    backdrop = document.createElement('div');
+    backdrop.className = 'masroof-quick-modal-backdrop';
+    backdrop.addEventListener('click', function (e) {
+      if (e.target === backdrop) closeModal();
+    });
+
+    var modal = document.createElement('section');
+    modal.className = 'masroof-quick-modal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('dir', isAr() ? 'rtl' : 'ltr');
+
+    var head = document.createElement('div');
+    head.className = 'masroof-quick-modal-head';
+    var title = document.createElement('strong');
+    title.textContent = isAr() ? 'إضافة مصروف سريع' : 'Quick Add Expense';
+    var closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'masroof-quick-modal-close';
+    closeBtn.textContent = isAr() ? 'إغلاق ✕' : 'Close ✕';
+    closeBtn.addEventListener('click', closeModal);
+    head.appendChild(title);
+    head.appendChild(closeBtn);
+    modal.appendChild(head);
+
+    var selectors = ['.amount-field', '.category-grid', '.masroof-subcat-bar', '.entry-layout'];
+    selectors.forEach(function (sel) {
+      var node = panel.querySelector(sel);
+      if (node && node.parentNode) {
+        var marker = document.createComment('masroof-ph');
+        node.parentNode.insertBefore(marker, node);
+        placeholders.push({ node: node, marker: marker });
+        modal.appendChild(node);
+      }
+    });
+
+    backdrop.appendChild(modal);
+    document.body.appendChild(backdrop);
+  }
+
+  function syncQuickAddPanel() {
+    var panel = document.querySelector('.add-panel');
+    if (!panel) return;
+    var titleRow = panel.querySelector('.panel-title');
+    if (!titleRow) return;
+
+    var plusBtn = titleRow.querySelector('.masroof-quick-add-plus');
+    if (!plusBtn) {
+      plusBtn = document.createElement('button');
+      plusBtn.type = 'button';
+      plusBtn.className = 'masroof-quick-add-plus';
+      plusBtn.setAttribute('aria-label', isAr() ? 'فتح إضافة مصروف سريع' : 'Open quick add expense');
+      plusBtn.textContent = '+';
+      plusBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        openModal(panel);
+      });
+      titleRow.appendChild(plusBtn);
+    }
+
+    if (!isOpen) {
+      panel.classList.add('is-collapsed-to-plus');
+    }
+  }
+
+  var qSched = false;
+  function ping() {
+    if (qSched) return;
+    qSched = true;
+    requestAnimationFrame(function () { qSched = false; syncQuickAddPanel(); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ping);
+  else ping();
+  var root = document.getElementById('root') || document.body;
+  if (root) new MutationObserver(ping).observe(root, { childList: true, subtree: true });
+})();
+
+
+/* MASROOF — Step 3: Expenses Table Formatting */
+(function () {
+  'use strict';
+  function formatExpensesTableStep3() {
+    var sec = document.querySelector('.expenses-page-section');
+    if (!sec) return;
+    var table = sec.querySelector('.table-panel table');
+    if (!table) return;
+
+    var ths = table.querySelectorAll('thead th');
+    if (ths[5]) ths[5].style.display = 'none';
+
+    var rows = table.querySelectorAll('tbody tr');
+    Array.prototype.forEach.call(rows, function (tr) {
+      var tds = tr.querySelectorAll('td');
+      if (tds.length < 7) return;
+      if (tds[5]) tds[5].style.display = 'none';
+
+      var amtCell = tds[2];
+      if (amtCell && !amtCell.getAttribute('data-step3-amt')) {
+        var rawTxt = (amtCell.textContent || '').trim();
+        var numMatch = rawTxt.replace(/[٠-٩]/g, function (c) { return String(c.charCodeAt(0) - 1632); }).match(/[0-9,]+(?:\.[0-9]+)?/);
+        if (numMatch) {
+          var val = parseFloat(numMatch[0].replace(/,/g, ''));
+          if (isFinite(val)) {
+            var rounded = (Math.round(val * 10) / 10).toFixed(1);
+            var parts = rounded.split('.');
+            var intFmt = Number(parts[0]).toLocaleString('en-US');
+            var curTxt = rawTxt.replace(numMatch[0], '').trim() || 'ج.م';
+            amtCell.setAttribute('data-step3-amt', '1');
+            amtCell.textContent = '';
+            var wrap = document.createElement('span');
+            wrap.className = 'masroof-amt-wrap';
+            var spInt = document.createElement('span');
+            spInt.className = 'masroof-amt-int';
+            spInt.textContent = intFmt;
+            var spDec = document.createElement('span');
+            spDec.className = 'masroof-amt-dec';
+            spDec.textContent = '.' + parts[1];
+            var spCur = document.createElement('em');
+            spCur.className = 'masroof-amt-cur';
+            spCur.textContent = curTxt;
+            wrap.appendChild(spInt);
+            wrap.appendChild(spDec);
+            wrap.appendChild(spCur);
+            amtCell.appendChild(wrap);
+          }
+        }
+      }
+
+      var shopCell = tds[3];
+      if (shopCell && !shopCell.getAttribute('data-step3-shop')) {
+        var restored = shopCell.querySelector('.restored-expense-badge');
+        var restoredTxt = restored ? restored.textContent.trim() : '';
+        var thumb = shopCell.querySelector('.receipt-thumb');
+        var shopNode = shopCell.querySelector('.table-shop-name');
+        var shopName = shopNode ? shopNode.textContent.trim() : '';
+        var noteNode = shopCell.querySelector('.table-note');
+        var noteTxt = noteNode ? noteNode.textContent.replace(/مرفوعتان/g, '').trim() : '';
+        if (!shopName) {
+          var full = (shopCell.textContent || '').replace(/مرفوعتان/g, '').trim();
+          shopName = full.split('\n')[0].trim();
+        }
+        var noteCapped = noteTxt.slice(0, 20);
+        shopCell.setAttribute('data-step3-shop', '1');
+        shopCell.textContent = '';
+
+        var l1 = document.createElement('div');
+        l1.className = 'masroof-shop-line1';
+        var l1Txt = document.createElement('span');
+        l1Txt.textContent = shopName || '—';
+        l1.appendChild(l1Txt);
+        if (thumb) l1.appendChild(thumb);
+        shopCell.appendChild(l1);
+
+        var l2 = document.createElement('div');
+        l2.className = 'masroof-shop-line2';
+        if (noteCapped) {
+          var nSp = document.createElement('span');
+          nSp.textContent = noteCapped;
+          l2.appendChild(nSp);
+        }
+        if (restoredTxt) {
+          var rSp = document.createElement('span');
+          rSp.className = 'restored-expense-badge';
+          rSp.textContent = restoredTxt;
+          l2.appendChild(rSp);
+        }
+        if (l2.childNodes.length) shopCell.appendChild(l2);
+      }
+    });
+  }
+
+  var s3 = false;
+  function ping() {
+    if (s3) return;
+    s3 = true;
+    requestAnimationFrame(function () { s3 = false; formatExpensesTableStep3(); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ping);
+  else ping();
+  var root = document.getElementById('root') || document.body;
+  if (root) new MutationObserver(ping).observe(root, { childList: true, subtree: true });
+})();
+
+
+/* v84: ESC support for subcategory modal */
+(function () {
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var red = document.querySelector('.masroof-subcat-red-close');
+    var back = document.querySelector('.masroof-subcat-modal-backdrop');
+    if (red) red.remove();
+    if (back) back.remove();
+  });
+})();
+
+
+/* v85: Move Recurring & Prepaid form inputs into modal drawers opened by '+' buttons */
+(function () {
+  'use strict';
+  var activeModal = null;
+
+  function isAr() {
+    var shell = document.querySelector('.app-shell');
+    if (shell) {
+      if (shell.classList.contains('is-english')) return false;
+      if (shell.classList.contains('is-arabic')) return true;
+    }
+    return (document.documentElement.getAttribute('lang') || 'ar') !== 'en';
+  }
+  function T(a, e) { return isAr() ? a : e; }
+
+  function closeActiveModal() {
+    if (!activeModal) return;
+    var st = activeModal;
+    activeModal = null;
+    st.placeholders.forEach(function (ph) {
+      if (ph.node && ph.marker && ph.marker.parentNode) {
+        ph.marker.parentNode.insertBefore(ph.node, ph.marker);
+        ph.marker.remove();
+      }
+    });
+    if (st.panel) st.panel.classList.add('masroof-collapsed-form');
+    if (st.backdrop && st.backdrop.parentNode) st.backdrop.remove();
+  }
+
+  function openPanelModal(panel, kind) {
+    if (!panel) return;
+    closeActiveModal();
+    panel.classList.remove('masroof-collapsed-form');
+
+    var backdrop = document.createElement('div');
+    backdrop.className = 'masroof-plan-modal-backdrop';
+    backdrop.setAttribute('dir', isAr() ? 'rtl' : 'ltr');
+    backdrop.addEventListener('click', function (e) {
+      if (e.target === backdrop) closeActiveModal();
+    });
+
+    var modal = document.createElement('section');
+    modal.className = 'masroof-plan-modal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.addEventListener('click', function (e) { e.stopPropagation(); });
+
+    var head = document.createElement('div');
+    head.className = 'masroof-plan-modal-head';
+    var hTitle = document.createElement('strong');
+    hTitle.textContent = kind === 'recurring'
+      ? T('إضافة مصروف متكرر', 'Add Recurring Expense')
+      : T('إضافة مصروف مدفوع مسبقًا', 'Add Prepaid Expense');
+    var closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'masroof-plan-modal-close';
+    closeBtn.setAttribute('aria-label', T('إغلاق', 'Close'));
+    closeBtn.textContent = '✕';
+    closeBtn.addEventListener('click', closeActiveModal);
+    head.appendChild(hTitle);
+    head.appendChild(closeBtn);
+    modal.appendChild(head);
+
+    var placeholders = [];
+    ['.planning-form', '.full-payment-picker'].forEach(function (sel) {
+      var node = panel.querySelector(sel);
+      if (node && node.parentNode) {
+        var marker = document.createComment('masroof-plan-ph');
+        node.parentNode.insertBefore(marker, node);
+        placeholders.push({ node: node, marker: marker });
+        modal.appendChild(node);
+      }
+    });
+
+    backdrop.appendChild(modal);
+    document.body.appendChild(backdrop);
+    activeModal = { panel: panel, backdrop: backdrop, placeholders: placeholders };
+  }
+
+  function bindPanel(panel, kind) {
+    if (!panel) return;
+    if (!activeModal || activeModal.panel !== panel) {
+      panel.classList.add('masroof-collapsed-form');
+    }
+    var titleRow = panel.querySelector('.panel-title');
+    if (!titleRow) return;
+    var btn = titleRow.querySelector('.masroof-plan-add-btn');
+    var desiredTxt = kind === 'recurring'
+      ? T('+ إضافة مصروف متكرر', '+ Add Recurring')
+      : T('+ أضف مصروف مدفوع مسبقًا', '+ Add Prepaid');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'masroof-plan-add-btn';
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        openPanelModal(panel, kind);
+      });
+      titleRow.appendChild(btn);
+    }
+    if (btn.textContent !== desiredTxt) btn.textContent = desiredTxt;
+  }
+
+  function syncPanels() {
+    var recPanel = document.querySelector('.expenses-page-section .recurring-panel');
+    var prePanel = document.querySelector('.expenses-page-section .prepaid-panel');
+    bindPanel(recPanel, 'recurring');
+    bindPanel(prePanel, 'prepaid');
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeActiveModal();
+  });
+
+  var sched = false;
+  function ping() {
+    if (sched) return;
+    sched = true;
+    requestAnimationFrame(function () { sched = false; syncPanels(); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ping);
+  else ping();
+  var root = document.getElementById('root') || document.body;
+  if (root) new MutationObserver(ping).observe(root, { childList: true, subtree: true });
+})();
+
+
+/* v86: 1) Chart icons +80%, 2) Period expenses 3-row collapse + Show All,
+   3) Expenses table 5-row collapse + toolbar drawer, 4) Overview "Show All" unified jump */
+(function () {
+  'use strict';
+  var expExpanded = false;
+  var periodExpanded = false;
+
+  function isAr() {
+    var shell = document.querySelector('.app-shell');
+    if (shell) {
+      if (shell.classList.contains('is-english')) return false;
+      if (shell.classList.contains('is-arabic')) return true;
+    }
+    return (document.documentElement.getAttribute('lang') || 'ar') !== 'en';
+  }
+  function T(a, e) { return isAr() ? a : e; }
+
+  function boostChartIcons() {
+    var nodes = document.querySelectorAll('.reports-page-section .recharts-wrapper .recharts-xAxis text, .reports-page-section .recharts-wrapper .recharts-xAxis tspan');
+    Array.prototype.forEach.call(nodes, function (n) {
+      n.setAttribute('font-size', '25');
+      n.style.fontSize = '25px';
+    });
+  }
+
+  function syncPeriodExpenses() {
+    var list = document.querySelector('.reports-page-section .report-expenses-list');
+    if (!list) return;
+    list.classList.toggle('masroof-period-collapsed', !periodExpanded);
+    var panel = list.closest('.panel') || list.parentNode;
+    if (!panel) return;
+    var titleRow = panel.querySelector('.panel-title');
+    if (!titleRow) return;
+    var btn = titleRow.querySelector('.masroof-period-exp-btn');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'masroof-period-exp-btn';
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        periodExpanded = !periodExpanded;
+        syncPeriodExpenses();
+      });
+      var exportBar = titleRow.querySelector('.report-export-actions');
+      if (exportBar) exportBar.appendChild(btn);
+      else titleRow.appendChild(btn);
+    }
+    var txt = periodExpanded ? T('إظهار 3 فقط', 'Show top 3') : T('عرض الكل', 'Show All');
+    if (btn.textContent !== txt) btn.textContent = txt;
+  }
+
+  function syncExpensesTab() {
+    var sec = document.querySelector('.expenses-page-section');
+    if (!sec) return;
+    if (window.__masroofExpandExpensesNext) {
+      expExpanded = true;
+      window.__masroofExpandExpensesNext = false;
+    }
+    sec.classList.toggle('masroof-exp-collapsed', !expExpanded);
+
+    var tablePanel = sec.querySelector('.table-panel');
+    if (!tablePanel) return;
+    var head = tablePanel.querySelector('.masroof-exp-card-head');
+    if (!head) {
+      head = document.createElement('div');
+      head.className = 'masroof-exp-card-head';
+      var titleEl = document.createElement('strong');
+      titleEl.className = 'masroof-exp-card-title';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'masroof-exp-show-all-btn';
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        expExpanded = !expExpanded;
+        syncExpensesTab();
+      });
+      head.appendChild(titleEl);
+      head.appendChild(btn);
+      tablePanel.insertBefore(head, tablePanel.firstChild);
+    }
+    var tEl = head.querySelector('.masroof-exp-card-title');
+    var bEl = head.querySelector('.masroof-exp-show-all-btn');
+    if (tEl) tEl.textContent = T('تفاصيل المصروفات', 'Expense Details');
+    if (bEl) bEl.textContent = expExpanded ? T('إظهار آخر 5', 'Show latest 5') : T('عرض الكل', 'Show All');
+  }
+
+  function bindOverviewSeeAll() {
+    var recentPanel = document.querySelector('.recent-panel');
+    if (!recentPanel) return;
+    var actions = recentPanel.querySelectorAll('button, a');
+    Array.prototype.forEach.call(actions, function (node) {
+      if (node.dataset.masroofSeeAllBound) return;
+      var txt = (node.textContent || '').trim();
+      if (/عرض الكل|see all/i.test(txt)) {
+        node.dataset.masroofSeeAllBound = '1';
+        node.addEventListener('click', function () {
+          expExpanded = true;
+          window.__masroofExpandExpensesNext = true;
+          setTimeout(syncExpensesTab, 80);
+          setTimeout(syncExpensesTab, 260);
+        }, true);
+      }
+    });
+  }
+
+  var sched = false;
+  function run() {
+    sched = false;
+    boostChartIcons();
+    syncPeriodExpenses();
+    syncExpensesTab();
+    bindOverviewSeeAll();
+  }
+  function ping() { if (!sched) { sched = true; requestAnimationFrame(run); } }
+
+  var root = document.getElementById('root') || document.body;
+  if (root) new MutationObserver(ping).observe(root, { childList: true, subtree: true });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ping);
+  else ping();
 })();

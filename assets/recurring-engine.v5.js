@@ -261,7 +261,7 @@
 
   function due(o) {
     if (openDlg) return;
-    if (!takeQuota('due', 3)) return;
+    var quotaConsumed = false;
     var ar = o.ar, f = o.fmt, cur = o.currency, today = o.today, list = o.list.slice();
     var kinds = list.reduce(function (m, p) { m[p.kind === 'prepaid' ? 'p' : 'r'] = 1; return m; }, {});
     var title = kinds.p && kinds.r ? (ar ? 'مصروفات ومخصصات بانتظار تأكيدك' : 'Expenses and allocations awaiting confirmation')
@@ -302,6 +302,7 @@
     }
     render();
     sh.back.addEventListener('click', done);
+    if (!quotaConsumed) { takeQuota('due', 3); quotaConsumed = true; }
     mount(sh.back, done);
   }
 

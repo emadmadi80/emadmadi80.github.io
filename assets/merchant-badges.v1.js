@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  var DB_URL = './assets/egypt_merchants.json?v=cats-v4-20261224-clean';
+  var DB_URL = './assets/egypt_merchants.json?v=v86-20261226';
   var db = null;
   var loading = false;
   var listeners = [];
@@ -45,6 +45,13 @@
       .replace(/[^a-z0-9\u0600-\u06FF&]+/g, ' ')
       .replace(/\s+/g, ' ')
       .trim();
+  }
+
+  
+  function sanitizeColor(c, fallback) {
+    var s = String(c || '').trim();
+    if (/^#[0-9a-fA-F]{3,8}$/.test(s) || /^rgba?\([0-9,\s.%]+\)$/.test(s)) return s;
+    return fallback;
   }
 
   function escapeHtml(s) {
@@ -158,8 +165,8 @@
     var isEn = (lang === 'en');
     var margin = isEn ? 'margin-right:6px;' : 'margin-left:6px;';
     var label = escapeHtml(b.label);
-    var bg = escapeHtml(b.brand_color);
-    var fg = escapeHtml(b.text_color);
+    var bg = sanitizeColor(b.brand_color, '#475569');
+    var fg = sanitizeColor(b.text_color, '#FFFFFF');
     var dir = b.dir === 'ltr' ? 'ltr' : 'rtl';
     return '<span dir="' + dir + '" style="display:inline-block;vertical-align:middle;min-width:22px;height:18px;line-height:18px;padding:0 4px;border-radius:5px;background:' + bg + ';color:' + fg + ';font-size:8px;font-weight:bold;text-align:center;unicode-bidi:isolate;white-space:nowrap;' + margin + '">' + label + '</span>';
   }

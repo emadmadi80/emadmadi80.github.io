@@ -108,6 +108,23 @@
     var a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
   }
 
+  
+  function printFallback(html, ar) {
+    try {
+      var ifr = document.createElement('iframe');
+      ifr.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;';
+      document.body.appendChild(ifr);
+      var idoc = ifr.contentDocument || ifr.contentWindow.document;
+      idoc.open(); idoc.write(theme(html)); idoc.close();
+      setTimeout(function () {
+        try { ifr.contentWindow.focus(); ifr.contentWindow.print(); } catch (e) {}
+        setTimeout(function () { try { ifr.remove(); } catch (e) {} }, 2500);
+      }, 350);
+    } catch (e) {
+      alert(ar ? 'تعذّر إنشاء ملف PDF، حاول مرة أخرى.' : 'Could not create the PDF. Please try again.');
+    }
+  }
+
   window.__masroofPdf = async function (html, filename, win, ar) {
     try {
       var blob = buildPdf(await renderPages(html));
@@ -116,7 +133,7 @@
       setTimeout(function () { URL.revokeObjectURL(url); }, 10 * 60 * 1000);
     } catch (e) {
       if (win && !win.closed) { try { win.close(); } catch (_) {} }
-      alert(ar ? 'تعذّر إنشاء ملف PDF، حاول مرة أخرى.' : 'Could not create the PDF. Please try again.');
+      printFallback(html, ar);
       if (window.console) console.error(e);
     }
   };

@@ -546,7 +546,13 @@
     if (changed && root && document.body.contains(root)) render();
   }
 
-  window.MasroofWallet = { mount: mount, setCtx: setCtx, gate: gate, resolve: resolve, hasSources: hasSources, afterDebit: afterDebit, exportData: exportData, mergeData: mergeData, core: core,
+  
+  function reconcileExpenses(expenses) {
+    ctx.tr = Array.isArray(expenses) ? expenses.slice() : [];
+    if (root && document.body.contains(root)) render();
+  }
+
+  window.MasroofWallet = { mount: mount, setCtx: setCtx, reconcileExpenses: reconcileExpenses, gate: gate, resolve: resolve, hasSources: hasSources, afterDebit: afterDebit, exportData: exportData, mergeData: mergeData, core: core,
     onPrepaidDeleted: function (info) { var p = onPrepaidDeleted(info); if (p) ctx.toast(T('أُنشئ استرداد معلّق بقيمة ' + fmt(p.amount) + ' — راجعه في المحفظة', 'Pending refund of ' + fmt(p.amount) + ' created — review it in the Wallet')); return p; },
     prepaidDebit: function (o) { /* o: {method, amount, label, onDone} */
       gate({ method: o.method, amount: o.amount, label: o.label, ar: o.ar, onCancel: o.onCancel, onProceed: function (sid) { if (sid) addMove(sid, 'prepaid', -o.amount, today(), o.label, '', { ref: o.ref }); if (o.onDone) o.onDone(sid); } });

@@ -384,7 +384,7 @@
     }
 
     var runners = [worker()];
-    if (files.length > 1) runners.push(worker());
+    if (files.length > 1 && files.length <= 4) runners.push(worker());
 
     Promise.all(runners).then(function () {
       if (fatalErr) {
