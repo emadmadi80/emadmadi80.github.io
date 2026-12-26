@@ -557,4 +557,16 @@
     prepaidDebit: function (o) { /* o: {method, amount, label, onDone} */
       gate({ method: o.method, amount: o.amount, label: o.label, ar: o.ar, onCancel: o.onCancel, onProceed: function (sid) { if (sid) addMove(sid, 'prepaid', -o.amount, today(), o.label, '', { ref: o.ref }); if (o.onDone) o.onDone(sid); } });
     } };
+
+  /* v87: lightweight summary snapshot helper for dashboard sync */
+  if (window.MasroofWallet) {
+    window.MasroofWallet.version = "v87-20261226";
+    window.MasroofWallet.getTotalBalance = function () {
+      try { return total(); } catch (e) { return 0; }
+    };
+    window.MasroofWallet.getSourceBalances = function () {
+      try { return balances(); } catch (e) { return {}; }
+    };
+  }
+
 })();
