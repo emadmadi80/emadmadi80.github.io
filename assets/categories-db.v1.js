@@ -3117,13 +3117,14 @@
 
       var shopCell = tds[3];
       if (shopCell && !shopCell.getAttribute('data-step3-shop')) {
+        var brandBadge = shopCell.querySelector('.brand-badge');
         var restored = shopCell.querySelector('.restored-expense-badge');
         var restoredTxt = restored ? restored.textContent.trim() : '';
         var thumb = shopCell.querySelector('.receipt-thumb');
         var shopNode = shopCell.querySelector('.table-shop-name');
         var shopName = shopNode ? shopNode.textContent.trim() : '';
         var noteNode = shopCell.querySelector('.table-note');
-        var noteTxt = noteNode ? noteNode.textContent.replace(/مرفوعتان/g, '').trim() : '';
+        var noteTxt = noteNode ? noteNode.textContent.replace(/مرفوعتان/g, '').replace(/^[\s·•]+/, '').trim() : '';
         if (!shopName) {
           var full = (shopCell.textContent || '').replace(/مرفوعتان/g, '').trim();
           shopName = full.split('\n')[0].trim();
@@ -3137,6 +3138,7 @@
 
         var l1 = document.createElement('div');
         l1.className = 'masroof-shop-line1';
+        if (brandBadge) l1.appendChild(brandBadge);
         var l1Txt = document.createElement('span');
         l1Txt.textContent = shopName || '—';
         l1.appendChild(l1Txt);
