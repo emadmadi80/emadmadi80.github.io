@@ -2582,3 +2582,156 @@ html:root[data-theme=dark] :is(#root,body) .masroof-period-tab.active {
   gap: 7px !important;
   margin-top: 8px !important;
 }
+
+/* ===== Phase 1f Fix: Zero-Reparenting Recurring & Prepaid Modals + Clean Category/Subcategory Grid ===== */
+:is(#root,body) .recurring-panel.masroof-collapsed-form .masroof-plan-modal-close,
+:is(#root,body) .prepaid-panel.masroof-collapsed-form .masroof-plan-modal-close {
+  display: none !important;
+}
+:is(#root,body) .recurring-panel.masroof-plan-modal-open,
+:is(#root,body) .prepaid-panel.masroof-plan-modal-open {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  z-index: 1310 !important;
+  width: min(560px, calc(100vw - 24px)) !important;
+  max-height: calc(100dvh - 28px) !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  margin: 0 !important;
+  padding: 16px 18px !important;
+  border-radius: 18px !important;
+  background: var(--card) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: var(--shadow-float) !important;
+}
+:is(#root,body) .recurring-panel.masroof-plan-modal-open .panel-title,
+:is(#root,body) .prepaid-panel.masroof-plan-modal-open .panel-title {
+  padding-bottom: 10px !important;
+  margin-bottom: 12px !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+:is(#root,body) .recurring-panel.masroof-plan-modal-open .panel-title .section-kicker,
+:is(#root,body) .prepaid-panel.masroof-plan-modal-open .panel-title .section-kicker,
+:is(#root,body) .recurring-panel.masroof-plan-modal-open .masroof-plan-add-btn,
+:is(#root,body) .prepaid-panel.masroof-plan-modal-open .masroof-plan-add-btn,
+:is(#root,body) .recurring-panel.masroof-plan-modal-open .recurring-card-grid,
+:is(#root,body) .recurring-panel.masroof-plan-modal-open .empty-state,
+:is(#root,body) .prepaid-panel.masroof-plan-modal-open .prepaid-list,
+:is(#root,body) .prepaid-panel.masroof-plan-modal-open .empty-state {
+  display: none !important;
+}
+:is(#root,body) .recurring-panel.masroof-plan-modal-open .masroof-plan-modal-close,
+:is(#root,body) .prepaid-panel.masroof-plan-modal-open .masroof-plan-modal-close {
+  display: inline-grid !important;
+  place-items: center !important;
+}
+
+/* Clean 6-column grid inside open Recurring & Prepaid modals (overrides legacy 30-col / grid-row:3 rules) */
+:is(#root,body) .recurring-panel.masroof-plan-modal-open .planning-form.recurring-create-form,
+:is(#root,body) .prepaid-panel.masroof-plan-modal-open .planning-form.prepaid-create-form {
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  gap: 10px 8px !important;
+  align-items: end !important;
+}
+:is(#root,body) .recurring-panel.masroof-plan-modal-open .recurring-create-form > *,
+:is(#root,body) .prepaid-panel.masroof-plan-modal-open .prepaid-create-form > * {
+  grid-row: auto !important;
+  min-width: 0 !important;
+}
+:is(#root,body) .recurring-panel.masroof-plan-modal-open .recurring-create-form > .planning-field-wide,
+:is(#root,body) .prepaid-panel.masroof-plan-modal-open .prepaid-create-form > .planning-field-wide {
+  display: contents !important;
+}
+
+/* Row 1: Name (2) | Amount (2) | Frequency or Months (2) */
+:is(#root,body) .recurring-panel.masroof-plan-modal-open .recurring-create-form .planning-field-wide > input:nth-child(1),
+:is(#root,body) .prepaid-panel.masroof-plan-modal-open .prepaid-create-form .planning-field-wide > input:nth-child(1) {
+  order: 1 !important;
+  grid-column: span 2 !important;
+}
+:is(#root,body) .recurring-panel.masroof-plan-modal-open .recurring-create-form .planning-field-wide > input:nth-child(2),
+:is(#root,body) .prepaid-panel.masroof-plan-modal-open .prepaid-create-form .planning-field-wide > input:nth-child(2) {
+  order: 2 !important;
+  grid-column: span 2 !important;
+}
+:is(#root,body) .recurring-panel.masroof-plan-modal-open .recurring-create-form > div:nth-child(4),
+:is(#root,body) .prepaid-panel.masroof-plan-modal-open .prepaid-create-form > div:nth-child(3) {
+  order: 3 !important;
+  grid-column: span 2 !important;
+}
+
+/* Row 2: Dates / Note / Custom Days */
+:is(#root,body) .recurring-panel.masroof-plan-modal-open .recurring-create-form > div:nth-child(2) {
+  order: 4 !important;
+  grid-column: span 3 !important;
+}
+:is(#root,body) .recurring-panel.masroof-plan-modal-open .recurring-create-form > div:nth-child(3) {
+  order: 5 !important;
+  grid-column: span 3 !important;
+}
+/* When Custom Days input is rendered (child 5 is NOT .category-field): Start(2) | End(2) | Days(2) right under Frequency */
+:is(#root,body) .recurring-panel.masroof-plan-modal-open .recurring-create-form:has(> div:nth-child(5):not(.category-field)) > div:nth-child(2),
+:is(#root,body) .recurring-panel.masroof-plan-modal-open .recurring-create-form:has(> div:nth-child(5):not(.category-field)) > div:nth-child(3),
+:is(#root,body) .recurring-panel.masroof-plan-modal-open .recurring-create-form > div:nth-child(5):not(.category-field) {
+  grid-column: span 2 !important;
+}
+:is(#root,body) .recurring-panel.masroof-plan-modal-open .recurring-create-form > div:nth-child(5):not(.category-field) {
+  order: 6 !important;
+}
+:is(#root,body) .prepaid-panel.masroof-plan-modal-open .prepaid-create-form > div:nth-child(2) {
+  order: 4 !important;
+  grid-column: span 3 !important;
+}
+:is(#root,body) .prepaid-panel.masroof-plan-modal-open .prepaid-create-form > input:not(.planning-field-wide input) {
+  order: 5 !important;
+  grid-column: span 3 !important;
+}
+
+/* Row 3: Main Category (3 cols) + Subcategory (3 cols) side-by-side on the SAME row */
+:is(#root,body) .recurring-panel.masroof-plan-modal-open .recurring-create-form:not(:has(> div:nth-child(5) input)) > .category-field,
+:is(#root,body) .recurring-panel.masroof-plan-modal-open .recurring-create-form > .category-field,
+:is(#root,body) .prepaid-panel.masroof-plan-modal-open .prepaid-create-form > .category-field {
+  order: 7 !important;
+  grid-column: span 3 !important;
+  grid-row: auto !important;
+}
+:is(#root,body) .recurring-panel.masroof-plan-modal-open .recurring-create-form > .subcategory-field,
+:is(#root,body) .prepaid-panel.masroof-plan-modal-open .prepaid-create-form > .subcategory-field {
+  order: 8 !important;
+  grid-column: span 3 !important;
+  grid-row: auto !important;
+}
+
+/* Row 4: Add Button full-width on the NEXT row */
+:is(#root,body) .recurring-panel.masroof-plan-modal-open .recurring-create-form > button.compact-button,
+:is(#root,body) .prepaid-panel.masroof-plan-modal-open .prepaid-create-form > button.compact-button {
+  order: 9 !important;
+  grid-column: 1 / -1 !important;
+  grid-row: auto !important;
+  width: 100% !important;
+  min-height: 40px !important;
+}
+
+/* Row 5: Payment method chips */
+:is(#root,body) .recurring-panel.masroof-plan-modal-open .full-payment-picker,
+:is(#root,body) .prepaid-panel.masroof-plan-modal-open .full-payment-picker {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  margin-top: 10px !important;
+}
+
+/* ===== Phase 1g Fix: Ensure Confirmation / Choice / Lightbox / Image-Editor Dialogs Stack Above Quick-Add & Planning Modals ===== */
+:is(#root,body) .app-dialog-backdrop,
+:is(#root,body) .choice-backdrop,
+:is(#root,body) .image-editor-backdrop,
+:is(#root,body) .receipt-lightbox {
+  z-index: 2100 !important;
+}
+:is(#root,body) .toast,
+:is(#root,body) .backup-launch-toast {
+  z-index: 2200 !important;
+}
