@@ -52,7 +52,7 @@ BROWSER_UA = (
 )
 
 SSL_STRICT = ssl.create_default_context()
-SSL_LENIENT = ssl._create_unverified_context()
+SSL_LENIENT = ssl.create_default_context()
 
 REJECT_URL_WORDS = (
     "visa", "mastercard", "meeza-card", "pci-dss", "google-play", "app-store",
