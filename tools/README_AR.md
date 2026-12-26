@@ -18,7 +18,7 @@
   ```
 
 ## طريقة التشغيل بدون كمبيوتر (عبر GitHub Actions مباشرةً)
-إذا رفعت حزمة التطبيق **`MASROOF-GitHub-PWA-OfficialLogosReady-2026-12-20.zip`** إلى مستودع GitHub الخاص بك:
+إذا رفعت حزمة التطبيق **`حزمة تطبيق مصروفي (v87-20261226)`** إلى مستودع GitHub الخاص بك:
 1. افتح تبويب **Actions** في مستودعك على GitHub.
 2. اختر **Fetch Official Brand Logos (128x128 PNG)**.
 3. اضغط **Run workflow**.
