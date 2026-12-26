@@ -2735,3 +2735,256 @@ html:root[data-theme=dark] :is(#root,body) .masroof-period-tab.active {
 :is(#root,body) .backup-launch-toast {
   z-index: 2200 !important;
 }
+
+/* ===== Phase 2 UI Upgrades: Recurring Single-Row, Prepaid Header, Expenses Table & 5-Row Views ===== */
+
+/* 1. Prepaid & Recurring Panel Headers: keep '+' button on the exact same row (far left in RTL) */
+:is(#root,body) .recurring-panel .panel-title,
+:is(#root,body) .prepaid-panel .panel-title {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+}
+:is(#root,body) .recurring-panel .panel-title > div:first-child,
+:is(#root,body) .prepaid-panel .panel-title > div:first-child {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+:is(#root,body) .recurring-panel .panel-title .masroof-plan-add-btn,
+:is(#root,body) .prepaid-panel .panel-title .masroof-plan-add-btn {
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+  padding: 0 10px !important;
+  font-size: 10.5px !important;
+}
+
+/* 2. Recurring Expense Card: Full-Width Compact Horizontal Single-Row Layout */
+:is(#root,body) .recurring-card-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 8px !important;
+}
+:is(#root,body) .recurring-card {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  grid-template-areas:
+    "title actions"
+    "meta  record" !important;
+  align-items: center !important;
+  gap: 4px 10px !important;
+  padding: 10px 12px !important;
+  border-radius: 13px !important;
+}
+:is(#root,body) .recurring-card > .recurring-card-head {
+  display: contents !important;
+}
+:is(#root,body) .recurring-card > .recurring-card-head > b {
+  grid-area: title !important;
+  max-width: 100% !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+:is(#root,body) .recurring-card > .recurring-card-head > div:last-child {
+  position: static !important;
+  grid-area: actions !important;
+  justify-self: end !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+:is(#root,body) .recurring-card > strong {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  justify-self: end !important;
+  font-family: var(--font-ui) !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  color: var(--ink) !important;
+  white-space: nowrap !important;
+  margin-inline-end: 2px !important;
+}
+:is(#root,body) .recurring-card > small {
+  grid-area: meta !important;
+  font-size: 10px !important;
+  color: var(--ink-soft) !important;
+  line-height: 1.3 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+:is(#root,body) .recurring-card > .recurring-status {
+  display: none !important;
+}
+:is(#root,body) .recurring-card > button.save-button,
+:is(#root,body) .recurring-card > button.compact-button {
+  grid-area: record !important;
+  justify-self: end !important;
+  width: auto !important;
+  min-width: 82px !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 12px !important;
+  font-size: 11px !important;
+  border-radius: 9px !important;
+  margin: 0 !important;
+}
+
+/* 3. Expenses Table: Flush-Right Date, Stacked Main/Subcategory, LTR Decimal & UI Font, Full Notes */
+:is(#root,body) .expenses-page-section .table-panel {
+  padding: 8px 4px !important;
+}
+:is(#root,body) .expenses-page-section .table-panel th:nth-child(1),
+:is(#root,body) .expenses-page-section .table-panel td:nth-child(1) {
+  width: 10.5% !important;
+  min-width: 72px !important;
+  padding-inline-start: 2px !important;
+  padding-inline-end: 4px !important;
+  text-align: start !important;
+}
+:is(#root,body) .expenses-page-section .table-panel td:nth-child(1) .expense-date-cell {
+  align-items: flex-start !important;
+  font-size: 9.5px !important;
+}
+:is(#root,body) .expenses-page-section .table-panel th:nth-child(2),
+:is(#root,body) .expenses-page-section .table-panel td:nth-child(2) {
+  width: 17% !important;
+  min-width: 112px !important;
+  white-space: normal !important;
+}
+:is(#root,body) .exp-cat-stack {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 2px !important;
+  min-width: 0 !important;
+}
+:is(#root,body) .exp-cat-stack .exp-cat-main {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  white-space: nowrap !important;
+}
+:is(#root,body) .exp-cat-stack .exp-subcat-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+  font-size: 9.5px !important;
+  font-weight: 500 !important;
+  color: var(--ink-soft) !important;
+  line-height: 1.2 !important;
+  padding-inline-start: 10px !important;
+  white-space: nowrap !important;
+}
+:is(#root,body) .masroof-amt-wrap {
+  display: inline-flex !important;
+  align-items: baseline !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  font-family: var(--font-ui) !important;
+  font-variant-numeric: lining-nums tabular-nums !important;
+  white-space: nowrap !important;
+}
+:is(#root,body) .masroof-amt-num {
+  display: inline-flex !important;
+  align-items: baseline !important;
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+}
+:is(#root,body) .masroof-amt-int {
+  font-family: var(--font-ui) !important;
+  font-size: 1.12em !important;
+  font-weight: 700 !important;
+}
+:is(#root,body) .masroof-amt-dec {
+  font-family: var(--font-ui) !important;
+  font-size: 0.68em !important;
+  font-weight: 600 !important;
+  opacity: 0.85 !important;
+}
+:is(#root,body) .masroof-amt-cur {
+  font-family: var(--font-ui) !important;
+  font-style: normal !important;
+  font-size: 0.72em !important;
+  color: var(--ink-soft) !important;
+}
+:is(#root,body) .masroof-shop-line1 {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: var(--ink) !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+:is(#root,body) .masroof-shop-line2 {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+  flex-wrap: wrap !important;
+  font-size: 10px !important;
+  color: var(--ink-soft) !important;
+  line-height: 1.35 !important;
+}
+
+/* 4. Expenses Tab Compact 5-Row Mode & Toggle Bar */
+:is(#root,body) .expenses-page-section.masroof-exp-compact .toolbar {
+  display: none !important;
+}
+:is(#root,body) .expenses-page-section.masroof-exp-compact .table-panel tbody tr:nth-child(n+6) {
+  display: none !important;
+}
+:is(#root,body) .masroof-exp-toggle-bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  padding: 6px 8px 10px !important;
+  border-bottom: 1px solid var(--line) !important;
+  margin-bottom: 4px !important;
+}
+:is(#root,body) .masroof-exp-toggle-title {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: var(--ink) !important;
+}
+:is(#root,body) .masroof-exp-toggle-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 30px !important;
+  padding: 0 12px !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--gold-line) !important;
+  background: var(--gold-pale) !important;
+  color: var(--gold-ink) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+}
+:is(#root,body) .masroof-exp-toggle-btn:hover {
+  border-color: var(--gold) !important;
+}
+
+/* 5. Reports Tab Period Expenses Compact 5-Row Mode & "Show all" Button */
+:is(#root,body) .report-expenses-list.masroof-rep-compact .period-expense-rows .period-expense-row:nth-child(n+6) {
+  display: none !important;
+}
+:is(#root,body) .masroof-rep-show-all-btn {
+  border-color: var(--gold-line) !important;
+  background: var(--gold-pale) !important;
+  color: var(--gold-ink) !important;
+  font-weight: 700 !important;
+}

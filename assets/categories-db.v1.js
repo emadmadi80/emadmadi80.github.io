@@ -2991,18 +2991,89 @@
 })();
 
 
-/* MASROOF — Step 3: Expenses Table Formatting */
+/* MASROOF — Step 3: Expenses Table Formatting, Compact 5-Row View & Show-All Toggle */
 (function () {
   'use strict';
+  var showAllExpenses = false;
+
+  function isAr() {
+    var shell = document.querySelector('.app-shell');
+    if (shell) {
+      if (shell.classList.contains('is-english')) return false;
+      if (shell.classList.contains('is-arabic')) return true;
+    }
+    return (document.documentElement.getAttribute('lang') || 'ar') !== 'en';
+  }
+  function T(a, e) { return isAr() ? a : e; }
+
+  /* Hook Overview "See all" ("عرض الكل") button so it opens Expenses tab in Full View */
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.recent-panel .text-action') : null;
+    if (btn) {
+      showAllExpenses = true;
+      if (window.__masroofUIHub) window.__masroofUIHub.schedule();
+    }
+  }, true);
+
   function formatExpensesTableStep3() {
     var sec = document.querySelector('.expenses-page-section');
-    if (!sec) return;
-    var table = sec.querySelector('.table-panel table');
-    if (!table) return;
+    if (!sec) {
+      /* Reset to compact 5-row default when leaving Expenses tab (unless Overview See-All just clicked) */
+      return;
+    }
+
+    sec.classList.toggle('masroof-exp-show-all', showAllExpenses);
+    sec.classList.toggle('masroof-exp-compact', !showAllExpenses);
+
+    var tablePanel = sec.querySelector('.table-panel');
+    var tableWrap = tablePanel ? tablePanel.querySelector('.table-wrap') : null;
+    var table = tablePanel ? tablePanel.querySelector('table') : null;
+    if (!tablePanel || !table) return;
+
+    var lang = isAr() ? 'ar' : 'en';
+    var totalRows = table.querySelectorAll('tbody tr').length;
+
+    /* Inject top toggle bar inside .table-panel with "إظهار كل المصروفات" on the left */
+    var bar = tablePanel.querySelector('.masroof-exp-toggle-bar');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.className = 'masroof-exp-toggle-bar';
+      var lbl = document.createElement('span');
+      lbl.className = 'masroof-exp-toggle-title';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'masroof-exp-toggle-btn';
+      btn.addEventListener('click', function () {
+        showAllExpenses = !showAllExpenses;
+        if (window.__masroofUIHub) window.__masroofUIHub.schedule();
+      });
+      bar.appendChild(lbl);
+      bar.appendChild(btn);
+      if (tableWrap) tablePanel.insertBefore(bar, tableWrap);
+      else tablePanel.insertBefore(bar, tablePanel.firstChild);
+    }
+
+    var barSig = lang + '|' + (showAllExpenses ? '1' : '0') + '|' + totalRows;
+    if (bar.getAttribute('data-sig') !== barSig) {
+      bar.setAttribute('data-sig', barSig);
+      var lblEl = bar.querySelector('.masroof-exp-toggle-title');
+      var btnEl = bar.querySelector('.masroof-exp-toggle-btn');
+      if (lblEl) {
+        lblEl.textContent = showAllExpenses
+          ? T('جميع المصروفات (' + totalRows + ')', 'All expenses (' + totalRows + ')')
+          : T('آخر 5 مصروفات', 'Last 5 expenses');
+      }
+      if (btnEl) {
+        btnEl.textContent = showAllExpenses
+          ? T('عرض آخر 5 فقط', 'Show last 5 only')
+          : T('إظهار كل المصروفات (' + totalRows + ')', 'Show all expenses (' + totalRows + ')');
+      }
+    }
 
     var ths = table.querySelectorAll('thead th');
     if (ths[5]) ths[5].style.display = 'none';
 
+    var db = window.MasroofCategoriesDB;
     var rows = table.querySelectorAll('tbody tr');
     Array.prototype.forEach.call(rows, function (tr) {
       var tds = tr.querySelectorAll('td');
@@ -3019,22 +3090,25 @@
             var rounded = (Math.round(val * 10) / 10).toFixed(1);
             var parts = rounded.split('.');
             var intFmt = Number(parts[0]).toLocaleString('en-US');
-            var curTxt = rawTxt.replace(numMatch[0], '').trim() || 'ج.م';
+            var curTxt = rawTxt.replace(numMatch[0], '').trim() || T('ج.م', 'EGP');
             amtCell.setAttribute('data-step3-amt', '1');
             amtCell.textContent = '';
             var wrap = document.createElement('span');
             wrap.className = 'masroof-amt-wrap';
+            var numSpan = document.createElement('span');
+            numSpan.className = 'masroof-amt-num';
             var spInt = document.createElement('span');
             spInt.className = 'masroof-amt-int';
             spInt.textContent = intFmt;
             var spDec = document.createElement('span');
             spDec.className = 'masroof-amt-dec';
             spDec.textContent = '.' + parts[1];
+            numSpan.appendChild(spInt);
+            numSpan.appendChild(spDec);
             var spCur = document.createElement('em');
             spCur.className = 'masroof-amt-cur';
             spCur.textContent = curTxt;
-            wrap.appendChild(spInt);
-            wrap.appendChild(spDec);
+            wrap.appendChild(numSpan);
             wrap.appendChild(spCur);
             amtCell.appendChild(wrap);
           }
@@ -3054,7 +3128,10 @@
           var full = (shopCell.textContent || '').replace(/مرفوعتان/g, '').trim();
           shopName = full.split('\n')[0].trim();
         }
-        var noteCapped = noteTxt.slice(0, 20);
+        if (db && typeof db.stripSubcatFromNote === 'function') {
+          shopName = db.stripSubcatFromNote(shopName, null);
+          noteTxt = db.stripSubcatFromNote(noteTxt, null);
+        }
         shopCell.setAttribute('data-step3-shop', '1');
         shopCell.textContent = '';
 
@@ -3068,9 +3145,9 @@
 
         var l2 = document.createElement('div');
         l2.className = 'masroof-shop-line2';
-        if (noteCapped) {
+        if (noteTxt) {
           var nSp = document.createElement('span');
-          nSp.textContent = noteCapped;
+          nSp.textContent = noteTxt;
           l2.appendChild(nSp);
         }
         if (restoredTxt) {
@@ -3083,6 +3160,14 @@
       }
     });
   }
+
+  /* Reset showAllExpenses when user clicks a different nav tab */
+  document.addEventListener('click', function (e) {
+    var navBtn = e.target && e.target.closest ? e.target.closest('.mobile-nav button, .main-nav button') : null;
+    if (navBtn) {
+      showAllExpenses = false;
+    }
+  }, true);
 
   window.__masroofUIHub.register(formatExpensesTableStep3);
 })();
@@ -3100,10 +3185,11 @@
 })();
 
 
-/* v85: Move Recurring & Prepaid form inputs into modal drawers opened by '+' buttons */
+/* v85: Zero-Reparenting Recurring & Prepaid Modal Drawers (100% live React events including customDays) */
 (function () {
   'use strict';
-  var activeModal = null;
+  var activePanel = null;
+  var backdrop = null;
 
   function isAr() {
     var shell = document.querySelector('.app-shell');
@@ -3116,97 +3202,85 @@
   function T(a, e) { return isAr() ? a : e; }
 
   function closeActiveModal() {
-    if (!activeModal) return;
-    var st = activeModal;
-    activeModal = null;
-    st.placeholders.forEach(function (ph) {
-      if (ph.node && ph.marker && ph.marker.parentNode) {
-        ph.marker.parentNode.insertBefore(ph.node, ph.marker);
-        ph.marker.remove();
-      }
-    });
-    if (st.panel) st.panel.classList.add('masroof-collapsed-form');
-    if (st.backdrop && st.backdrop.parentNode) st.backdrop.remove();
+    if (!activePanel) return;
+    activePanel.classList.remove('masroof-plan-modal-open');
+    activePanel.classList.add('masroof-collapsed-form');
+    activePanel = null;
+    if (backdrop && backdrop.parentNode) backdrop.remove();
+    backdrop = null;
+    document.body.style.overflow = '';
   }
 
-  function openPanelModal(panel, kind) {
+  function openPanelModal(panel) {
     if (!panel) return;
-    closeActiveModal();
-    panel.classList.remove('masroof-collapsed-form');
+    if (activePanel && activePanel !== panel) closeActiveModal();
+    activePanel = panel;
 
-    var backdrop = document.createElement('div');
+    backdrop = document.createElement('div');
     backdrop.className = 'masroof-plan-modal-backdrop';
-    backdrop.setAttribute('dir', isAr() ? 'rtl' : 'ltr');
-    backdrop.addEventListener('click', function (e) {
-      if (e.target === backdrop) closeActiveModal();
-    });
-
-    var modal = document.createElement('section');
-    modal.className = 'masroof-plan-modal';
-    modal.setAttribute('role', 'dialog');
-    modal.setAttribute('aria-modal', 'true');
-    modal.addEventListener('click', function (e) { e.stopPropagation(); });
-
-    var head = document.createElement('div');
-    head.className = 'masroof-plan-modal-head';
-    var hTitle = document.createElement('strong');
-    hTitle.textContent = kind === 'recurring'
-      ? T('إضافة مصروف متكرر', 'Add Recurring Expense')
-      : T('إضافة مصروف مدفوع مسبقًا', 'Add Prepaid Expense');
-    var closeBtn = document.createElement('button');
-    closeBtn.type = 'button';
-    closeBtn.className = 'masroof-plan-modal-close';
-    closeBtn.setAttribute('aria-label', T('إغلاق', 'Close'));
-    closeBtn.textContent = '✕';
-    closeBtn.addEventListener('click', closeActiveModal);
-    head.appendChild(hTitle);
-    head.appendChild(closeBtn);
-    modal.appendChild(head);
-
-    var placeholders = [];
-    ['.planning-form', '.full-payment-picker'].forEach(function (sel) {
-      var node = panel.querySelector(sel);
-      if (node && node.parentNode) {
-        var marker = document.createComment('masroof-plan-ph');
-        node.parentNode.insertBefore(marker, node);
-        placeholders.push({ node: node, marker: marker });
-        modal.appendChild(node);
-      }
-    });
-
-    backdrop.appendChild(modal);
+    backdrop.addEventListener('click', closeActiveModal);
     document.body.appendChild(backdrop);
-    activeModal = { panel: panel, backdrop: backdrop, placeholders: placeholders };
+
+    panel.classList.remove('masroof-collapsed-form');
+    panel.classList.add('masroof-plan-modal-open');
+    document.body.style.overflow = 'hidden';
+
+    if (window.__masroofUIHub) window.__masroofUIHub.schedule();
   }
 
   function bindPanel(panel, kind) {
     if (!panel) return;
-    if (!activeModal || activeModal.panel !== panel) {
+    var isThisOpen = (activePanel === panel);
+    if (isThisOpen) {
+      panel.classList.remove('masroof-collapsed-form');
+      panel.classList.add('masroof-plan-modal-open');
+    } else {
+      panel.classList.remove('masroof-plan-modal-open');
       panel.classList.add('masroof-collapsed-form');
     }
+
     var titleRow = panel.querySelector('.panel-title');
     if (!titleRow) return;
-    var btn = titleRow.querySelector('.masroof-plan-add-btn');
+
+    var addBtn = titleRow.querySelector('.masroof-plan-add-btn');
     var desiredTxt = kind === 'recurring'
       ? T('+ إضافة مصروف متكرر', '+ Add Recurring')
       : T('+ أضف مصروف مدفوع مسبقًا', '+ Add Prepaid');
-    if (!btn) {
-      btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'masroof-plan-add-btn';
-      btn.addEventListener('click', function (e) {
+    if (!addBtn) {
+      addBtn = document.createElement('button');
+      addBtn.type = 'button';
+      addBtn.className = 'masroof-plan-add-btn';
+      addBtn.addEventListener('click', function (e) {
         e.preventDefault();
         e.stopPropagation();
-        openPanelModal(panel, kind);
+        openPanelModal(panel);
       });
-      titleRow.appendChild(btn);
+      titleRow.appendChild(addBtn);
     }
-    if (btn.textContent !== desiredTxt) btn.textContent = desiredTxt;
+    if (addBtn.textContent !== desiredTxt) addBtn.textContent = desiredTxt;
+
+    var closeBtn = titleRow.querySelector('.masroof-plan-modal-close');
+    if (!closeBtn) {
+      closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'masroof-plan-modal-close';
+      closeBtn.textContent = '✕';
+      closeBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeActiveModal();
+      });
+      titleRow.appendChild(closeBtn);
+    }
+    closeBtn.setAttribute('aria-label', T('إغلاق', 'Close'));
   }
 
   function syncPanels() {
     var recPanel = document.querySelector('.expenses-page-section .recurring-panel');
     var prePanel = document.querySelector('.expenses-page-section .prepaid-panel');
+    if (activePanel && !document.body.contains(activePanel)) {
+      closeActiveModal();
+    }
     bindPanel(recPanel, 'recurring');
     bindPanel(prePanel, 'prepaid');
   }
@@ -3216,4 +3290,61 @@
   });
 
   window.__masroofUIHub.register(syncPanels);
+})();
+
+
+/* MASROOF — Reports Period Expenses: Default 5 Rows + "عرض الكل" Button Next to Excel/PDF */
+(function () {
+  'use strict';
+  var showAllPeriod = false;
+
+  function isAr() {
+    var shell = document.querySelector('.app-shell');
+    if (shell) {
+      if (shell.classList.contains('is-english')) return false;
+      if (shell.classList.contains('is-arabic')) return true;
+    }
+    return (document.documentElement.getAttribute('lang') || 'ar') !== 'en';
+  }
+  function T(a, e) { return isAr() ? a : e; }
+
+  function syncReportPeriodLimit() {
+    var panel = document.querySelector('.reports-page-section .report-expenses-list');
+    if (!panel) {
+      showAllPeriod = false;
+      return;
+    }
+    var rows = panel.querySelectorAll('.period-expense-rows .period-expense-row');
+    var count = rows.length;
+    var needsToggle = count > 5;
+
+    panel.classList.toggle('masroof-rep-compact', needsToggle && !showAllPeriod);
+    panel.classList.toggle('masroof-rep-show-all', !needsToggle || showAllPeriod);
+
+    var exportBar = panel.querySelector('.masroof-det-export-actions');
+    if (!exportBar) return;
+
+    var btn = exportBar.querySelector('.masroof-rep-show-all-btn');
+    if (!needsToggle) {
+      if (btn) btn.remove();
+      return;
+    }
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'report-export-button masroof-rep-show-all-btn';
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        showAllPeriod = !showAllPeriod;
+        if (window.__masroofUIHub) window.__masroofUIHub.schedule();
+      });
+      exportBar.appendChild(btn);
+    }
+    var desired = showAllPeriod
+      ? T('عرض أقل', 'Show less')
+      : T('عرض الكل (' + count + ')', 'Show all (' + count + ')');
+    if (btn.textContent !== desired) btn.textContent = desired;
+  }
+
+  window.__masroofUIHub.register(syncReportPeriodLimit);
 })();
