@@ -3133,6 +3133,24 @@
           shopName = db.stripSubcatFromNote(shopName, null);
           noteTxt = db.stripSubcatFromNote(noteTxt, null);
         }
+        if (noteTxt && db && Array.isArray(db.groups)) {
+          var subLabels = [];
+          db.groups.forEach(function (g) {
+            if (g.ar) subLabels.push(g.ar);
+            if (g.en) subLabels.push(g.en);
+            (g.subcategories || []).forEach(function (sc) {
+              if (sc.ar) subLabels.push(sc.ar);
+              if (sc.en) subLabels.push(sc.en);
+            });
+          });
+          subLabels.sort(function (a, b) { return b.length - a.length; });
+          var parts = noteTxt.split(/\s*[·•|]\s*/).filter(function (part) {
+            var p = part.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE00}-\u{FE0F}\u{200D}]/gu, '').trim().toLowerCase();
+            if (!p) return false;
+            return subLabels.indexOf(part.trim()) === -1 && subLabels.map(function (x) { return x.toLowerCase(); }).indexOf(p) === -1;
+          });
+          noteTxt = parts.join(' · ').trim();
+        }
         shopCell.setAttribute('data-step3-shop', '1');
         shopCell.textContent = '';
 

@@ -2988,3 +2988,154 @@ html:root[data-theme=dark] :is(#root,body) .masroof-period-tab.active {
   color: var(--gold-ink) !important;
   font-weight: 700 !important;
 }
+
+/* ===== Phase 3 Fixes: Modals Visibility, Image Editor, Detail Modals, Charts, Categories & Table ===== */
+
+/* 1. Force open Recurring & Prepaid modals to display all fields (overrides legacy collapsed selector) */
+:is(#root,body) .recurring-panel.masroof-plan-modal-open > .planning-form,
+:is(#root,body) .recurring-panel.masroof-plan-modal-open > .full-payment-picker,
+:is(#root,body) .prepaid-panel.masroof-plan-modal-open > .planning-form,
+:is(#root,body) .prepaid-panel.masroof-plan-modal-open > .full-payment-picker,
+:is(#root,body) .recurring-panel.masroof-plan-modal-open .planning-form,
+:is(#root,body) .prepaid-panel.masroof-plan-modal-open .planning-form {
+  display: grid !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* 2. Image Editor: "تكبير / تصغير" above slider on one line */
+:is(#root,body) .image-editor-zoom,
+:is(#root,body) .image-editor-controls .zoom-control,
+:is(#root,body) .image-editor [class*="zoom"] {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 6px !important;
+  writing-mode: horizontal-tb !important;
+}
+:is(#root,body) .image-editor-zoom label,
+:is(#root,body) .image-editor-zoom span,
+:is(#root,body) .image-editor [class*="zoom"] label,
+:is(#root,body) .image-editor [class*="zoom"] span {
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed !important;
+  white-space: nowrap !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+}
+
+/* 3. Subcategory Details Modal: red close button at bottom-center + unified header */
+:is(#root,body) .masroof-subcat-red-close {
+  position: fixed !important;
+  left: 50% !important;
+  top: auto !important;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px)) !important;
+  transform: translateX(-50%) !important;
+  z-index: 2147483000 !important;
+  width: 56px !important;
+  height: 56px !important;
+}
+:is(#root,body) .masroof-subcat-modal-head {
+  flex-direction: row-reverse !important;
+  align-items: flex-start !important;
+}
+:is(#root,body) .masroof-subcat-modal-title h2 {
+  font-size: 16px !important;
+  line-height: 1.35 !important;
+}
+:is(#root,body) .masroof-subcat-modal-title .section-kicker {
+  font-size: 12px !important;
+}
+
+/* 4. Chart axis/label emojis: +40% size */
+:is(#root,body) .reports-page-section .recharts-wrapper text,
+:is(#root,body) .reports-page-section .recharts-wrapper tspan {
+  font-size: 22px !important;
+}
+
+/* 5. Categories Tab: reduce text size ~18% from "الإيرادات" down */
+:is(#root,body) .cats-v4-root .cats-v4-sec-head {
+  font-size: 12.5px !important;
+}
+:is(#root,body) .cats-v4-root .cats-v4-card-toggle b {
+  font-size: 11.5px !important;
+}
+:is(#root,body) .cats-v4-root .cats-v4-subname {
+  font-size: 10.8px !important;
+}
+:is(#root,body) .cats-v4-root .cats-v4-add-btn {
+  font-size: 10.2px !important;
+}
+
+/* 6. Expenses Table: align Date & Category headers with data + 20% larger category emojis */
+:is(#root,body) .expenses-page-section .table-panel thead th:nth-child(1) .table-sort-button {
+  justify-content: flex-start !important;
+}
+:is(#root,body) .expenses-page-section .table-panel thead th:nth-child(2) .table-sort-button {
+  justify-content: flex-start !important;
+}
+:is(#root,body) .exp-cat-stack .exp-cat-main {
+  font-size: 13px !important;
+}
+:is(#root,body) .exp-cat-stack .exp-subcat-badge {
+  font-size: 11px !important;
+}
+
+/* ===== Topbar & Overview Greeting Header Refinements ===== */
+/* 1. Keep only the brand logo beside "مصروفي" on the right; hide the duplicate left avatar */
+:is(#root,body) .topbar .avatar {
+  display: none !important;
+}
+
+/* 2. Align greeting ("صباح الخير") and date chip on the same horizontal row */
+:is(#root,body) .welcome-row {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+}
+:is(#root,body) .welcome-row > div:first-child {
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+}
+:is(#root,body) .welcome-row h1 {
+  white-space: nowrap !important;
+}
+
+/* 3. Scale the date chip container & typography up by ~15% with generous breathing room */
+:is(#root,body) .welcome-row .date-chip {
+  flex: 0 0 auto !important;
+  display: inline-flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 9px 15px !important;
+  border-radius: 14px !important;
+  min-width: max-content !important;
+  width: auto !important;
+  max-width: none !important;
+  overflow: visible !important;
+}
+:is(#root,body) .welcome-row .date-chip .calendar-head {
+  font-size: 11.5px !important;
+  white-space: nowrap !important;
+}
+:is(#root,body) .welcome-row .date-chip .calendar-body {
+  padding-inline-start: 11px !important;
+  gap: 6px !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+}
+:is(#root,body) .welcome-row .date-chip .calendar-body b {
+  font-size: 20.7px !important;
+  line-height: 1.05 !important;
+}
+:is(#root,body) .welcome-row .date-chip .calendar-body small {
+  font-size: 11.5px !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+}
