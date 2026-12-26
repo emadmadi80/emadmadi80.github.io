@@ -2802,13 +2802,11 @@
 })();
 
 
-/* MASROOF — Step 2: Quick-Add (+) Modal Controller (AI buttons outside, Payment Methods inside) */
+/* MASROOF — Step 2: Quick-Add (+) Modal Controller (Zero-Reparenting — keeps 100% of React events & Voice/Subcategory live) */
 (function () {
   'use strict';
   var isOpen = false;
   var backdrop = null;
-  var modalEl = null;
-  var placeholders = [];
 
   function isAr() {
     var shell = document.querySelector('.app-shell');
@@ -2820,107 +2818,33 @@
   }
   function T(a, e) { return isAr() ? a : e; }
 
-  function moveNodeIntoModal(node, beforeNode) {
-    if (!node || !node.parentNode || !modalEl) return;
-    if (modalEl.contains(node)) return;
-    var marker = document.createComment('masroof-ph');
-    node.parentNode.insertBefore(marker, node);
-    placeholders.push({ node: node, marker: marker });
-    if (beforeNode && beforeNode.parentNode === modalEl) {
-      modalEl.insertBefore(node, beforeNode);
-    } else {
-      modalEl.appendChild(node);
-    }
-  }
-
   function closeModal() {
     if (!isOpen) return;
     isOpen = false;
-    for (var i = placeholders.length - 1; i >= 0; i--) {
-      var ph = placeholders[i];
-      if (ph.node && ph.marker && ph.marker.parentNode) {
-        ph.marker.parentNode.insertBefore(ph.node, ph.marker);
-        ph.marker.remove();
-      }
+    var panel = document.querySelector('.add-panel');
+    if (panel) {
+      panel.classList.remove('is-quick-modal-open');
+      panel.classList.add('is-collapsed-to-plus');
     }
-    placeholders = [];
     if (backdrop && backdrop.parentNode) backdrop.remove();
     backdrop = null;
-    modalEl = null;
-    var panel = document.querySelector('.add-panel');
-    if (panel) panel.classList.add('is-collapsed-to-plus');
-  }
-
-  function syncDynamicNodesIntoModal(panel) {
-    if (!isOpen || !modalEl || !panel) return;
-    var payNode = modalEl.querySelector('.payment-method-actions');
-    var dynamicSels = [
-      '.masroof-subcat-bar',
-      '.voice-listening-strip',
-      '.voice-entry-summary',
-      '.voice-confirm',
-      '.voice-confirm-actions',
-      '.voice-fallback-box',
-      '.receipt-preview-grid',
-      '.receipt-preview'
-    ];
-    dynamicSels.forEach(function (sel) {
-      var n = panel.querySelector(sel);
-      if (n) moveNodeIntoModal(n, payNode);
-    });
+    document.body.style.overflow = '';
   }
 
   function openModal(panel) {
     if (isOpen || !panel) return;
     isOpen = true;
-    panel.classList.remove('is-collapsed-to-plus');
 
     backdrop = document.createElement('div');
     backdrop.className = 'masroof-quick-modal-backdrop';
-    backdrop.addEventListener('click', function (e) {
-      if (e.target === backdrop) closeModal();
-    });
-
-    modalEl = document.createElement('section');
-    modalEl.className = 'masroof-quick-modal';
-    modalEl.setAttribute('role', 'dialog');
-    modalEl.setAttribute('aria-modal', 'true');
-    modalEl.setAttribute('dir', isAr() ? 'rtl' : 'ltr');
-
-    var head = document.createElement('div');
-    head.className = 'masroof-quick-modal-head';
-    var title = document.createElement('strong');
-    title.textContent = T('إضافة مصروف سريع', 'Quick Add Expense');
-    var closeBtn = document.createElement('button');
-    closeBtn.type = 'button';
-    closeBtn.className = 'masroof-quick-modal-close';
-    closeBtn.textContent = T('إغلاق ✕', 'Close ✕');
-    closeBtn.addEventListener('click', closeModal);
-    head.appendChild(title);
-    head.appendChild(closeBtn);
-    modalEl.appendChild(head);
-
-    var selectors = [
-      '.amount-field',
-      '.category-grid',
-      '.masroof-subcat-bar',
-      '.entry-layout',
-      '.voice-listening-strip',
-      '.voice-entry-summary',
-      '.voice-confirm',
-      '.voice-confirm-actions',
-      '.voice-fallback-box',
-      '.receipt-preview-grid',
-      '.receipt-preview',
-      '.payment-method-actions'
-    ];
-    selectors.forEach(function (sel) {
-      var node = panel.querySelector(sel);
-      if (node) moveNodeIntoModal(node, null);
-    });
-
-    backdrop.appendChild(modalEl);
+    backdrop.addEventListener('click', closeModal);
     document.body.appendChild(backdrop);
+
+    panel.classList.remove('is-collapsed-to-plus');
+    panel.classList.add('is-quick-modal-open');
+    document.body.style.overflow = 'hidden';
+
+    if (window.__masroofUIHub) window.__masroofUIHub.schedule();
   }
 
   function ensureOutsideAIButtons(panel) {
@@ -2937,7 +2861,7 @@
         if (window.MasroofAI && typeof window.MasroofAI.open === 'function') {
           window.MasroofAI.open();
         } else {
-          var nativeBtn = document.querySelector('.capture-button.ai-capture');
+          var nativeBtn = panel.querySelector('.capture-button.ai-capture');
           if (nativeBtn) nativeBtn.click();
         }
       });
@@ -2949,7 +2873,7 @@
         if (window.MasroofAIReceipt && typeof window.MasroofAIReceipt.open === 'function') {
           window.MasroofAIReceipt.open();
         } else {
-          var nativeBtn = document.querySelector('.capture-button.ai-receipt-capture');
+          var nativeBtn = panel.querySelector('.capture-button.ai-receipt-capture');
           if (nativeBtn) nativeBtn.click();
         }
       });
@@ -3003,6 +2927,8 @@
     var titleRow = panel.querySelector('.panel-title');
     if (!titleRow) return;
 
+    var pLang = isAr() ? 'ar' : 'en';
+
     var plusBtn = titleRow.querySelector('.masroof-quick-add-plus');
     if (!plusBtn) {
       plusBtn = document.createElement('button');
@@ -3015,7 +2941,6 @@
       });
       titleRow.appendChild(plusBtn);
     }
-    var pLang = isAr() ? 'ar' : 'en';
     if (plusBtn.getAttribute('data-lang') !== pLang) {
       plusBtn.setAttribute('data-lang', pLang);
       plusBtn.setAttribute('aria-label', T('إدخال يدوي لمصروف سريع', 'Manual quick expense entry'));
@@ -3030,11 +2955,30 @@
       plusBtn.appendChild(pLbl);
     }
 
+    var closeBtn = titleRow.querySelector('.masroof-quick-modal-close');
+    if (!closeBtn) {
+      closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'masroof-quick-modal-close';
+      closeBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeModal();
+      });
+      titleRow.appendChild(closeBtn);
+    }
+    if (closeBtn.getAttribute('data-lang') !== pLang) {
+      closeBtn.setAttribute('data-lang', pLang);
+      closeBtn.textContent = T('إغلاق ✕', 'Close ✕');
+    }
+
     ensureOutsideAIButtons(panel);
 
     if (isOpen) {
-      syncDynamicNodesIntoModal(panel);
+      panel.classList.remove('is-collapsed-to-plus');
+      panel.classList.add('is-quick-modal-open');
     } else {
+      panel.classList.remove('is-quick-modal-open');
       panel.classList.add('is-collapsed-to-plus');
     }
   }
