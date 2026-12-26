@@ -2173,3 +2173,315 @@ html[lang=en] :is(#root, body) .date-input::before {content: none !important;
   font-weight: 700 !important;
   cursor: pointer !important;
 }
+
+/* ===== Phase 1 UI Upgrades (Overview 2x2, Period Bar, Quick-Add Modal & Category Pills) ===== */
+
+/* 1. Hide legacy 3-card summary grid when 4-card 2x2 is active */
+:is(#root,body) .summary-grid.masroof-legacy-summary-hidden {
+  display: none !important;
+}
+
+/* 2. Period Filter Bar (below greeting & date, Overview only) */
+:is(#root,body) .masroof-period-bar {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 4px !important;
+  padding: 4px !important;
+  margin: 0 0 10px !important;
+  border-radius: 999px !important;
+  background: var(--gold-pale) !important;
+  border: 1px solid var(--gold-line) !important;
+}
+:is(#root,body) .masroof-period-tab {
+  border: 0 !important;
+  border-radius: 999px !important;
+  padding: 8px 10px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: var(--ink-soft) !important;
+  background: transparent !important;
+  cursor: pointer !important;
+  transition: background-color .16s, color .16s !important;
+}
+:is(#root,body) .masroof-period-tab.active {
+  background: linear-gradient(180deg, var(--navy-2), var(--navy)) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 12px -4px rgba(13, 32, 54, 0.45) !important;
+}
+html:root[data-theme=dark] :is(#root,body) .masroof-period-tab.active {
+  background: linear-gradient(180deg, #e6cd96, #c4a15c) !important;
+  color: #1a1405 !important;
+}
+:is(#root,body) .masroof-period-dates {
+  display: none !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  margin: 0 0 10px !important;
+}
+:is(#root,body) .masroof-period-dates.is-open {
+  display: grid !important;
+}
+:is(#root,body) .masroof-period-date-field {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 4px 10px !important;
+  border-radius: 10px !important;
+  background: var(--card) !important;
+  border: 1px solid var(--line) !important;
+  min-width: 0 !important;
+}
+:is(#root,body) .masroof-period-date-field .masroof-pdate-lbl {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: var(--ink-soft) !important;
+  white-space: nowrap !important;
+  flex: 0 0 auto !important;
+}
+:is(#root,body) .masroof-period-date-field input[type="date"] {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  min-height: 30px !important;
+  padding: 2px 0 !important;
+  font-size: 11px !important;
+  direction: ltr !important;
+  text-align: center !important;
+}
+
+/* 3. New 4-Card 2x2 Summary Grid */
+:is(#root,body) .masroof-summary-2x2 {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  margin: 0 0 14px !important;
+}
+:is(#root,body) .masroof-kpi-card {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+  padding: 12px 13px 11px !important;
+  border-radius: 14px !important;
+  background: var(--card) !important;
+  border: 1px solid var(--line) !important;
+  border-bottom: 3px solid var(--gold-2) !important;
+  box-shadow: 0 6px 16px -10px rgba(13, 32, 54, 0.18) !important;
+  cursor: pointer !important;
+  min-width: 0 !important;
+  transition: border-color .16s, transform .14s !important;
+}
+:is(#root,body) .masroof-kpi-card:hover {
+  border-color: var(--gold) !important;
+}
+:is(#root,body) .masroof-kpi-card:active {
+  transform: scale(0.985) !important;
+}
+:is(#root,body) .masroof-kpi-head {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+}
+:is(#root,body) .masroof-kpi-icon {
+  font-size: 15px !important;
+  line-height: 1.2 !important;
+  flex: 0 0 auto !important;
+}
+:is(#root,body) .masroof-kpi-title-wrap {
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+}
+:is(#root,body) .masroof-kpi-title {
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  color: var(--ink) !important;
+  line-height: 1.25 !important;
+}
+:is(#root,body) .masroof-kpi-title-note {
+  font-size: 9px !important;
+  font-weight: 500 !important;
+  color: var(--ink-faint) !important;
+  line-height: 1.25 !important;
+  margin-top: 1px !important;
+}
+:is(#root,body) .masroof-kpi-val {
+  display: flex !important;
+  align-items: baseline !important;
+  gap: 5px !important;
+  flex-wrap: nowrap !important;
+  margin-top: 2px !important;
+}
+:is(#root,body) .masroof-kpi-val strong {
+  font-family: var(--font-num) !important;
+  font-size: clamp(18px, 4.8vw, 23px) !important;
+  font-weight: 800 !important;
+  color: var(--ink) !important;
+  line-height: 1.1 !important;
+  font-variant-numeric: lining-nums tabular-nums !important;
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+}
+:is(#root,body) .masroof-kpi-card.is-negative .masroof-kpi-val strong {
+  color: var(--rose) !important;
+}
+:is(#root,body) .masroof-kpi-val em {
+  font-family: var(--font-ui) !important;
+  font-style: normal !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  color: var(--ink-soft) !important;
+  white-space: nowrap !important;
+}
+:is(#root,body) .masroof-kpi-sub {
+  font-size: 10px !important;
+  font-weight: 500 !important;
+  color: var(--ink-faint) !important;
+  line-height: 1.2 !important;
+}
+:is(#root,body) .masroof-kpi-card.has-dues .masroof-kpi-sub {
+  color: var(--gold-ink) !important;
+  font-weight: 600 !important;
+}
+
+/* 4. Quick-Add Card (Outside): hide shortcut-hint, "التصنيف" label, and payment buttons; show 2 AI buttons */
+:is(#root,body) .add-panel .panel-title .shortcut-hint {
+  display: none !important;
+}
+:is(#root,body) .add-panel.is-collapsed-to-plus .field-row,
+:is(#root,body) .add-panel.is-collapsed-to-plus .amount-field,
+:is(#root,body) .add-panel.is-collapsed-to-plus .category-grid,
+:is(#root,body) .add-panel.is-collapsed-to-plus .masroof-subcat-bar,
+:is(#root,body) .add-panel.is-collapsed-to-plus .entry-layout,
+:is(#root,body) .add-panel.is-collapsed-to-plus .payment-method-actions,
+:is(#root,body) .add-panel.is-collapsed-to-plus .voice-listening-strip,
+:is(#root,body) .add-panel.is-collapsed-to-plus .voice-entry-summary,
+:is(#root,body) .add-panel.is-collapsed-to-plus .voice-confirm,
+:is(#root,body) .add-panel.is-collapsed-to-plus .voice-confirm-actions,
+:is(#root,body) .add-panel.is-collapsed-to-plus .voice-fallback-box,
+:is(#root,body) .add-panel.is-collapsed-to-plus .receipt-preview,
+:is(#root,body) .add-panel.is-collapsed-to-plus .receipt-preview-grid {
+  display: none !important;
+}
+:is(#root,body) .masroof-ai-outside-row {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  margin-top: 8px !important;
+}
+:is(#root,body) .masroof-ai-ext-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  min-height: 50px !important;
+  padding: 8px 10px !important;
+  border-radius: 12px !important;
+  border: 1.5px dashed var(--gold-line) !important;
+  background: var(--gold-pale) !important;
+  color: var(--ink) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  text-align: center !important;
+  cursor: pointer !important;
+  transition: border-color .16s, filter .16s !important;
+}
+:is(#root,body) .masroof-ai-ext-btn:hover {
+  border-color: var(--gold) !important;
+  filter: brightness(0.98) !important;
+}
+:is(#root,body) .masroof-ai-ext-ic {
+  font-size: 16px !important;
+  line-height: 1 !important;
+  flex: 0 0 auto !important;
+}
+:is(#root,body) .masroof-ai-ext-tx {
+  white-space: normal !important;
+  word-break: keep-all !important;
+}
+
+/* 5. Quick-Add Modal (Inside): hide BOTH AI buttons, keep 2 normal capture buttons + 3 payment method buttons */
+:is(#root,body) .masroof-quick-modal .capture-button.ai-capture,
+:is(#root,body) .masroof-quick-modal .capture-button.ai-receipt-capture {
+  display: none !important;
+}
+:is(#root,body) .masroof-quick-modal .capture-row {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+:is(#root,body) .masroof-quick-modal .payment-method-actions {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 7px !important;
+  margin-top: 4px !important;
+}
+
+/* 6. Category Pill Text Alignment & No Mid-Word Letter Breaks */
+:is(#root,body) .category-pill,
+:is(#root,body) .overview-grid .category-pill,
+:is(#root,body) .masroof-quick-modal .category-pill {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 3px !important;
+  padding: 4px 5px !important;
+  min-height: 40px !important;
+  height: auto !important;
+}
+:is(#root,body) .category-pill b,
+:is(#root,body) .category-pill b.cat-emoji-badge,
+:is(#root,body) .category-pill b.multi-code {
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  min-height: 20px !important;
+  flex: 0 0 20px !important;
+  font-size: 13px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  transform: none !important;
+}
+:is(#root,body) .category-pill span,
+:is(#root,body) .overview-grid .category-pill span,
+:is(#root,body) .masroof-quick-modal .category-pill span {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  white-space: normal !important;
+  word-break: keep-all !important;
+  overflow-wrap: normal !important;
+  hyphens: none !important;
+  text-align: start !important;
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+@media (max-width: 430px) {
+  :is(#root,body) .category-pill,
+  :is(#root,body) .masroof-quick-modal .category-pill {
+    gap: 2px !important;
+    padding: 4px 3px !important;
+  }
+  :is(#root,body) .category-pill b,
+  :is(#root,body) .category-pill b.cat-emoji-badge {
+    width: 18px !important;
+    height: 18px !important;
+    min-width: 18px !important;
+    min-height: 18px !important;
+    flex: 0 0 18px !important;
+    font-size: 12px !important;
+  }
+  :is(#root,body) .category-pill span,
+  :is(#root,body) .masroof-quick-modal .category-pill span {
+    font-size: 8.6px !important;
+    letter-spacing: -0.01em !important;
+  }
+}
