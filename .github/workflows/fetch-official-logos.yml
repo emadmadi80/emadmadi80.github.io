@@ -1,1 +1,56 @@
+name: Fetch Official Brand Logos (128x128 PNG)
 
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/fetch-official-logos.yml"
+      - "tools/brand_domains_412.json"
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-logos:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow & CairoSVG (for official SVG logos)
+        run: |
+          sudo apt-get update && sudo apt-get install -y libcairo2
+          pip install pillow cairosvg
+
+      - name: Fetch & normalize 412 official logos to 128x128 transparent PNG
+        run: |
+          SCRIPT_PATH=$(find . -maxdepth 3 -name "fetch_official_logos.py" | head -n 1)
+          if [ -z "$SCRIPT_PATH" ]; then
+            echo "::error::Missing tools/fetch_official_logos.py - make sure the tools folder is uploaded to the repository."
+            exit 1
+          fi
+          python3 "$SCRIPT_PATH" --workers 16 --zip-out ./egypt-merchant-logos-official-128x128.zip
+
+      - name: Upload standalone official logos ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: egypt-merchant-logos-official-128x128
+          path: ./egypt-merchant-logos-official-128x128.zip
+
+      - name: Commit official PNG logos into assets/logos & enable in Masroof PWA
+        run: |
+          rm -f ./egypt-merchant-logos-official-128x128.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No new logo changes to commit."
+          else
+            git commit -m "chore(logos): add official 128x128 transparent PNG brand logos"
+            git push
+          fi
