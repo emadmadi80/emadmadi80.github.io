@@ -467,6 +467,48 @@
   };
 })();
 
+
+/* MASROOF — Unified DOM Observer Hub (replaces 9 separate MutationObservers with 1) */
+(function () {
+  'use strict';
+  if (window.__masroofUIHub) return;
+  var tasks = [];
+  var scheduled = false;
+  var started = false;
+
+  function flush() {
+    scheduled = false;
+    for (var i = 0; i < tasks.length; i++) {
+      try { tasks[i](); } catch (e) {}
+    }
+  }
+  function schedule() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(flush);
+  }
+  function start() {
+    if (started) return;
+    started = true;
+    var root = document.getElementById('root') || document.body;
+    if (root) {
+      new MutationObserver(schedule).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    }
+    new MutationObserver(schedule).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'dir'] });
+    schedule();
+  }
+
+  window.__masroofUIHub = {
+    register: function (fn) {
+      if (typeof fn === 'function' && tasks.indexOf(fn) === -1) tasks.push(fn);
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+      else start();
+      schedule();
+    },
+    schedule: schedule
+  };
+})();
+
 /* MASROOF — Hierarchical Categories UI Engine v4.1
    1) Quick-Add (Overview):
       - Shows only the 13 Main Expense Groups with Emoji Icon + Name (NO short codes like FD/SH/HS).
@@ -1091,24 +1133,14 @@
     requestAnimationFrame(tick);
   }
 
-  function boot() {
-    var root = document.getElementById('root') || document.body;
-    var obs = new MutationObserver(schedule);
-    obs.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
-    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'dir'] });
-    schedule();
-  }
-
   if (window.MasroofCategoriesDB) {
     window.MasroofCategoriesDB.selectSubcategory = function (groupCode, subId) {
       if (groupCode) selectedMainCode = groupCode;
       selectedSubId = subId || '';
-      schedule();
+      window.__masroofUIHub.schedule();
     };
   }
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
-  else boot();
+  window.__masroofUIHub.register(tick);
 })();
 
 /* MASROOF — Quick Edit Expense (Category + Payment Method only) v1.0
@@ -1397,17 +1429,7 @@
     });
   }
 
-  var sched = false;
-  function run() { sched = false; injectExpenseEditButtons(); }
-  function ping() { if (!sched) { sched = true; requestAnimationFrame(run); } }
-
-  function init() {
-    var root = document.getElementById('root') || document.body;
-    new MutationObserver(ping).observe(root, { childList: true, subtree: true });
-    ping();
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+  window.__masroofUIHub.register(injectExpenseEditButtons);
 })();
 
 /* MASROOF — Subcategory Display in Expenses List & Main/Subcategory Toggle in Reports v1.0 */
@@ -1973,25 +1995,6 @@
     }
   }
 
-  function triggerNativeExport(kind) {
-    var sec = document.querySelector('.reports-page-section');
-    if (!sec) return false;
-    var btns = sec.querySelectorAll('.report-export-actions:not(.masroof-subcat-export-actions):not(.masroof-det-export-actions) button, .report-export-button:not(.masroof-subcat-export-actions button):not(.masroof-det-export-actions button)');
-    for (var i = 0; i < btns.length; i++) {
-      var b = btns[i];
-      if (b.closest('.masroof-subcat-panel') || b.closest('.masroof-subcat-export-actions') || b.closest('.masroof-det-export-actions')) continue;
-      var tx = (b.textContent || '').toLowerCase();
-      if (kind === 'excel' && (tx.indexOf('excel') !== -1 || tx.indexOf('csv') !== -1 || tx.indexOf('xls') !== -1)) {
-        b.click();
-        return true;
-      }
-      if (kind === 'pdf' && tx.indexOf('pdf') !== -1) {
-        b.click();
-        return true;
-      }
-    }
-    return false;
-  }
 
   function getNativeExportButton(kind) {
     var sec = document.querySelector('.reports-page-section');
@@ -2258,18 +2261,11 @@
     }
   }
 
-  function init() {
-    var root = document.getElementById('root') || document.body;
-    new MutationObserver(ping).observe(root, { childList: true, subtree: true });
-    document.addEventListener('change', function (e) {
-      if (e.target && e.target.type === 'date') ping();
-    });
-    document.addEventListener('masroof-categories-updated', ping);
-    ping();
-  }
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+  document.addEventListener('change', function (e) {
+    if (e.target && e.target.type === 'date') ping();
+  });
+  document.addEventListener('masroof-categories-updated', ping);
+  window.__masroofUIHub.register(run);
 })();
 
 
@@ -2294,7 +2290,7 @@
     Array.prototype.forEach.call(marks, function (m) {
       if (m.querySelector('img.masroof-custom-logo-img')) return;
       var img = document.createElement('img');
-      img.src = './masroof-logo-navy.png?v=brands-2500-v75';
+      img.src = './masroof-logo-navy.png?v=' + (window.MASROOF_BUILD_ID || 'v87-20261226');
       img.alt = 'Masroof';
       img.className = 'masroof-custom-logo-img';
       img.onerror = function () {
@@ -2404,29 +2400,13 @@
     });
   }
 
-  var sched = false;
-  function run() {
-    sched = false;
+  window.__masroofUIHub.register(function () {
     applyBrandLogo();
     replaceChartCodesWithEmoji();
     formatComparisonIntegers();
     enhanceStorageMeter();
     unifyBackupCardTitle();
-  }
-  function ping() {
-    if (!sched) {
-      sched = true;
-      requestAnimationFrame(run);
-    }
-  }
-
-  function init() {
-    var root = document.getElementById('root') || document.body;
-    new MutationObserver(ping).observe(root, { childList: true, subtree: true });
-    ping();
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+  });
 })();
 
 
@@ -2447,89 +2427,10 @@
       closeBtn.style.marginInlineEnd = 'auto';
     });
   }
-  var s = false;
-  function ping() { if (!s) { s = true; requestAnimationFrame(function () { s = false; moveMainModalCloseToRight(); }); } }
-  var root = document.getElementById('root') || document.body;
-  if (root) new MutationObserver(ping).observe(root, { childList: true, subtree: true });
-  ping();
+  window.__masroofUIHub.register(moveMainModalCloseToRight);
 })();
 
 
-/* MASROOF — Hardened Shop/Notes Subcategory Scrubber v5.6 */
-(function () {
-  'use strict';
-  function getDB() { return window.MasroofCategoriesDB; }
-
-  function buildSubcatRegexList(db) {
-    var labels = [];
-    if (db && Array.isArray(db.groups)) {
-      db.groups.forEach(function (g) {
-        (g.subcategories || []).forEach(function (sc) {
-          if (sc && sc.ar) labels.push(String(sc.ar));
-          if (sc && sc.en) labels.push(String(sc.en));
-        });
-      });
-    }
-    labels.sort(function (a, b) { return b.length - a.length; });
-    return labels.map(function (t) { return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).filter(Boolean);
-  }
-
-  function cleanText(raw, escapedLabels) {
-    var s = String(raw || '');
-    if (!s.trim()) return s;
-    var emojiRun = '[\\u{1F300}-\\u{1FAFF}\\u{2600}-\\u{27BF}\\u{FE00}-\\u{FE0F}\\u{200D}\\s]*';
-    if (escapedLabels.length) {
-      var union = '(?:' + escapedLabels.join('|') + ')';
-      s = s.replace(new RegExp('(?:^|\\s*[·•|،\\-]\\s*)' + emojiRun + union + '(?=\\s*(?:[·•|،\\-]|$))', 'giu'), ' ');
-      s = s.replace(new RegExp(emojiRun + union + '\\s*[·•|،\\-]\\s*', 'giu'), ' ');
-    }
-    s = s
-      .replace(/^\s*[·•|\-]+\s*|\s*[·•|\-]+\s*$/g, '')
-      .replace(/(\s*[·•|]\s*){2,}/g, ' · ')
-      .replace(/\s{2,}/g, ' ');
-    return s;
-  }
-
-  function scrubExpensesShopColumn() {
-    var db = getDB();
-    var escaped = buildSubcatRegexList(db);
-    var cells = document.querySelectorAll('.expenses-page-section .table-panel tbody tr td:nth-child(4)');
-    Array.prototype.forEach.call(cells, function (cell) {
-      Array.prototype.forEach.call(cell.querySelectorAll('.exp-subcat-badge, .subcat-badge, .subcat-chip'), function (b) {
-        b.remove();
-      });
-      var walker = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT, null, false);
-      var node;
-      while ((node = walker.nextNode())) {
-        if (node.parentElement && node.parentElement.closest && node.parentElement.closest('.brand-badge')) continue;
-        var orig = node.nodeValue || '';
-        var next = cleanText(orig, escaped);
-        if (next !== orig) node.nodeValue = next;
-      }
-    });
-  }
-
-  var pending = false;
-  function scheduleScrub() {
-    if (pending) return;
-    pending = true;
-    requestAnimationFrame(function () {
-      pending = false;
-      scrubExpensesShopColumn();
-    });
-  }
-
-  function init() {
-    var root = document.getElementById('root') || document.body;
-    if (root) {
-      new MutationObserver(scheduleScrub).observe(root, { childList: true, subtree: true, characterData: true });
-    }
-    scheduleScrub();
-  }
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
-})();
 
 
 /* MASROOF — Step 1: Period Filter Bar (Today / Month / Custom Range) & 2x2 Summary Sync */
@@ -2609,16 +2510,7 @@
     }
   }
 
-  var pSched = false;
-  function ping() {
-    if (pSched) return;
-    pSched = true;
-    requestAnimationFrame(function () { pSched = false; mountPeriodFilter(); });
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ping);
-  else ping();
-  var root = document.getElementById('root') || document.body;
-  if (root) new MutationObserver(ping).observe(root, { childList: true, subtree: true });
+  window.__masroofUIHub.register(mountPeriodFilter);
 })();
 
 
@@ -2720,16 +2612,7 @@
     }
   }
 
-  var qSched = false;
-  function ping() {
-    if (qSched) return;
-    qSched = true;
-    requestAnimationFrame(function () { qSched = false; syncQuickAddPanel(); });
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ping);
-  else ping();
-  var root = document.getElementById('root') || document.body;
-  if (root) new MutationObserver(ping).observe(root, { childList: true, subtree: true });
+  window.__masroofUIHub.register(syncQuickAddPanel);
 })();
 
 
@@ -2826,16 +2709,7 @@
     });
   }
 
-  var s3 = false;
-  function ping() {
-    if (s3) return;
-    s3 = true;
-    requestAnimationFrame(function () { s3 = false; formatExpensesTableStep3(); });
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ping);
-  else ping();
-  var root = document.getElementById('root') || document.body;
-  if (root) new MutationObserver(ping).observe(root, { childList: true, subtree: true });
+  window.__masroofUIHub.register(formatExpensesTableStep3);
 })();
 
 
@@ -2966,14 +2840,5 @@
     if (e.key === 'Escape') closeActiveModal();
   });
 
-  var sched = false;
-  function ping() {
-    if (sched) return;
-    sched = true;
-    requestAnimationFrame(function () { sched = false; syncPanels(); });
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ping);
-  else ping();
-  var root = document.getElementById('root') || document.body;
-  if (root) new MutationObserver(ping).observe(root, { childList: true, subtree: true });
+  window.__masroofUIHub.register(syncPanels);
 })();

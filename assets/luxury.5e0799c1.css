@@ -539,189 +539,6 @@ html:root[data-theme=dark] :is(#root,body) .report-row small {color:#c6cdcd!impo
 :is(#root,body) .rec-item-info {grid-column:1/-1!important}
 :is(#root,body) .rec-one {height:28.5px!important}
 :is(#root,body) .rec-actions {display:grid!important;grid-template-columns:1fr 1fr!important}}
-/* Compact category selector for recurring and prepaid expense forms */
-.recurring-create-form > .category-field, .prepaid-create-form > .category-field {grid-column: 1 / 3;
-  grid-row: 3;
-  min-width: 0;}
-.recurring-create-form > .category-field select, .prepaid-create-form > .category-field select {width: 100%;
-  min-width: 0;
-  height: 36px;
-  min-height: 36px;
-  padding: 0 10px;
-  border-radius: 10px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;}
-.recurring-create-form > .compact-button, .prepaid-create-form > .compact-button {grid-column: 3;
-  grid-row: 3;
-  width: 100%;
-  height: 36px;
-  min-height: 36px;
-  white-space: nowrap;}
-.category-field label {display: block; margin: 0 0 2px; font-size: 9px; white-space: nowrap;}
-@media (max-width: 720px) {.recurring-create-form > .category-field, .prepaid-create-form > .category-field {grid-column: 1 / 3;}
-.recurring-create-form > .compact-button, .prepaid-create-form > .compact-button {grid-column: 3;}
-.category-field select {font-size: 10px; padding-inline: 6px;}}
-/* Requested distribution: category matches one field above; Add uses the remaining width */
-.recurring-create-form > .category-field, .prepaid-create-form > .category-field {grid-column: 1;
-  grid-row: 3;}
-.recurring-create-form > .compact-button, .prepaid-create-form > .compact-button {grid-column: 2 / 4;
-  grid-row: 3;}
-@media (max-width: 720px) {.recurring-create-form > .category-field, .prepaid-create-form > .category-field {grid-column: 1;}
-.recurring-create-form > .compact-button, .prepaid-create-form > .compact-button {grid-column: 2 / 4;}}
-/* Final placement fix: keep category and Add together, even with custom days */
-:is(#root, body) .recurring-create-form > .category-field,
-:is(#root, body) .prepaid-create-form > .category-field {grid-column: 1 !important;
-  grid-row: 3 !important;
-  min-width: 0 !important;
-  width: 100% !important;}
-:is(#root, body) .recurring-create-form > button.compact-button,
-:is(#root, body) .prepaid-create-form > button.compact-button {grid-column: 2 / 4 !important;
-  grid-row: 3 !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  white-space: nowrap !important;}
-:is(#root, body) .category-field select {width: 100% !important;
-  max-width: 100% !important;
-  min-width: 0 !important;
-  height: 36px !important;
-  min-height: 36px !important;
-  font-size: 11px !important;
-  white-space: nowrap !important;
-  overflow: hidden !important;
-  text-overflow: ellipsis !important;}
-@media (max-width: 720px) {:is(#root, body) .recurring-create-form > .category-field,
-  :is(#root, body) .prepaid-create-form > .category-field {grid-column: 1 !important;}
-:is(#root, body) .recurring-create-form > button.compact-button,
-  :is(#root, body) .prepaid-create-form > button.compact-button {grid-column: 2 / 4 !important;}}
-/* Final action-row sizing: Add 70%, category 30%, no overlap */
-:is(#root, body) .recurring-create-form,
-:is(#root, body) .prepaid-create-form {grid-auto-flow: row !important;}
-:is(#root, body) .recurring-create-form > .category-field,
-:is(#root, body) .prepaid-create-form > .category-field {grid-column: 1 / span 9 !important;
-  grid-row: 3 !important;
-  order: 7 !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  justify-self: stretch !important;}
-:is(#root, body) .recurring-create-form > button.compact-button,
-:is(#root, body) .prepaid-create-form > button.compact-button {grid-column: 10 / span 21 !important;
-  grid-row: 3 !important;
-  order: 7 !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  justify-self: stretch !important;
-  white-space: nowrap !important;}
-:is(#root, body) .recurring-create-form > .category-field select,
-:is(#root, body) .prepaid-create-form > .category-field select {width: 100% !important;
-  min-width: 0 !important;
-  max-width: 100% !important;}
-/* Correct grid direction: physical right Add button 70%, physical left category 30% */
-:is(#root, body) .recurring-create-form > .category-field,
-:is(#root, body) .prepaid-create-form > .category-field {grid-column: 22 / span 9 !important;
-  grid-row: 3 !important;
-  order: 7 !important;
-  width: 100% !important;
-  min-width: 0 !important;}
-:is(#root, body) .recurring-create-form > button.compact-button,
-:is(#root, body) .prepaid-create-form > button.compact-button {grid-column: 1 / span 21 !important;
-  grid-row: 3 !important;
-  order: 7 !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  white-space: nowrap !important;}
-/* Final physical direction correction: category left 30%, Add right 70% */
-:is(#root, body) .recurring-create-form > .category-field,
-:is(#root, body) .prepaid-create-form > .category-field {grid-column: 1 / span 9 !important;
-  grid-row: 3 !important;
-  width: 100% !important;
-  min-width: 0 !important;}
-:is(#root, body) .recurring-create-form > button.compact-button,
-:is(#root, body) .prepaid-create-form > button.compact-button {grid-column: 10 / span 21 !important;
-  grid-row: 3 !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  white-space: nowrap !important;}
-/* Match recurring and prepaid category controls exactly */
-:is(#root, body) .recurring-create-form > .category-field,
-:is(#root, body) .prepaid-create-form > .category-field {grid-column: 1 / span 9 !important;
-  grid-row: 3 !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  max-width: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  align-self: end !important;
-  justify-self: stretch !important;
-  box-sizing: border-box !important;}
-:is(#root, body) .recurring-create-form > .category-field select,
-:is(#root, body) .prepaid-create-form > .category-field select {display: block !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  max-width: none !important;
-  height: 36px !important;
-  min-height: 36px !important;
-  max-height: 36px !important;
-  box-sizing: border-box !important;
-  margin: 0 !important;
-  line-height: 34px !important;}
-:is(#root, body) .recurring-create-form > button.compact-button,
-:is(#root, body) .prepaid-create-form > button.compact-button {height: 36px !important;
-  min-height: 36px !important;
-  max-height: 36px !important;
-  box-sizing: border-box !important;
-  align-self: end !important;}
-/* Match category width to the one-third Cash payment button */
-:is(#root, body) .recurring-create-form > .category-field,
-:is(#root, body) .prepaid-create-form > .category-field {grid-column: 1 / span 10 !important;
-  grid-row: 3 !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  max-width: none !important;
-  box-sizing: border-box !important;}
-:is(#root, body) .recurring-create-form > button.compact-button,
-:is(#root, body) .prepaid-create-form > button.compact-button {grid-column: 11 / span 20 !important;
-  grid-row: 3 !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  box-sizing: border-box !important;}
-/* Recurring-only correction: nth-child custom-days rules must not shrink category */
-:is(#root, body) .recurring-create-form > .category-field {grid-column: 1 / span 10 !important;
-  grid-row: 3 !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  max-width: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  align-self: end !important;
-  justify-self: stretch !important;
-  box-sizing: border-box !important;}
-:is(#root, body) .recurring-create-form > .category-field select {display: block !important;
-  width: 100% !important;
-  height: 36px !important;
-  min-height: 36px !important;
-  max-height: 36px !important;
-  box-sizing: border-box !important;
-  margin: 0 !important;
-  line-height: 34px !important;}
-/* Normal recurring frequencies: child #5 is the category, not custom days */
-:is(#root, body) .recurring-create-form:not(:has(> div:nth-child(5) input)) > .category-field {grid-column: 1 / span 10 !important;
-  grid-column-start: 1 !important;
-  grid-column-end: 11 !important;
-  grid-row: 3 !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  max-width: none !important;
-  justify-self: stretch !important;
-  box-sizing: border-box !important;}
-:is(#root, body) .recurring-create-form:not(:has(> div:nth-child(5) input)) > .category-field select {display: block !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  max-width: none !important;
-  height: 36px !important;
-  min-height: 36px !important;
-  max-height: 36px !important;
-  box-sizing: border-box !important;}
 /* Reports period layout: four presets, custom range, then From/To fields */
 :is(#root, body) .reports-page-section .page-heading {display: grid !important;
   grid-template-columns: minmax(0, 1fr) !important;
@@ -762,19 +579,6 @@ html:root[data-theme=dark] :is(#root,body) .report-row small {color:#c6cdcd!impo
   min-width: 0 !important;
   width: 100% !important;
   box-sizing: border-box !important;}
-/* Compact navigation with larger single-line tab labels */
-:is(#root, body) .mobile-nav {padding: 3.8px !important;
-  gap: 3px !important;}
-:is(#root, body) .mobile-nav button {height: 35.7px !important;
-  min-height: 35.7px !important;
-  font-size: 10.35px !important;
-  line-height: 1.1 !important;
-  gap: 1px !important;}
-:is(#root, body) .mobile-nav button span {display: block !important;
-  max-width: 100% !important;
-  overflow: hidden !important;
-  text-overflow: ellipsis !important;
-  white-space: nowrap !important;}
 /* Gold card headings: +15% while preserving the luxury hierarchy */
 :is(#root, body) .section-kicker {font-size: 14.95px !important;
   line-height: 1.25 !important;}
@@ -837,41 +641,6 @@ html:root[data-theme=dark] :is(#root,body) .report-row small {color:#c6cdcd!impo
 :is(#root, body) .shared-wallet-stats > *,
   :is(#root, body) .safety-stats > * {font-size: 9px !important;}
 :is(#root, body) .shared-wallet-stats > :first-child b {font-size: 15.6px !important;}}
-/* Final floating navigation refinement: -20% height, lower by 0.6mm */
-:is(#root, body) .mobile-nav {bottom: calc(7.5px + env(safe-area-inset-bottom, 0px) - 0.6mm) !important;
-  padding: 3px !important;
-  gap: 3px !important;}
-:is(#root, body) .mobile-nav button {height: 28.5px !important;
-  min-height: 28.5px !important;
-  padding: 0 1px !important;
-  gap: 0 !important;
-  font-size: 10.8px !important;
-  line-height: 1 !important;}
-:is(#root, body) .mobile-nav button span {display: block !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  min-width: 0 !important;
-  overflow: hidden !important;
-  text-overflow: ellipsis !important;
-  white-space: nowrap !important;
-  line-height: 1.05 !important;}
-:is(#root, body) .mobile-nav button svg {width: 15px !important;
-  height: 15px !important;}
-@media (max-width: 380px) {:is(#root, body) .mobile-nav button {font-size: 10.5px !important;}}
-/* Final navigation container trim: remove empty lower area while keeping a small text baseline cushion */
-:is(#root, body) .mobile-nav {height: 43.8px !important;
-  min-height: 43.8px !important;
-  max-height: 43.8px !important;
-  box-sizing: border-box !important;
-  grid-auto-rows: 34.2px !important;
-  align-items: center !important;
-  align-content: center !important;
-  overflow: hidden !important;}
-:is(#root, body) .mobile-nav button {box-sizing: border-box !important;
-  height: 34.2px !important;
-  min-height: 34.2px !important;
-  max-height: 34.2px !important;
-  padding: 0 1px 2px !important;}
 /* Compact overview summary cards: -20% height and -10% typography */
 :is(#root, body) .summary-card,
 :is(#root, body) .summary-grid .summary-card,
@@ -902,16 +671,6 @@ html[lang="en"] :is(#root, body) .summary-grid .summary-card:nth-child(2) > stro
   text-align: center !important;
   direction: ltr !important;
   overflow: hidden !important;}
-/* Latest floating navigation refinement: +15% bar height and +7% tab label size */
-:is(#root, body) .mobile-nav {height: 50.37px !important;
-  min-height: 50.37px !important;
-  max-height: 50.37px !important;
-  grid-auto-rows: 39.33px !important;}
-:is(#root, body) .mobile-nav button {height: 39.33px !important;
-  min-height: 39.33px !important;
-  max-height: 39.33px !important;
-  font-size: 11.56px !important;}
-@media (max-width: 380px) {:is(#root, body) .mobile-nav button {font-size: 11.24px !important;}}
 /* Compact category-budget report cards: one aligned data row */
 :is(#root, body) .budget-card {grid-template-columns: minmax(0, 1.2fr) minmax(0, .9fr) minmax(0, 1.6fr) !important;
   grid-template-areas:
@@ -979,14 +738,6 @@ html[lang="en"] :is(#root, body) .summary-grid .summary-card:nth-child(2) > stro
   white-space: nowrap !important;}
 :is(#root, body) .app-shell.is-english .summary-grid .summary-card:nth-child(2) > strong em {font-size: 9px !important;
   flex: 0 0 auto !important;}
-/* Latest navigation height request: +12% over the current bar */
-:is(#root, body) .mobile-nav {height: 56.41px !important;
-  min-height: 56.41px !important;
-  max-height: 56.41px !important;
-  grid-auto-rows: 44.05px !important;}
-:is(#root, body) .mobile-nav button {height: 44.05px !important;
-  min-height: 44.05px !important;
-  max-height: 44.05px !important;}
 /* MASROOF UI polish: keep preference actions readable and separate local backup cards. */
 :is(#root,body) .category-preference-actions {display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px!important}
 :is(#root,body) .category-preference-actions .preference-delete {display:inline-flex!important;width:auto!important;min-width:0!important;height:30px!important;padding:0 10px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;border-radius:8px!important}
@@ -1587,73 +1338,6 @@ html[lang=en] :is(#root, body) .date-input::before {content: none !important;
   :is(#root, body) .overview-grid .category-pill {min-height: 44px !important;
     padding: 5px 5px !important;}
 :is(#root, body) .category-pill span {font-size: 9.5px !important;}}
-/* Managed category rows: strictly ONE single row per category across ALL screen sizes:
-   [dot] + [short code] + [Arabic name] + [English name] + [edit button] + [delete button] */
-:is(#root, body) .managed-category-list,
-:is(#root, body) .categories-page-section .managed-category-list {display: grid !important;
-  grid-template-columns: minmax(0, 1fr) !important;
-  gap: 6px !important;}
-:is(#root, body) .managed-category,
-:is(#root, body) .categories-page-section .managed-category {display: grid !important;
-  grid-template-columns: 8px minmax(46px, 0.45fr) minmax(0, 1fr) minmax(0, 1.2fr) 28px 28px !important;
-  grid-template-areas: none !important;
-  align-items: center !important;
-  gap: 5px !important;
-  padding: 6px 8px !important;}
-:is(#root, body) .managed-category > *,
-:is(#root, body) .categories-page-section .managed-category > * {grid-area: auto !important;
-  grid-column: auto !important;
-  grid-row: auto !important;}
-:is(#root, body) .managed-category input,
-:is(#root, body) .categories-page-section .managed-category input,
-:is(#root, body) .categories-page-section .managed-category input:nth-of-type(2),
-:is(#root, body) .categories-page-section .managed-category input:nth-of-type(3) {grid-area: auto !important;
-  grid-column: auto !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  height: auto !important;
-  min-height: 32px !important;
-  padding: 4px 7px !important;
-  font-size: 11px !important;
-  line-height: 1.3 !important;}
-:is(#root, body) .managed-category > input:nth-of-type(1),
-:is(#root, body) .categories-page-section .managed-category > input:nth-of-type(1) {direction: ltr !important;
-  text-align: center !important;
-  font-weight: 700 !important;
-  padding-inline: 3px !important;}
-:is(#root, body) .managed-category > input:nth-of-type(2),
-:is(#root, body) .categories-page-section .managed-category > input:nth-of-type(2) {direction: rtl !important;
-  text-align: right !important;}
-:is(#root, body) .managed-category > input:nth-of-type(3),
-:is(#root, body) .categories-page-section .managed-category > input:nth-of-type(3) {direction: ltr !important;
-  text-align: left !important;}
-:is(#root, body) .managed-category .category-edit-button,
-:is(#root, body) .managed-category .delete-ghost,
-:is(#root, body) .categories-page-section .managed-category .category-edit-button,
-:is(#root, body) .categories-page-section .managed-category .delete-ghost {width: 28px !important;
-  height: 28px !important;
-  min-height: 28px !important;
-  padding: 0 !important;}
-html:root[data-theme=dark] :is(#root, body) .categories-page-section .managed-category input:not([readonly]) {background: var(--field-surface) !important;
-  border-color: var(--gold) !important;
-  color: var(--ink) !important;}
-@media (max-width: 720px) {:is(#root, body) .managed-category,
-  :is(#root, body) .categories-page-section .managed-category {grid-template-columns: 7px minmax(36px, 0.42fr) minmax(0, 0.95fr) minmax(0, 1.22fr) 26px 26px !important;
-    grid-template-areas: none !important;
-    gap: 4px !important;
-    padding: 5px 6px !important;}
-:is(#root, body) .managed-category input,
-  :is(#root, body) .categories-page-section .managed-category input {min-height: 31px !important;
-    padding: 3px 5px !important;
-    font-size: 10px !important;}
-:is(#root, body) .managed-category > input:nth-of-type(1),
-  :is(#root, body) .categories-page-section .managed-category > input:nth-of-type(1) {padding-inline: 2px !important;}
-:is(#root, body) .managed-category .category-edit-button,
-  :is(#root, body) .managed-category .delete-ghost,
-  :is(#root, body) .categories-page-section .managed-category .category-edit-button,
-  :is(#root, body) .categories-page-section .managed-category .delete-ghost {width: 26px !important;
-    height: 26px !important;
-    min-height: 26px !important;}}
 /* Overview recent expense items: full wrapping for shopName & notes */
 :is(#root, body) .expense-main b,
 :is(#root, body) .expense-main small {white-space: normal !important;
@@ -2412,10 +2096,80 @@ html:root[data-theme=dark] :is(#root, body) .categories-page-section .managed-ca
 }
 
 /* Recurring & Prepaid modal form layout */
-:is(#root,body) .recurring-panel.masroof-collapsed-form > .planning-form,
-:is(#root,body) .prepaid-panel.masroof-collapsed-form > .planning-form {
-  display: grid !important;
-}
 :is(#root,body) .masroof-plan-modal .planning-form > .subcategory-field {
   grid-column: 1 / -1 !important;
+}
+
+/* ===== Migrated unique rules from index.html (Step 1, Step 2 & AI Receipt Capture) ===== */
+:is(#root,body) .capture-row > button.capture-button.ai-capture,
+:is(#root,body) .capture-button.ai-capture {
+  grid-column: 1 / 2 !important;
+  grid-row: 2 !important;
+}
+:is(#root,body) .capture-row > button.capture-button.ai-receipt-capture,
+:is(#root,body) .capture-button.ai-receipt-capture {
+  grid-column: 2 / 3 !important;
+  grid-row: 2 !important;
+}
+:is(#root,body) .summary-card > strong {
+  display: inline-flex !important;
+  align-items: baseline !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+}
+:is(#root,body) .summary-card > strong em {
+  margin-inline-start: 4px !important;
+  white-space: nowrap !important;
+}
+:is(#root,body) .add-panel .panel-title {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+}
+:is(#root,body) .add-panel.is-collapsed-to-plus .amount-field,
+:is(#root,body) .add-panel.is-collapsed-to-plus .category-grid,
+:is(#root,body) .add-panel.is-collapsed-to-plus .masroof-subcat-bar,
+:is(#root,body) .add-panel.is-collapsed-to-plus .entry-layout {
+  display: none !important;
+}
+:is(#root,body) .masroof-quick-modal-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 1250 !important;
+  background: rgba(6, 15, 26, 0.62) !important;
+  backdrop-filter: blur(6px) !important;
+  display: grid !important;
+  place-items: center !important;
+  padding: 14px !important;
+}
+:is(#root,body) .masroof-quick-modal {
+  width: min(560px, 100%) !important;
+  max-height: calc(100dvh - 28px) !important;
+  overflow-y: auto !important;
+  background: var(--card) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 18px !important;
+  padding: 16px !important;
+  box-shadow: var(--shadow-float) !important;
+  display: grid !important;
+  gap: 10px !important;
+}
+:is(#root,body) .masroof-quick-modal-head {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  padding-bottom: 8px !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+:is(#root,body) .masroof-quick-modal-close {
+  border: 1px solid var(--line-strong) !important;
+  background: var(--surface-2) !important;
+  color: var(--ink) !important;
+  border-radius: 10px !important;
+  padding: 6px 12px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
 }
