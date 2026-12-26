@@ -1602,11 +1602,24 @@
       var dot = el('i');
       dot.style.background = meta.grp.color || 'var(--gold)';
       mainLine.appendChild(dot);
-      mainLine.appendChild(el('span', '', (meta.grp.icon ? meta.grp.icon + ' ' : '') + (isAr() ? meta.grp.ar : meta.grp.en)));
+      var mainTxtWrap = el('span', 'exp-cat-label');
+      if (meta.grp.icon) {
+        var gIc = el('span', 'exp-emoji', meta.grp.icon);
+        mainTxtWrap.appendChild(gIc);
+        mainTxtWrap.appendChild(document.createTextNode(' '));
+      }
+      mainTxtWrap.appendChild(document.createTextNode(isAr() ? meta.grp.ar : meta.grp.en));
+      mainLine.appendChild(mainTxtWrap);
       wrap.appendChild(mainLine);
 
       if (meta.sub) {
-        var subLine = el('span', 'exp-subcat-badge', (meta.sub.icon ? meta.sub.icon + ' ' : '') + (isAr() ? meta.sub.ar : meta.sub.en));
+        var subLine = el('span', 'exp-subcat-badge');
+        if (meta.sub.icon) {
+          var sIc = el('span', 'exp-emoji', meta.sub.icon);
+          subLine.appendChild(sIc);
+          subLine.appendChild(document.createTextNode(' '));
+        }
+        subLine.appendChild(document.createTextNode(isAr() ? meta.sub.ar : meta.sub.en));
         wrap.appendChild(subLine);
       }
 
@@ -3118,6 +3131,7 @@
       var shopCell = tds[3];
       if (shopCell && !shopCell.getAttribute('data-step3-shop')) {
         var brandBadge = shopCell.querySelector('.brand-badge');
+        var hasBrandLogo = !!(brandBadge && (brandBadge.classList.contains('has-logo') || brandBadge.querySelector('img')));
         var restored = shopCell.querySelector('.restored-expense-badge');
         var restoredTxt = restored ? restored.textContent.trim() : '';
         var thumb = shopCell.querySelector('.receipt-thumb');
@@ -3151,12 +3165,25 @@
           });
           noteTxt = parts.join(' · ').trim();
         }
+        var rowItem = findExpenseMatch(list, tds[0] ? tds[0].textContent : '', parseAmt(tds[2] ? tds[2].textContent : ''), shopName + ' ' + noteTxt);
+        var rowMeta = getItemMeta(rowItem);
+        var fallbackEmoji = (rowMeta && rowMeta.sub && rowMeta.sub.icon) || (rowMeta && rowMeta.grp && rowMeta.grp.icon) || '';
+
         shopCell.setAttribute('data-step3-shop', '1');
         shopCell.textContent = '';
 
         var l1 = document.createElement('div');
         l1.className = 'masroof-shop-line1';
-        if (brandBadge) l1.appendChild(brandBadge);
+        if (hasBrandLogo && brandBadge) {
+          l1.appendChild(brandBadge);
+        } else if (fallbackEmoji) {
+          var fbSpan = document.createElement('span');
+          fbSpan.className = 'exp-emoji masroof-subcat-fallback-badge';
+          fbSpan.textContent = fallbackEmoji;
+          l1.appendChild(fbSpan);
+        } else if (brandBadge) {
+          l1.appendChild(brandBadge);
+        }
         var l1Txt = document.createElement('span');
         l1Txt.textContent = shopName || '—';
         l1.appendChild(l1Txt);
