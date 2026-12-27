@@ -3390,3 +3390,82 @@ html:root[data-theme=dark] :is(#root,body) .masroof-period-tab.active {
   font-size: 16px !important;
   line-height: 1 !important;
 }
+
+/* ===== v89 Modal Window + Amount +15% No Currency + Subcat Emoji Slot ===== */
+:is(#root,body) .masroof-plan-modal-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147480000 !important;
+  background: rgba(6, 15, 26, 0.65) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  padding: 16px !important;
+  overflow-y: auto !important;
+}
+:is(#root,body) .masroof-plan-modal-window {
+  width: min(560px, 100%) !important;
+  max-height: calc(100dvh - 32px) !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  background: var(--card, #ffffff) !important;
+  color: var(--ink, #12273d) !important;
+  border: 1px solid var(--gold-line, #e4d4b0) !important;
+  border-radius: 18px !important;
+  padding: 16px 18px !important;
+  box-shadow: var(--shadow-float) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  pointer-events: auto !important;
+  position: relative !important;
+  z-index: 2147480001 !important;
+}
+:is(#root,body) .masroof-plan-modal-window * {
+  pointer-events: auto !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+:is(#root,body) .masroof-plan-modal-window .planning-form {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px 8px !important;
+  align-items: end !important;
+}
+:is(#root,body) .masroof-plan-modal-window .planning-form > .planning-field-wide {
+  grid-column: 1 / -1 !important;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+:is(#root,body) .masroof-plan-modal-window .planning-form > .category-field,
+:is(#root,body) .masroof-plan-modal-window .planning-form > .subcategory-field {
+  grid-column: span 1 !important;
+  grid-row: auto !important;
+  min-width: 0 !important;
+}
+:is(#root,body) .masroof-plan-modal-window .planning-form > button.compact-button,
+:is(#root,body) .masroof-plan-modal-window .planning-form > button.save-button {
+  grid-column: 1 / -1 !important;
+  grid-row: auto !important;
+  width: 100% !important;
+  min-height: 40px !important;
+}
+:is(#root,body) .masroof-plan-modal-window .full-payment-picker {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+:is(#root,body) .expenses-page-section .table-panel td:nth-child(3) .masroof-amt-cur,
+:is(#root,body) .expenses-page-section .table-panel td:nth-child(3) em {
+  display: none !important;
+}
+:is(#root,body) .expenses-page-section .table-panel td:nth-child(3) .masroof-amt-wrap {
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+}

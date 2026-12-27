@@ -3087,6 +3087,7 @@
     if (ths[5]) ths[5].style.display = 'none';
 
     var db = window.MasroofCategoriesDB;
+    var list = loadExpenses();
     var rows = table.querySelectorAll('tbody tr');
     Array.prototype.forEach.call(rows, function (tr) {
       var tds = tr.querySelectorAll('td');
@@ -3118,7 +3119,7 @@
             spDec.textContent = '.' + parts[1];
             numSpan.appendChild(spInt);
             numSpan.appendChild(spDec);
-            
+            wrap.appendChild(numSpan);
             amtCell.appendChild(wrap);
           }
         }
@@ -3232,126 +3233,7 @@
 })();
 
 
-/* v85: Zero-Reparenting Recurring & Prepaid Modal Drawers (100% live React events including customDays) */
-(function () {
-  'use strict';
-  var activePanel = null;
-  var backdrop = null;
 
-  function isAr() {
-    var shell = document.querySelector('.app-shell');
-    if (shell) {
-      if (shell.classList.contains('is-english')) return false;
-      if (shell.classList.contains('is-arabic')) return true;
-    }
-    return (document.documentElement.getAttribute('lang') || 'ar') !== 'en';
-  }
-  function T(a, e) { return isAr() ? a : e; }
-
-  function closeActiveModal() {
-    if (!activePanel) return;
-    activePanel.classList.remove('masroof-plan-modal-open');
-    activePanel.classList.add('masroof-collapsed-form');
-    activePanel = null;
-    if (backdrop && backdrop.parentNode) backdrop.remove();
-    backdrop = null;
-    document.body.style.overflow = '';
-  }
-
-  function openPanelModal(panel) {
-    if (!panel) return;
-    if (activePanel && activePanel !== panel) closeActiveModal();
-    activePanel = panel;
-
-    backdrop = document.createElement('div');
-    backdrop.className = 'masroof-plan-modal-backdrop';
-    backdrop.addEventListener('click', function (e) {
-      if (e.target === backdrop) closeActiveModal();
-    });
-    document.body.appendChild(backdrop);
-
-    panel.classList.remove('masroof-collapsed-form');
-    panel.classList.add('masroof-plan-modal-open');
-    var form = panel.querySelector('.planning-form');
-    if (form) {
-      form.style.setProperty('display', 'grid', 'important');
-      form.style.setProperty('visibility', 'visible', 'important');
-      form.style.setProperty('opacity', '1', 'important');
-    }
-    var picker = panel.querySelector('.full-payment-picker');
-    if (picker) {
-      picker.style.setProperty('display', 'grid', 'important');
-      picker.style.setProperty('visibility', 'visible', 'important');
-      picker.style.setProperty('opacity', '1', 'important');
-    }
-    document.body.style.overflow = 'hidden';
-
-    if (window.__masroofUIHub) window.__masroofUIHub.schedule();
-  }
-
-  function bindPanel(panel, kind) {
-    if (!panel) return;
-    var isThisOpen = (activePanel === panel);
-    if (isThisOpen) {
-      panel.classList.remove('masroof-collapsed-form');
-      panel.classList.add('masroof-plan-modal-open');
-    } else {
-      panel.classList.remove('masroof-plan-modal-open');
-      panel.classList.add('masroof-collapsed-form');
-    }
-
-    var titleRow = panel.querySelector('.panel-title');
-    if (!titleRow) return;
-
-    var addBtn = titleRow.querySelector('.masroof-plan-add-btn');
-    var desiredTxt = kind === 'recurring'
-      ? T('+ إضافة مصروف متكرر', '+ Add Recurring')
-      : T('+ أضف مصروف مدفوع مسبقًا', '+ Add Prepaid');
-    if (!addBtn) {
-      addBtn = document.createElement('button');
-      addBtn.type = 'button';
-      addBtn.className = 'masroof-plan-add-btn';
-      addBtn.addEventListener('click', function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        openPanelModal(panel);
-      });
-      titleRow.appendChild(addBtn);
-    }
-    if (addBtn.textContent !== desiredTxt) addBtn.textContent = desiredTxt;
-
-    var closeBtn = titleRow.querySelector('.masroof-plan-modal-close');
-    if (!closeBtn) {
-      closeBtn = document.createElement('button');
-      closeBtn.type = 'button';
-      closeBtn.className = 'masroof-plan-modal-close';
-      closeBtn.textContent = '✕';
-      closeBtn.addEventListener('click', function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        closeActiveModal();
-      });
-      titleRow.appendChild(closeBtn);
-    }
-    closeBtn.setAttribute('aria-label', T('إغلاق', 'Close'));
-  }
-
-  function syncPanels() {
-    var recPanel = document.querySelector('.expenses-page-section .recurring-panel');
-    var prePanel = document.querySelector('.expenses-page-section .prepaid-panel');
-    if (activePanel && !document.body.contains(activePanel)) {
-      closeActiveModal();
-    }
-    bindPanel(recPanel, 'recurring');
-    bindPanel(prePanel, 'prepaid');
-  }
-
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closeActiveModal();
-  });
-
-  window.__masroofUIHub.register(syncPanels);
-})();
 
 
 /* MASROOF — Reports Period Expenses: Default 5 Rows + "عرض الكل" Button Next to Excel/PDF */
@@ -3408,4 +3290,150 @@
   }
 
   window.__masroofUIHub.register(syncReportPeriodLimit);
+})();
+
+/* v89: Dedicated Modal Window for Recurring & Prepaid (Always Interactive, No Card Leak) */
+(function () {
+  'use strict';
+  var activePanel = null;
+  var backdrop = null;
+  var modalBox = null;
+  var movedNodes = [];
+
+  function isAr() {
+    var shell = document.querySelector('.app-shell');
+    if (shell) {
+      if (shell.classList.contains('is-english')) return false;
+      if (shell.classList.contains('is-arabic')) return true;
+    }
+    return (document.documentElement.getAttribute('lang') || 'ar') !== 'en';
+  }
+  function T(a, e) { return isAr() ? a : e; }
+
+  function restoreMovedNodes() {
+    for (var i = 0; i < movedNodes.length; i++) {
+      var entry = movedNodes[i];
+      if (entry.node && entry.parent && entry.parent.isConnected) {
+        if (entry.next && entry.next.parentNode === entry.parent) {
+          entry.parent.insertBefore(entry.node, entry.next);
+        } else {
+          entry.parent.appendChild(entry.node);
+        }
+        entry.node.style.removeProperty('display');
+        entry.node.style.removeProperty('visibility');
+        entry.node.style.removeProperty('opacity');
+      }
+    }
+    movedNodes = [];
+  }
+
+  function closeActiveModal() {
+    restoreMovedNodes();
+    if (activePanel) {
+      activePanel.classList.remove('masroof-plan-modal-open');
+      activePanel.classList.add('masroof-collapsed-form');
+      activePanel = null;
+    }
+    if (modalBox && modalBox.parentNode) modalBox.remove();
+    if (backdrop && backdrop.parentNode) backdrop.remove();
+    modalBox = null;
+    backdrop = null;
+    document.body.style.overflow = '';
+    if (window.__masroofUIHub) window.__masroofUIHub.schedule();
+  }
+
+  function openPanelModal(panel, kind) {
+    if (!panel) return;
+    if (activePanel) closeActiveModal();
+    activePanel = panel;
+
+    backdrop = document.createElement('div');
+    backdrop.className = 'masroof-plan-modal-backdrop';
+    backdrop.addEventListener('click', function (e) {
+      if (e.target === backdrop) closeActiveModal();
+    });
+
+    modalBox = document.createElement('section');
+    modalBox.className = 'masroof-plan-modal-window';
+    modalBox.setAttribute('role', 'dialog');
+    modalBox.setAttribute('aria-modal', 'true');
+    modalBox.setAttribute('dir', isAr() ? 'rtl' : 'ltr');
+    modalBox.addEventListener('click', function (e) { e.stopPropagation(); });
+
+    var head = document.createElement('div');
+    head.className = 'masroof-plan-modal-head';
+    var hTitle = document.createElement('h2');
+    hTitle.textContent = kind === 'recurring'
+      ? T('إضافة مصروف متكرر', 'Add Recurring Expense')
+      : T('إضافة مصروف مدفوع مسبقًا', 'Add Prepaid Expense');
+    var xBtn = document.createElement('button');
+    xBtn.type = 'button';
+    xBtn.className = 'masroof-plan-modal-close';
+    xBtn.textContent = '✕';
+    xBtn.setAttribute('aria-label', T('إغلاق', 'Close'));
+    xBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      closeActiveModal();
+    });
+    head.appendChild(hTitle);
+    head.appendChild(xBtn);
+    modalBox.appendChild(head);
+
+    var form = panel.querySelector('.planning-form');
+    var picker = panel.querySelector('.full-payment-picker');
+    [form, picker].forEach(function (node) {
+      if (!node || !node.parentNode) return;
+      movedNodes.push({ node: node, parent: node.parentNode, next: node.nextSibling });
+      modalBox.appendChild(node);
+    });
+
+    panel.classList.add('masroof-collapsed-form');
+    backdrop.appendChild(modalBox);
+    document.body.appendChild(backdrop);
+    document.body.style.overflow = 'hidden';
+  }
+
+  function bindPanel(panel, kind) {
+    if (!panel) return;
+    if (!activePanel) {
+      panel.classList.remove('masroof-plan-modal-open');
+      panel.classList.add('masroof-collapsed-form');
+    }
+    var titleRow = panel.querySelector('.panel-title');
+    if (!titleRow) return;
+
+    var addBtn = titleRow.querySelector('.masroof-plan-add-btn');
+    var desiredTxt = kind === 'recurring'
+      ? T('+ إضافة مصروف متكرر', '+ Add Recurring')
+      : T('+ أضف مصروف مدفوع مسبقًا', '+ Add Prepaid');
+    if (!addBtn) {
+      addBtn = document.createElement('button');
+      addBtn.type = 'button';
+      addBtn.className = 'masroof-plan-add-btn';
+      addBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        openPanelModal(panel, kind);
+      });
+      titleRow.appendChild(addBtn);
+    }
+    if (addBtn.textContent !== desiredTxt) addBtn.textContent = desiredTxt;
+  }
+
+  function syncPanels() {
+    var recPanel = document.querySelector('.expenses-page-section .recurring-panel');
+    var prePanel = document.querySelector('.expenses-page-section .prepaid-panel');
+    if (activePanel && !document.body.contains(activePanel)) {
+      closeActiveModal();
+    }
+    bindPanel(recPanel, 'recurring');
+    bindPanel(prePanel, 'prepaid');
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && activePanel) closeActiveModal();
+  });
+
+  window.__masroofUIHub.register(syncPanels);
 })();
