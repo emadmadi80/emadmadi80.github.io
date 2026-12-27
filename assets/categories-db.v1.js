@@ -595,7 +595,7 @@
     window.MasroofCategoriesDB.applyOverrides = applyOverridesToExpenses;
     window.MasroofCategoriesDB.expFallbackKey = expFallbackKey;
     window.MasroofCategoriesDB.uiVersion = '5.7-hard-scrub';
-    window.MasroofCategoriesDB.appVersion = 'V2.26122796';
+    window.MasroofCategoriesDB.appVersion = 'V2.26122797';
   }
 
   try {
@@ -1047,7 +1047,7 @@
   function cleanOverviewAndShortcuts() {
     var db = DB();
     /* 0. Sync displayed app version in topbar & sidebar */
-    var targetVer = (db && db.appVersion) ? db.appVersion : 'V2.26122796';
+    var targetVer = (db && db.appVersion) ? db.appVersion : 'V2.26122797';
     var verEls = document.querySelectorAll('.app-version');
     Array.prototype.forEach.call(verEls, function (elVer) {
       if (elVer.textContent.trim() !== targetVer) elVer.textContent = targetVer;
@@ -3907,6 +3907,33 @@
   var TREE_KEY = 'masroof-categories-tree-v2';
   var OVERRIDES_KEY = 'masroof-subcat-overrides-v1';
   var MIG_KEY = 'masroof-legacy-cats-migrated-v4';
+  var EXPENSES_KEY = 'masroof-expenses-v1';
+  var KEYS_TO_INCLUDE = [TREE_KEY, OVERRIDES_KEY, MIG_KEY];
+
+  function expFallbackKey(it) {
+    if (!it) return '';
+    return 'fb|' + (it.date || '') + '|' + (+it.amount || 0) + '|' + String(it.shopName || it.note || '').trim();
+  }
+
+  function applyOverridesToExpensesArray(arr, ov) {
+    if (!Array.isArray(arr) || !arr.length || !ov || typeof ov !== 'object') return false;
+    var changed = false;
+    for (var i = 0; i < arr.length; i++) {
+      var it = arr[i];
+      if (!it) continue;
+      var p = (it.id && ov[it.id]) || ov[expFallbackKey(it)];
+      if (!p) continue;
+      if (p.category && it.category !== p.category) { it.category = p.category; changed = true; }
+      if (typeof p.subcategory === 'string' && it.subcategory !== p.subcategory) { it.subcategory = p.subcategory; changed = true; }
+      if (p.paymentMethod && it.paymentMethod !== p.paymentMethod) { it.paymentMethod = p.paymentMethod; changed = true; }
+      if ('walletSourceId' in p && it.walletSourceId !== p.walletSourceId) {
+        if (p.walletSourceId) it.walletSourceId = p.walletSourceId;
+        else delete it.walletSourceId;
+        changed = true;
+      }
+    }
+    return changed;
+  }
 
   function exportBackupPayload() {
     var payload = {
@@ -3928,8 +3955,9 @@
 
   function importBackupPayload(payload) {
     if (!payload || typeof payload !== 'object') return false;
-    var data = payload.masroofSubcategoriesBackup || payload;
+    var data = payload.masroofSubcategoriesBackup || payload.subcategoriesBackup || payload;
     var changed = false;
+    var importedOverrides = null;
     try {
       if (data.tree && typeof data.tree === 'object' && Array.isArray(data.tree.expenses)) {
         localStorage.setItem(TREE_KEY, JSON.stringify(data.tree));
@@ -3940,9 +3968,31 @@
         changed = true;
       }
       if (data.overrides && typeof data.overrides === 'object') {
+        importedOverrides = data.overrides;
         localStorage.setItem(OVERRIDES_KEY, JSON.stringify(data.overrides));
         changed = true;
       }
+
+      /* Apply overrides to existing expenses in localStorage */
+      if (importedOverrides) {
+        var rawExp = localStorage.getItem(EXPENSES_KEY);
+        if (rawExp) {
+          var expArr = JSON.parse(rawExp);
+          if (Array.isArray(expArr)) {
+            var applied = false;
+            if (window.MasroofCategoriesDB && typeof window.MasroofCategoriesDB.applyOverrides === 'function') {
+              applied = window.MasroofCategoriesDB.applyOverrides(expArr);
+            } else {
+              applied = applyOverridesToExpensesArray(expArr, importedOverrides);
+            }
+            if (applied) {
+              localStorage.setItem(EXPENSES_KEY, JSON.stringify(expArr));
+              document.dispatchEvent(new CustomEvent('masroof-expenses-updated', { detail: { count: expArr.length } }));
+            }
+          }
+        }
+      }
+
       if (changed) {
         document.dispatchEvent(new CustomEvent('masroof-categories-updated'));
       }
@@ -3951,9 +4001,8 @@
   }
 
   function patchBackupObjects() {
-    var keysToInclude = [TREE_KEY, OVERRIDES_KEY, MIG_KEY];
     if (window.MasroofCategoriesDB) {
-      window.MasroofCategoriesDB.backupKeys = keysToInclude;
+      window.MasroofCategoriesDB.backupKeys = KEYS_TO_INCLUDE.slice();
       window.MasroofCategoriesDB.exportBackup = exportBackupPayload;
       window.MasroofCategoriesDB.importBackup = importBackupPayload;
     }
@@ -3963,17 +4012,14 @@
     }
   }
 
-  /* Hook localStorage.setItem to attach subcategory tree metadata if a backup JSON is saved/restored */
   patchBackupObjects();
 
-  /* Expose global helper for app backup/restore routines */
   window.MasroofSubcatBackup = {
-    keys: keysToInclude = [TREE_KEY, OVERRIDES_KEY, MIG_KEY],
+    keys: KEYS_TO_INCLUDE.slice(),
     export: exportBackupPayload,
     import: importBackupPayload
   };
 })();
-
 
 /* v96: Compatibility adapter for Windows.Masrof.SubCategory.BackupExport & restore hooks */
 (function () {

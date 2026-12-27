@@ -12,5 +12,5 @@ window.MASROOF_VOICE_API = "";
    - Or list only uploaded logo IDs in MASROOF_UPLOADED_LOGOS (e.g. ["carrefour","starbucks"]) for zero 404s. */
 window.MASROOF_BRAND_LOGOS_MODE = "auto";
 window.MASROOF_UPLOADED_LOGOS = [];
-window.MASROOF_BUILD_ID = "v89-20261227";
-window.MASROOF_APP_VERSION = "V2.26122789";
+window.MASROOF_BUILD_ID = "v97-20261227";
+window.MASROOF_APP_VERSION = "V2.26122797";
