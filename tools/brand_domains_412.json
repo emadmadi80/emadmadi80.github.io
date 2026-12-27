@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "target_size": [
     128,
     128
@@ -15,7 +15,12 @@
         "carrefouregypt.com",
         "carrefour.com"
       ],
-      "wiki_en": "Carrefour"
+      "wiki_en": "Carrefour",
+      "candidate_handles": [
+        "carrefouregypt",
+        "carrefouregyptegypt",
+        "carrefouregypt.eg"
+      ]
     },
     {
       "id": "hyperone",
@@ -25,7 +30,12 @@
       "domains": [
         "hyperone.com.eg"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "hyperone",
+        "hyperoneegypt",
+        "hyperone.eg"
+      ]
     },
     {
       "id": "seoudi",
@@ -35,7 +45,12 @@
       "domains": [
         "seoudisupermarket.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "seoudisupermarket",
+        "seoudisupermarketegypt",
+        "seoudisupermarket.eg"
+      ]
     },
     {
       "id": "spinneys",
@@ -46,7 +61,12 @@
         "spinneys-egypt.com",
         "spinneys.com"
       ],
-      "wiki_en": "Spinneys"
+      "wiki_en": "Spinneys",
+      "candidate_handles": [
+        "spinneys-egypt",
+        "spinneys-egyptegypt",
+        "spinneys-egypt.eg"
+      ]
     },
     {
       "id": "metro_market",
@@ -56,7 +76,12 @@
       "domains": [
         "metro-markets.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "metro-markets",
+        "metro-marketsegypt",
+        "metro-markets.eg"
+      ]
     },
     {
       "id": "kheir_zaman",
@@ -66,7 +91,12 @@
       "domains": [
         "kheirzaman.com.eg"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "kheirzaman",
+        "kheirzamanegypt",
+        "kheirzaman.eg"
+      ]
     },
     {
       "id": "kazyon",
@@ -76,7 +106,12 @@
       "domains": [
         "kazyon.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "kazyon",
+        "kazyonegypt",
+        "kazyon.eg"
+      ]
     },
     {
       "id": "bim",
@@ -97,7 +132,12 @@
       "domains": [
         "fathallamarket.com.eg"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "fathallamarket",
+        "fathallamarketegypt",
+        "fathallamarket.eg"
+      ]
     },
     {
       "id": "oscar",
@@ -107,7 +147,12 @@
       "domains": [
         "oscarstores.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "oscarstores",
+        "oscarstoresegypt",
+        "oscarstores.eg"
+      ]
     },
     {
       "id": "gourmet",
@@ -117,7 +162,12 @@
       "domains": [
         "gourmetegypt.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "gourmetegypt",
+        "gourmetegyptegypt",
+        "gourmetegypt.eg"
+      ]
     },
     {
       "id": "fresh_food_market",
@@ -127,7 +177,12 @@
       "domains": [
         "freshfood-market.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "freshfood-market",
+        "freshfood-marketegypt",
+        "freshfood-market.eg"
+      ]
     },
     {
       "id": "alfa_market",
@@ -137,7 +192,12 @@
       "domains": [
         "alfamarket.com.eg"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "alfamarket",
+        "alfamarketegypt",
+        "alfamarket.eg"
+      ]
     },
     {
       "id": "circle_k",
@@ -148,7 +208,12 @@
         "circlekegypt.com",
         "circlek.com"
       ],
-      "wiki_en": "Circle K"
+      "wiki_en": "Circle K",
+      "candidate_handles": [
+        "circlekegypt",
+        "circlekegyptegypt",
+        "circlekegypt.eg"
+      ]
     },
     {
       "id": "on_the_run",
@@ -159,7 +224,12 @@
         "ontherun.ca",
         "exxonmobil.com"
       ],
-      "wiki_en": "On the Run (convenience store)"
+      "wiki_en": "On the Run (convenience store)",
+      "candidate_handles": [
+        "ontherun",
+        "ontherunegypt",
+        "ontherun.eg"
+      ]
     },
     {
       "id": "mcdonalds",
@@ -170,7 +240,12 @@
         "mcdonalds.eg",
         "mcdonalds.com"
       ],
-      "wiki_en": "McDonald's"
+      "wiki_en": "McDonald's",
+      "candidate_handles": [
+        "mcdonalds",
+        "mcdonaldsegypt",
+        "mcdonalds.eg"
+      ]
     },
     {
       "id": "kfc",
@@ -214,7 +289,12 @@
         "dominos.com.eg",
         "dominos.com"
       ],
-      "wiki_en": "Domino's"
+      "wiki_en": "Domino's",
+      "candidate_handles": [
+        "dominos",
+        "dominosegypt",
+        "dominos.eg"
+      ]
     },
     {
       "id": "papa_johns",
@@ -225,7 +305,12 @@
         "papajohnsegypt.com",
         "papajohns.com"
       ],
-      "wiki_en": "Papa Johns"
+      "wiki_en": "Papa Johns",
+      "candidate_handles": [
+        "papajohnsegypt",
+        "papajohnsegyptegypt",
+        "papajohnsegypt.eg"
+      ]
     },
     {
       "id": "hardees",
@@ -236,7 +321,12 @@
         "hardees.eg",
         "hardees.com"
       ],
-      "wiki_en": "Hardee's"
+      "wiki_en": "Hardee's",
+      "candidate_handles": [
+        "hardees",
+        "hardeesegypt",
+        "hardees.eg"
+      ]
     },
     {
       "id": "cook_door",
@@ -246,7 +336,12 @@
       "domains": [
         "cookdoor.com.eg"
       ],
-      "wiki_en": "Cook Door"
+      "wiki_en": "Cook Door",
+      "candidate_handles": [
+        "cookdoor",
+        "cookdooregypt",
+        "cookdoor.eg"
+      ]
     },
     {
       "id": "momen",
@@ -256,7 +351,12 @@
       "domains": [
         "momen.com.eg"
       ],
-      "wiki_en": "Mo'men"
+      "wiki_en": "Mo'men",
+      "candidate_handles": [
+        "momen",
+        "momenegypt",
+        "momen.eg"
+      ]
     },
     {
       "id": "buffalo_burger",
@@ -266,7 +366,12 @@
       "domains": [
         "buffaloburger.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "buffaloburger",
+        "buffaloburgeregypt",
+        "buffaloburger.eg"
+      ]
     },
     {
       "id": "bazooka",
@@ -276,7 +381,12 @@
       "domains": [
         "bazookaegypt.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "bazookaegypt",
+        "bazookaegyptegypt",
+        "bazookaegypt.eg"
+      ]
     },
     {
       "id": "heart_attack",
@@ -286,7 +396,12 @@
       "domains": [
         "heartattackegypt.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "heartattackegypt",
+        "heartattackegyptegypt",
+        "heartattackegypt.eg"
+      ]
     },
     {
       "id": "kansas",
@@ -296,7 +411,12 @@
       "domains": [
         "kansasegypt.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "kansasegypt",
+        "kansasegyptegypt",
+        "kansasegypt.eg"
+      ]
     },
     {
       "id": "gad",
@@ -306,7 +426,12 @@
       "domains": [
         "gadrestaurants.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "gadrestaurants",
+        "gadrestaurantsegypt",
+        "gadrestaurants.eg"
+      ]
     },
     {
       "id": "el_shabrawy",
@@ -316,7 +441,12 @@
       "domains": [
         "elshabrawy.com.eg"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "elshabrawy",
+        "elshabrawyegypt",
+        "elshabrawy.eg"
+      ]
     },
     {
       "id": "koshary_tahrir",
@@ -326,7 +456,12 @@
       "domains": [
         "kosharyeltahrir.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "kosharyeltahrir",
+        "kosharyeltahriregypt",
+        "kosharyeltahrir.eg"
+      ]
     },
     {
       "id": "koshary_abou_tarek",
@@ -336,7 +471,12 @@
       "domains": [
         "aboutarek.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "aboutarek",
+        "aboutarekegypt",
+        "aboutarek.eg"
+      ]
     },
     {
       "id": "abo_shakra",
@@ -346,7 +486,12 @@
       "domains": [
         "aboshakra.com.eg"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "aboshakra",
+        "aboshakraegypt",
+        "aboshakra.eg"
+      ]
     },
     {
       "id": "sobhy_kaber",
@@ -356,7 +501,12 @@
       "domains": [
         "sobhykaber.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "sobhykaber",
+        "sobhykaberegypt",
+        "sobhykaber.eg"
+      ]
     },
     {
       "id": "el_prince",
@@ -366,7 +516,12 @@
       "domains": [
         "elprincerestaurant.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "elprincerestaurant",
+        "elprincerestaurantegypt",
+        "elprincerestaurant.eg"
+      ]
     },
     {
       "id": "el_dahan",
@@ -376,7 +531,12 @@
       "domains": [
         "eldahan.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "eldahan",
+        "eldahanegypt",
+        "eldahan.eg"
+      ]
     },
     {
       "id": "hadramout_antar",
@@ -386,7 +546,12 @@
       "domains": [
         "hadramoutantar.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "hadramoutantar",
+        "hadramoutantaregypt",
+        "hadramoutantar.eg"
+      ]
     },
     {
       "id": "karam_el_sham",
@@ -396,7 +561,12 @@
       "domains": [
         "karamelsham.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "karamelsham",
+        "karamelshamegypt",
+        "karamelsham.eg"
+      ]
     },
     {
       "id": "anas_el_demeshky",
@@ -406,7 +576,12 @@
       "domains": [
         "anaseldemeshky.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "anaseldemeshky",
+        "anaseldemeshkyegypt",
+        "anaseldemeshky.eg"
+      ]
     },
     {
       "id": "abo_mazen",
@@ -416,7 +591,12 @@
       "domains": [
         "abomazenelsoury.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "abomazenelsoury",
+        "abomazenelsouryegypt",
+        "abomazenelsoury.eg"
+      ]
     },
     {
       "id": "wahmy_burger",
@@ -426,7 +606,12 @@
       "domains": [
         "wahmyburger.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "ahmyburger",
+        "ahmyburgeregypt",
+        "ahmyburger.eg"
+      ]
     },
     {
       "id": "butchers_burger",
@@ -436,7 +621,12 @@
       "domains": [
         "butchersburger.net"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "butchersburger",
+        "butchersburgeregypt",
+        "butchersburger.eg"
+      ]
     },
     {
       "id": "willys_kitchen",
@@ -446,7 +636,12 @@
       "domains": [
         "willys-kitchen.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "illys-kitchen",
+        "illys-kitchenegypt",
+        "illys-kitchen.eg"
+      ]
     },
     {
       "id": "holmes_burger",
@@ -456,7 +651,12 @@
       "domains": [
         "holmesburgeregypt.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "holmesburgeregypt",
+        "holmesburgeregyptegypt",
+        "holmesburgeregypt.eg"
+      ]
     },
     {
       "id": "zooba",
@@ -466,7 +666,12 @@
       "domains": [
         "zoobaeats.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "zoobaeats",
+        "zoobaeatsegypt",
+        "zoobaeats.eg"
+      ]
     },
     {
       "id": "chilis",
@@ -477,7 +682,12 @@
         "chilis.com",
         "chilis.eg"
       ],
-      "wiki_en": "Chili's"
+      "wiki_en": "Chili's",
+      "candidate_handles": [
+        "chilis",
+        "chilisegypt",
+        "chilis.eg"
+      ]
     },
     {
       "id": "spectra",
@@ -487,7 +697,12 @@
       "domains": [
         "spectrarestaurant.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "spectrarestaurant",
+        "spectrarestaurantegypt",
+        "spectrarestaurant.eg"
+      ]
     },
     {
       "id": "crave",
@@ -497,7 +712,12 @@
       "domains": [
         "craveegypt.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "craveegypt",
+        "craveegyptegypt",
+        "craveegypt.eg"
+      ]
     },
     {
       "id": "mori_sushi",
@@ -507,7 +727,12 @@
       "domains": [
         "morisushi.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "morisushi",
+        "morisushiegypt",
+        "morisushi.eg"
+      ]
     },
     {
       "id": "starbucks",
@@ -518,7 +743,12 @@
         "starbucks.com",
         "starbucks.com.eg"
       ],
-      "wiki_en": "Starbucks"
+      "wiki_en": "Starbucks",
+      "candidate_handles": [
+        "starbucks",
+        "starbucksegypt",
+        "starbucks.eg"
+      ]
     },
     {
       "id": "costa",
@@ -529,7 +759,12 @@
         "costacoffee.eg",
         "costa.co.uk"
       ],
-      "wiki_en": "Costa Coffee"
+      "wiki_en": "Costa Coffee",
+      "candidate_handles": [
+        "costacoffee",
+        "costacoffeeegypt",
+        "costacoffee.eg"
+      ]
     },
     {
       "id": "cilantro",
@@ -539,7 +774,12 @@
       "domains": [
         "cilantrocafe.com"
       ],
-      "wiki_en": "Cilantro (cafe)"
+      "wiki_en": "Cilantro (cafe)",
+      "candidate_handles": [
+        "cilantrocafe",
+        "cilantrocafeegypt",
+        "cilantrocafe.eg"
+      ]
     },
     {
       "id": "beanos",
@@ -549,7 +789,12 @@
       "domains": [
         "beanos.com.eg"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "beanos",
+        "beanosegypt",
+        "beanos.eg"
+      ]
     },
     {
       "id": "dunkin",
@@ -560,7 +805,12 @@
         "dunkin.com",
         "dunkinegypt.com"
       ],
-      "wiki_en": "Dunkin'"
+      "wiki_en": "Dunkin'",
+      "candidate_handles": [
+        "dunkin",
+        "dunkinegypt",
+        "dunkin.eg"
+      ]
     },
     {
       "id": "caribou",
@@ -570,7 +820,12 @@
       "domains": [
         "cariboucoffee.com"
       ],
-      "wiki_en": "Caribou Coffee"
+      "wiki_en": "Caribou Coffee",
+      "candidate_handles": [
+        "cariboucoffee",
+        "cariboucoffeeegypt",
+        "cariboucoffee.eg"
+      ]
     },
     {
       "id": "espresso_lab",
@@ -580,7 +835,12 @@
       "domains": [
         "espressolab.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "espressolab",
+        "espressolabegypt",
+        "espressolab.eg"
+      ]
     },
     {
       "id": "brown_nose",
@@ -590,7 +850,12 @@
       "domains": [
         "brownnosecoffee.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "brownnosecoffee",
+        "brownnosecoffeeegypt",
+        "brownnosecoffee.eg"
+      ]
     },
     {
       "id": "thirty_north",
@@ -600,7 +865,12 @@
       "domains": [
         "30north.co"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "30north",
+        "30northegypt",
+        "30north.eg"
+      ]
     },
     {
       "id": "tbs",
@@ -611,7 +881,12 @@
         "tbsegypt.com",
         "thebakeryshop.org"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "tbsegypt",
+        "tbsegyptegypt",
+        "tbsegypt.eg"
+      ]
     },
     {
       "id": "paul",
@@ -622,7 +897,12 @@
         "paul-bakeries.com",
         "paul.fr"
       ],
-      "wiki_en": "Paul (bakery)"
+      "wiki_en": "Paul (bakery)",
+      "candidate_handles": [
+        "paul-bakeries",
+        "paul-bakeriesegypt",
+        "paul-bakeries.eg"
+      ]
     },
     {
       "id": "cinnabon",
@@ -633,7 +913,12 @@
         "cinnabon.com",
         "cinnabon-egypt.com"
       ],
-      "wiki_en": "Cinnabon"
+      "wiki_en": "Cinnabon",
+      "candidate_handles": [
+        "cinnabon",
+        "cinnabonegypt",
+        "cinnabon.eg"
+      ]
     },
     {
       "id": "second_cup",
@@ -643,7 +928,12 @@
       "domains": [
         "secondcup.com"
       ],
-      "wiki_en": "Second Cup"
+      "wiki_en": "Second Cup",
+      "candidate_handles": [
+        "secondcup",
+        "secondcupegypt",
+        "secondcup.eg"
+      ]
     },
     {
       "id": "pottery_cafe",
@@ -653,7 +943,12 @@
       "domains": [
         "potterycafeegypt.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "potterycafeegypt",
+        "potterycafeegyptegypt",
+        "potterycafeegypt.eg"
+      ]
     },
     {
       "id": "harris_cafe",
@@ -663,7 +958,12 @@
       "domains": [
         "harriscafe.co"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "harriscafe",
+        "harriscafeegypt",
+        "harriscafe.eg"
+      ]
     },
     {
       "id": "el_abd",
@@ -673,7 +973,12 @@
       "domains": [
         "elabdpatisserie.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "elabdpatisserie",
+        "elabdpatisserieegypt",
+        "elabdpatisserie.eg"
+      ]
     },
     {
       "id": "tseppas",
@@ -683,7 +988,12 @@
       "domains": [
         "tseppas.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "tseppas",
+        "tseppasegypt",
+        "tseppas.eg"
+      ]
     },
     {
       "id": "etoile",
@@ -693,7 +1003,12 @@
       "domains": [
         "etoile.com.eg"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "etoile",
+        "etoileegypt",
+        "etoile.eg"
+      ]
     },
     {
       "id": "la_poire",
@@ -704,7 +1019,12 @@
         "lapoire.online",
         "lapoire.com.eg"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "lapoire",
+        "lapoireegypt",
+        "lapoire.eg"
+      ]
     },
     {
       "id": "monginis",
@@ -715,7 +1035,12 @@
         "monginisegypt.com",
         "monginis.net"
       ],
-      "wiki_en": "Monginis"
+      "wiki_en": "Monginis",
+      "candidate_handles": [
+        "monginisegypt",
+        "monginisegyptegypt",
+        "monginisegypt.eg"
+      ]
     },
     {
       "id": "nola",
@@ -725,7 +1050,12 @@
       "domains": [
         "nola.com.eg"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "nola",
+        "nolaegypt",
+        "nola.eg"
+      ]
     },
     {
       "id": "blaban",
@@ -735,7 +1065,12 @@
       "domains": [
         "blaban.net"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "blaban",
+        "blabanegypt",
+        "blaban.eg"
+      ]
     },
     {
       "id": "koueider",
@@ -745,7 +1080,12 @@
       "domains": [
         "mandarinekoueider.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "mandarinekoueider",
+        "mandarinekoueideregypt",
+        "mandarinekoueider.eg"
+      ]
     },
     {
       "id": "al_malky",
@@ -755,7 +1095,12 @@
       "domains": [
         "almalky.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "almalky",
+        "almalkyegypt",
+        "almalky.eg"
+      ]
     },
     {
       "id": "tortina",
@@ -766,7 +1111,12 @@
         "tortina.com",
         "tortinashop.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "tortina",
+        "tortinaegypt",
+        "tortina.eg"
+      ]
     },
     {
       "id": "sale_sucre",
@@ -776,7 +1126,12 @@
       "domains": [
         "salesucre.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "salesucre",
+        "salesucreegypt",
+        "salesucre.eg"
+      ]
     },
     {
       "id": "dukes",
@@ -786,7 +1141,12 @@
       "domains": [
         "dukesegypt.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "dukesegypt",
+        "dukesegyptegypt",
+        "dukesegypt.eg"
+      ]
     },
     {
       "id": "krispy_kreme",
@@ -796,7 +1156,12 @@
       "domains": [
         "krispykreme.com"
       ],
-      "wiki_en": "Krispy Kreme"
+      "wiki_en": "Krispy Kreme",
+      "candidate_handles": [
+        "krispykreme",
+        "krispykremeegypt",
+        "krispykreme.eg"
+      ]
     },
     {
       "id": "talabat",
@@ -806,7 +1171,12 @@
       "domains": [
         "talabat.com"
       ],
-      "wiki_en": "Talabat"
+      "wiki_en": "Talabat",
+      "candidate_handles": [
+        "talabat",
+        "talabategypt",
+        "talabat.eg"
+      ]
     },
     {
       "id": "breadfast",
@@ -816,7 +1186,12 @@
       "domains": [
         "breadfast.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "breadfast",
+        "breadfastegypt",
+        "breadfast.eg"
+      ]
     },
     {
       "id": "rabbit",
@@ -826,7 +1201,12 @@
       "domains": [
         "rabbitmart.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "rabbitmart",
+        "rabbitmartegypt",
+        "rabbitmart.eg"
+      ]
     },
     {
       "id": "instashop",
@@ -836,7 +1216,12 @@
       "domains": [
         "instashop.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "instashop",
+        "instashopegypt",
+        "instashop.eg"
+      ]
     },
     {
       "id": "elmenus",
@@ -846,7 +1231,12 @@
       "domains": [
         "elmenus.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "elmenus",
+        "elmenusegypt",
+        "elmenus.eg"
+      ]
     },
     {
       "id": "mrsool",
@@ -856,7 +1246,12 @@
       "domains": [
         "mrsool.co"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "mrsool",
+        "mrsoolegypt",
+        "mrsool.eg"
+      ]
     },
     {
       "id": "uber",
@@ -866,7 +1261,12 @@
       "domains": [
         "uber.com"
       ],
-      "wiki_en": "Uber"
+      "wiki_en": "Uber",
+      "candidate_handles": [
+        "uber",
+        "uberegypt",
+        "uber.eg"
+      ]
     },
     {
       "id": "careem",
@@ -876,7 +1276,12 @@
       "domains": [
         "careem.com"
       ],
-      "wiki_en": "Careem"
+      "wiki_en": "Careem",
+      "candidate_handles": [
+        "careem",
+        "careemegypt",
+        "careem.eg"
+      ]
     },
     {
       "id": "indrive",
@@ -886,7 +1291,12 @@
       "domains": [
         "indrive.com"
       ],
-      "wiki_en": "InDrive"
+      "wiki_en": "InDrive",
+      "candidate_handles": [
+        "indrive",
+        "indriveegypt",
+        "indrive.eg"
+      ]
     },
     {
       "id": "didi",
@@ -896,7 +1306,12 @@
       "domains": [
         "didiglobal.com"
       ],
-      "wiki_en": "DiDi"
+      "wiki_en": "DiDi",
+      "candidate_handles": [
+        "didiglobal",
+        "didiglobalegypt",
+        "didiglobal.eg"
+      ]
     },
     {
       "id": "swvl",
@@ -906,7 +1321,12 @@
       "domains": [
         "swvl.com"
       ],
-      "wiki_en": "Swvl"
+      "wiki_en": "Swvl",
+      "candidate_handles": [
+        "swvl",
+        "swvlegypt",
+        "swvl.eg"
+      ]
     },
     {
       "id": "go_bus",
@@ -916,7 +1336,12 @@
       "domains": [
         "go-bus.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "go-bus",
+        "go-busegypt",
+        "go-bus.eg"
+      ]
     },
     {
       "id": "blue_bus",
@@ -926,7 +1351,12 @@
       "domains": [
         "bluebus.com.eg"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "bluebus",
+        "bluebusegypt",
+        "bluebus.eg"
+      ]
     },
     {
       "id": "egyptair",
@@ -936,7 +1366,12 @@
       "domains": [
         "egyptair.com"
       ],
-      "wiki_en": "EgyptAir"
+      "wiki_en": "EgyptAir",
+      "candidate_handles": [
+        "egyptair",
+        "egyptairegypt",
+        "egyptair.eg"
+      ]
     },
     {
       "id": "chillout",
@@ -946,7 +1381,12 @@
       "domains": [
         "chillout.com.eg"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "chillout",
+        "chilloutegypt",
+        "chillout.eg"
+      ]
     },
     {
       "id": "total_energies",
@@ -957,7 +1397,12 @@
         "totalenergies.eg",
         "totalenergies.com"
       ],
-      "wiki_en": "TotalEnergies"
+      "wiki_en": "TotalEnergies",
+      "candidate_handles": [
+        "totalenergies",
+        "totalenergiesegypt",
+        "totalenergies.eg"
+      ]
     },
     {
       "id": "mobil",
@@ -968,7 +1413,12 @@
         "mobil.com",
         "exxonmobil.com"
       ],
-      "wiki_en": "Mobil"
+      "wiki_en": "Mobil",
+      "candidate_handles": [
+        "mobil",
+        "mobilegypt",
+        "mobil.eg"
+      ]
     },
     {
       "id": "wataniya",
@@ -978,7 +1428,12 @@
       "domains": [
         "wataniyapetroleum.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "ataniyapetroleum",
+        "ataniyapetroleumegypt",
+        "ataniyapetroleum.eg"
+      ]
     },
     {
       "id": "shell",
@@ -989,7 +1444,12 @@
         "shell.com",
         "shell.com.eg"
       ],
-      "wiki_en": "Shell plc"
+      "wiki_en": "Shell plc",
+      "candidate_handles": [
+        "shell",
+        "shellegypt",
+        "shell.eg"
+      ]
     },
     {
       "id": "misr_petroleum",
@@ -999,7 +1459,12 @@
       "domains": [
         "misrpetroleum.com.eg"
       ],
-      "wiki_en": "Misr Petroleum"
+      "wiki_en": "Misr Petroleum",
+      "candidate_handles": [
+        "misrpetroleum",
+        "misrpetroleumegypt",
+        "misrpetroleum.eg"
+      ]
     },
     {
       "id": "taqa",
@@ -1009,7 +1474,12 @@
       "domains": [
         "taqa.com.eg"
       ],
-      "wiki_en": "TAQA Arabia"
+      "wiki_en": "TAQA Arabia",
+      "candidate_handles": [
+        "taqa",
+        "taqaegypt",
+        "taqa.eg"
+      ]
     },
     {
       "id": "ola_energy",
@@ -1019,7 +1489,12 @@
       "domains": [
         "olaenergy.com"
       ],
-      "wiki_en": "OLA Energy"
+      "wiki_en": "OLA Energy",
+      "candidate_handles": [
+        "olaenergy",
+        "olaenergyegypt",
+        "olaenergy.eg"
+      ]
     },
     {
       "id": "master_gas",
@@ -1029,7 +1504,12 @@
       "domains": [
         "mastergas-eg.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "mastergas-eg",
+        "mastergas-egegypt",
+        "mastergas-eg.eg"
+      ]
     },
     {
       "id": "vodafone",
@@ -1040,7 +1520,12 @@
         "vodafone.com.eg",
         "vodafone.com"
       ],
-      "wiki_en": "Vodafone"
+      "wiki_en": "Vodafone",
+      "candidate_handles": [
+        "vodafone",
+        "vodafoneegypt",
+        "vodafone.eg"
+      ]
     },
     {
       "id": "orange",
@@ -1051,7 +1536,12 @@
         "orange.eg",
         "orange.com"
       ],
-      "wiki_en": "Orange S.A."
+      "wiki_en": "Orange S.A.",
+      "candidate_handles": [
+        "orange",
+        "orangeegypt",
+        "orange.eg"
+      ]
     },
     {
       "id": "e_and_etisalat",
@@ -1062,7 +1552,12 @@
         "eand.com.eg",
         "eand.com"
       ],
-      "wiki_en": "E& (company)"
+      "wiki_en": "E& (company)",
+      "candidate_handles": [
+        "eand",
+        "eandegypt",
+        "eand.eg"
+      ]
     },
     {
       "id": "we_telecom",
@@ -1082,7 +1577,12 @@
       "domains": [
         "fawry.com"
       ],
-      "wiki_en": "Fawry"
+      "wiki_en": "Fawry",
+      "candidate_handles": [
+        "fawry",
+        "fawryegypt",
+        "fawry.eg"
+      ]
     },
     {
       "id": "instapay",
@@ -1092,7 +1592,12 @@
       "domains": [
         "instapay.eg"
       ],
-      "wiki_en": "InstaPay"
+      "wiki_en": "InstaPay",
+      "candidate_handles": [
+        "instapay",
+        "instapayegypt",
+        "instapay.eg"
+      ]
     },
     {
       "id": "aman",
@@ -1103,7 +1608,12 @@
         "amanstores.com",
         "amanholding.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "amanstores",
+        "amanstoresegypt",
+        "amanstores.eg"
+      ]
     },
     {
       "id": "valu",
@@ -1113,7 +1623,12 @@
       "domains": [
         "valu.com.eg"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "valu",
+        "valuegypt",
+        "valu.eg"
+      ]
     },
     {
       "id": "el_ezaby",
@@ -1123,7 +1638,12 @@
       "domains": [
         "elezabypharmacy.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "elezabypharmacy",
+        "elezabypharmacyegypt",
+        "elezabypharmacy.eg"
+      ]
     },
     {
       "id": "seif_pharmacy",
@@ -1134,7 +1654,12 @@
         "seif-online.com",
         "seifpharmacies.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "seif-online",
+        "seif-onlineegypt",
+        "seif-online.eg"
+      ]
     },
     {
       "id": "misr_pharmacy",
@@ -1144,7 +1669,12 @@
       "domains": [
         "misr-online.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "misr-online",
+        "misr-onlineegypt",
+        "misr-online.eg"
+      ]
     },
     {
       "id": "roshdy_pharmacy",
@@ -1154,7 +1684,12 @@
       "domains": [
         "roshdypharmacies.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "roshdypharmacies",
+        "roshdypharmaciesegypt",
+        "roshdypharmacies.eg"
+      ]
     },
     {
       "id": "pharmacy_19011",
@@ -1164,7 +1699,12 @@
       "domains": [
         "19011.com.eg"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "19011",
+        "19011egypt",
+        "19011.eg"
+      ]
     },
     {
       "id": "el_tarshouby",
@@ -1174,7 +1714,12 @@
       "domains": [
         "eltarshouby.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "eltarshouby",
+        "eltarshoubyegypt",
+        "eltarshouby.eg"
+      ]
     },
     {
       "id": "delmar_attalla",
@@ -1184,7 +1729,12 @@
       "domains": [
         "delmarandattalla.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "delmarandattalla",
+        "delmarandattallaegypt",
+        "delmarandattalla.eg"
+      ]
     },
     {
       "id": "btech",
@@ -1194,7 +1744,12 @@
       "domains": [
         "btech.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "btech",
+        "btechegypt",
+        "btech.eg"
+      ]
     },
     {
       "id": "el_araby",
@@ -1204,7 +1759,12 @@
       "domains": [
         "elarabygroup.com"
       ],
-      "wiki_en": "El Araby Group"
+      "wiki_en": "El Araby Group",
+      "candidate_handles": [
+        "elarabygroup",
+        "elarabygroupegypt",
+        "elarabygroup.eg"
+      ]
     },
     {
       "id": "two_b",
@@ -1224,7 +1784,12 @@
       "domains": [
         "raneen.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "raneen",
+        "raneenegypt",
+        "raneen.eg"
+      ]
     },
     {
       "id": "raya",
@@ -1235,7 +1800,12 @@
         "rayashop.com",
         "rayacorp.com"
       ],
-      "wiki_en": "Raya Holding"
+      "wiki_en": "Raya Holding",
+      "candidate_handles": [
+        "rayashop",
+        "rayashopegypt",
+        "rayashop.eg"
+      ]
     },
     {
       "id": "dubai_phone",
@@ -1245,7 +1815,12 @@
       "domains": [
         "dubaiphone.net"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "dubaiphone",
+        "dubaiphoneegypt",
+        "dubaiphone.eg"
+      ]
     },
     {
       "id": "tradeline",
@@ -1255,7 +1830,12 @@
       "domains": [
         "tradelinestores.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "tradelinestores",
+        "tradelinestoresegypt",
+        "tradelinestores.eg"
+      ]
     },
     {
       "id": "switch_plus",
@@ -1265,7 +1845,12 @@
       "domains": [
         "switchplus.com.eg"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "switchplus",
+        "switchplusegypt",
+        "switchplus.eg"
+      ]
     },
     {
       "id": "ikea",
@@ -1275,7 +1860,12 @@
       "domains": [
         "ikea.com"
       ],
-      "wiki_en": "IKEA"
+      "wiki_en": "IKEA",
+      "candidate_handles": [
+        "ikea",
+        "ikeaegypt",
+        "ikea.eg"
+      ]
     },
     {
       "id": "home_centre",
@@ -1285,7 +1875,12 @@
       "domains": [
         "homecentre.com"
       ],
-      "wiki_en": "Home Centre"
+      "wiki_en": "Home Centre",
+      "candidate_handles": [
+        "homecentre",
+        "homecentreegypt",
+        "homecentre.eg"
+      ]
     },
     {
       "id": "kabbani",
@@ -1295,7 +1890,12 @@
       "domains": [
         "kabbanifurniture.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "kabbanifurniture",
+        "kabbanifurnitureegypt",
+        "kabbanifurniture.eg"
+      ]
     },
     {
       "id": "amazon",
@@ -1306,7 +1906,12 @@
         "amazon.eg",
         "amazon.com"
       ],
-      "wiki_en": "Amazon (company)"
+      "wiki_en": "Amazon (company)",
+      "candidate_handles": [
+        "amazon",
+        "amazonegypt",
+        "amazon.eg"
+      ]
     },
     {
       "id": "noon",
@@ -1316,7 +1921,12 @@
       "domains": [
         "noon.com"
       ],
-      "wiki_en": "Noon (company)"
+      "wiki_en": "Noon (company)",
+      "candidate_handles": [
+        "noon",
+        "noonegypt",
+        "noon.eg"
+      ]
     },
     {
       "id": "jumia",
@@ -1327,7 +1937,12 @@
         "jumia.com.eg",
         "jumia.com"
       ],
-      "wiki_en": "Jumia"
+      "wiki_en": "Jumia",
+      "candidate_handles": [
+        "jumia",
+        "jumiaegypt",
+        "jumia.eg"
+      ]
     },
     {
       "id": "lc_waikiki",
@@ -1338,7 +1953,12 @@
         "lcwaikiki.eg",
         "lcw.com"
       ],
-      "wiki_en": "LC Waikiki"
+      "wiki_en": "LC Waikiki",
+      "candidate_handles": [
+        "lcwaikiki",
+        "lcwaikikiegypt",
+        "lcwaikiki.eg"
+      ]
     },
     {
       "id": "defacto",
@@ -1348,7 +1968,12 @@
       "domains": [
         "defacto.com"
       ],
-      "wiki_en": "DeFacto"
+      "wiki_en": "DeFacto",
+      "candidate_handles": [
+        "defacto",
+        "defactoegypt",
+        "defacto.eg"
+      ]
     },
     {
       "id": "zara",
@@ -1358,7 +1983,12 @@
       "domains": [
         "zara.com"
       ],
-      "wiki_en": "Zara (retailer)"
+      "wiki_en": "Zara (retailer)",
+      "candidate_handles": [
+        "zara",
+        "zaraegypt",
+        "zara.eg"
+      ]
     },
     {
       "id": "hm",
@@ -1379,7 +2009,12 @@
       "domains": [
         "maxfashion.com"
       ],
-      "wiki_en": "Max Fashion"
+      "wiki_en": "Max Fashion",
+      "candidate_handles": [
+        "maxfashion",
+        "maxfashionegypt",
+        "maxfashion.eg"
+      ]
     },
     {
       "id": "town_team",
@@ -1389,7 +2024,12 @@
       "domains": [
         "townteam.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "townteam",
+        "townteamegypt",
+        "townteam.eg"
+      ]
     },
     {
       "id": "concrete",
@@ -1399,7 +2039,12 @@
       "domains": [
         "concrete.com.eg"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "concrete",
+        "concreteegypt",
+        "concrete.eg"
+      ]
     },
     {
       "id": "mobaco",
@@ -1409,7 +2054,12 @@
       "domains": [
         "mobaco.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "mobaco",
+        "mobacoegypt",
+        "mobaco.eg"
+      ]
     },
     {
       "id": "ravin",
@@ -1420,7 +2070,12 @@
         "ravinjeans.com",
         "iravin.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "ravinjeans",
+        "ravinjeansegypt",
+        "ravinjeans.eg"
+      ]
     },
     {
       "id": "nike",
@@ -1430,7 +2085,12 @@
       "domains": [
         "nike.com"
       ],
-      "wiki_en": "Nike, Inc."
+      "wiki_en": "Nike, Inc.",
+      "candidate_handles": [
+        "nike",
+        "nikeegypt",
+        "nike.eg"
+      ]
     },
     {
       "id": "adidas",
@@ -1441,7 +2101,12 @@
         "adidas.com",
         "adidas.com.eg"
       ],
-      "wiki_en": "Adidas"
+      "wiki_en": "Adidas",
+      "candidate_handles": [
+        "adidas",
+        "adidasegypt",
+        "adidas.eg"
+      ]
     },
     {
       "id": "decathlon",
@@ -1452,7 +2117,12 @@
         "decathlon.eg",
         "decathlon.com"
       ],
-      "wiki_en": "Decathlon"
+      "wiki_en": "Decathlon",
+      "candidate_handles": [
+        "decathlon",
+        "decathlonegypt",
+        "decathlon.eg"
+      ]
     },
     {
       "id": "virgin_megastore",
@@ -1463,7 +2133,12 @@
         "virginmegastore.eg",
         "virginmegastore.ae"
       ],
-      "wiki_en": "Virgin Megastores"
+      "wiki_en": "Virgin Megastores",
+      "candidate_handles": [
+        "virginmegastore",
+        "virginmegastoreegypt",
+        "virginmegastore.eg"
+      ]
     },
     {
       "id": "samir_aly",
@@ -1473,7 +2148,12 @@
       "domains": [
         "samirandaly.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "samirandaly",
+        "samirandalyegypt",
+        "samirandaly.eg"
+      ]
     },
     {
       "id": "sami_salama",
@@ -1483,7 +2163,12 @@
       "domains": [
         "samisalama.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "samisalama",
+        "samisalamaegypt",
+        "samisalama.eg"
+      ]
     },
     {
       "id": "negmet_heliopolis",
@@ -1493,7 +2178,12 @@
       "domains": [
         "negmetheliopolis.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "negmetheliopolis",
+        "negmetheliopolisegypt",
+        "negmetheliopolis.eg"
+      ]
     },
     {
       "id": "aman_food",
@@ -1503,7 +2193,12 @@
       "domains": [
         "amanstores.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "amanstores",
+        "amanstoresegypt",
+        "amanstores.eg"
+      ]
     },
     {
       "id": "salah_el_din_roastery",
@@ -1513,7 +2208,12 @@
       "domains": [
         "salaheldin.com.eg"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "salaheldin",
+        "salaheldinegypt",
+        "salaheldin.eg"
+      ]
     },
     {
       "id": "abu_auf",
@@ -1523,7 +2223,12 @@
       "domains": [
         "abu-auf.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "abu-auf",
+        "abu-aufegypt",
+        "abu-auf.eg"
+      ]
     },
     {
       "id": "lulu_hypermarket",
@@ -1533,7 +2238,12 @@
       "domains": [
         "luluhypermarket.com"
       ],
-      "wiki_en": "LuLu Hypermarket"
+      "wiki_en": "LuLu Hypermarket",
+      "candidate_handles": [
+        "luluhypermarket",
+        "luluhypermarketegypt",
+        "luluhypermarket.eg"
+      ]
     },
     {
       "id": "awlad_ragab",
@@ -1543,7 +2253,12 @@
       "domains": [
         "awladragab.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "awladragab",
+        "awladragabegypt",
+        "awladragab.eg"
+      ]
     },
     {
       "id": "el_fergany",
@@ -1553,7 +2268,12 @@
       "domains": [
         "elfergany.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "elfergany",
+        "elferganyegypt",
+        "elfergany.eg"
+      ]
     },
     {
       "id": "el_raya_market",
@@ -1563,7 +2283,12 @@
       "domains": [
         "rayamarket.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "rayamarket",
+        "rayamarketegypt",
+        "rayamarket.eg"
+      ]
     },
     {
       "id": "royal_house",
@@ -1573,7 +2298,12 @@
       "domains": [
         "royalhousemarket.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "royalhousemarket",
+        "royalhousemarketegypt",
+        "royalhousemarket.eg"
+      ]
     },
     {
       "id": "beit_el_gomla",
@@ -1583,7 +2313,12 @@
       "domains": [
         "beitelgomla.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "beitelgomla",
+        "beitelgomlaegypt",
+        "beitelgomla.eg"
+      ]
     },
     {
       "id": "gomla_market",
@@ -1593,7 +2328,12 @@
       "domains": [
         "gomlamarket.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "gomlamarket",
+        "gomlamarketegypt",
+        "gomlamarket.eg"
+      ]
     },
     {
       "id": "soubiko",
@@ -1603,7 +2343,12 @@
       "domains": [
         "soubiko.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "soubiko",
+        "soubikoegypt",
+        "soubiko.eg"
+      ]
     },
     {
       "id": "el_mahlawy",
@@ -1613,7 +2358,12 @@
       "domains": [
         "elmahlawy.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "elmahlawy",
+        "elmahlawyegypt",
+        "elmahlawy.eg"
+      ]
     },
     {
       "id": "exception_market",
@@ -1623,7 +2373,12 @@
       "domains": [
         "exception-group.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "exception-group",
+        "exception-groupegypt",
+        "exception-group.eg"
+      ]
     },
     {
       "id": "qahwa",
@@ -1633,7 +2388,12 @@
       "domains": [
         "qahwacafe.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "qahwacafe",
+        "qahwacafeegypt",
+        "qahwacafe.eg"
+      ]
     },
     {
       "id": "ovio",
@@ -1643,7 +2403,12 @@
       "domains": [
         "ovioeu.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "ovioeu",
+        "ovioeuegypt",
+        "ovioeu.eg"
+      ]
     },
     {
       "id": "brunch_and_cake",
@@ -1653,7 +2418,12 @@
       "domains": [
         "brunchandcake.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "brunchandcake",
+        "brunchandcakeegypt",
+        "brunchandcake.eg"
+      ]
     },
     {
       "id": "the_smokery",
@@ -1663,7 +2433,12 @@
       "domains": [
         "thesmokery.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "thesmokery",
+        "thesmokeryegypt",
+        "thesmokery.eg"
+      ]
     },
     {
       "id": "stereo",
@@ -1673,7 +2448,12 @@
       "domains": [
         "stereorestaurant.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "stereorestaurant",
+        "stereorestaurantegypt",
+        "stereorestaurant.eg"
+      ]
     },
     {
       "id": "cafeholic",
@@ -1683,7 +2463,12 @@
       "domains": [
         "cafeholicegypt.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "cafeholicegypt",
+        "cafeholicegyptegypt",
+        "cafeholicegypt.eg"
+      ]
     },
     {
       "id": "mazagangy",
@@ -1693,7 +2478,12 @@
       "domains": [
         "mazagangy.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "mazagangy",
+        "mazagangyegypt",
+        "mazagangy.eg"
+      ]
     },
     {
       "id": "argolla_cafe",
@@ -1703,7 +2493,12 @@
       "domains": [
         "argolla.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "argolla",
+        "argollaegypt",
+        "argolla.eg"
+      ]
     },
     {
       "id": "veranda_cafe",
@@ -1713,7 +2508,12 @@
       "domains": [
         "verandaegypt.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "verandaegypt",
+        "verandaegyptegypt",
+        "verandaegypt.eg"
+      ]
     },
     {
       "id": "seven_seasons",
@@ -1723,7 +2523,12 @@
       "domains": [
         "sevenseasonscafe.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "sevenseasonscafe",
+        "sevenseasonscafeegypt",
+        "sevenseasonscafe.eg"
+      ]
     },
     {
       "id": "star_cafe",
@@ -1733,7 +2538,12 @@
       "domains": [
         "starcafeegypt.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "starcafeegypt",
+        "starcafeegyptegypt",
+        "starcafeegypt.eg"
+      ]
     },
     {
       "id": "em_sherif",
@@ -1743,7 +2553,12 @@
       "domains": [
         "emsherif.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "emsherif",
+        "emsherifegypt",
+        "emsherif.eg"
+      ]
     },
     {
       "id": "sedra",
@@ -1753,7 +2568,12 @@
       "domains": [
         "sedrasweets.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "sedrasweets",
+        "sedrasweetsegypt",
+        "sedrasweets.eg"
+      ]
     },
     {
       "id": "copper_melt",
@@ -1763,7 +2583,12 @@
       "domains": [
         "coppermelt.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "coppermelt",
+        "coppermeltegypt",
+        "coppermelt.eg"
+      ]
     },
     {
       "id": "thomas_bakery",
@@ -1773,7 +2598,12 @@
       "domains": [
         "thomaspatisserie.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "thomaspatisserie",
+        "thomaspatisserieegypt",
+        "thomaspatisserie.eg"
+      ]
     },
     {
       "id": "simonds",
@@ -1783,7 +2613,12 @@
       "domains": [
         "simondsbakery.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "simondsbakery",
+        "simondsbakeryegypt",
+        "simondsbakery.eg"
+      ]
     },
     {
       "id": "exception_sweets",
@@ -1793,7 +2628,12 @@
       "domains": [
         "exception-group.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "exception-group",
+        "exception-groupegypt",
+        "exception-group.eg"
+      ]
     },
     {
       "id": "el_khabaz",
@@ -1803,7 +2643,12 @@
       "domains": [
         "elkhabaz.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "elkhabaz",
+        "elkhabazegypt",
+        "elkhabaz.eg"
+      ]
     },
     {
       "id": "dip_n_dip",
@@ -1813,7 +2658,12 @@
       "domains": [
         "dipndip.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "dipndip",
+        "dipndipegypt",
+        "dipndip.eg"
+      ]
     },
     {
       "id": "baskin_robbins",
@@ -1823,7 +2673,12 @@
       "domains": [
         "baskinrobbins.com"
       ],
-      "wiki_en": "Baskin-Robbins"
+      "wiki_en": "Baskin-Robbins",
+      "candidate_handles": [
+        "baskinrobbins",
+        "baskinrobbinsegypt",
+        "baskinrobbins.eg"
+      ]
     },
     {
       "id": "cold_stone",
@@ -1833,7 +2688,12 @@
       "domains": [
         "coldstonecreamery.com"
       ],
-      "wiki_en": "Cold Stone Creamery"
+      "wiki_en": "Cold Stone Creamery",
+      "candidate_handles": [
+        "coldstonecreamery",
+        "coldstonecreameryegypt",
+        "coldstonecreamery.eg"
+      ]
     },
     {
       "id": "sobia_el_rahmani",
@@ -1843,7 +2703,12 @@
       "domains": [
         "sobiaelrahmani.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "sobiaelrahmani",
+        "sobiaelrahmaniegypt",
+        "sobiaelrahmani.eg"
+      ]
     },
     {
       "id": "leclair_paris",
@@ -1853,7 +2718,12 @@
       "domains": [
         "leclairparis.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "leclairparis",
+        "leclairparisegypt",
+        "leclairparis.eg"
+      ]
     },
     {
       "id": "dolato",
@@ -1863,7 +2733,12 @@
       "domains": [
         "dolatogelato.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "dolatogelato",
+        "dolatogelatoegypt",
+        "dolatogelato.eg"
+      ]
     },
     {
       "id": "studio_masr",
@@ -1873,7 +2748,12 @@
       "domains": [
         "studiomasr.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "studiomasr",
+        "studiomasregypt",
+        "studiomasr.eg"
+      ]
     },
     {
       "id": "qasr_el_kababgy",
@@ -1883,7 +2763,12 @@
       "domains": [
         "qasrelkababgy.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "qasrelkababgy",
+        "qasrelkababgyegypt",
+        "qasrelkababgy.eg"
+      ]
     },
     {
       "id": "el_menoufy_kababgy",
@@ -1893,7 +2778,12 @@
       "domains": [
         "elmenoufy.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "elmenoufy",
+        "elmenoufyegypt",
+        "elmenoufy.eg"
+      ]
     },
     {
       "id": "el_mohamady",
@@ -1903,7 +2793,12 @@
       "domains": [
         "elmohamady.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "elmohamady",
+        "elmohamadyegypt",
+        "elmohamady.eg"
+      ]
     },
     {
       "id": "ibn_el_sham",
@@ -1913,7 +2808,12 @@
       "domains": [
         "ibnelsham.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "ibnelsham",
+        "ibnelshamegypt",
+        "ibnelsham.eg"
+      ]
     },
     {
       "id": "mashhoor",
@@ -1923,7 +2823,12 @@
       "domains": [
         "mashhoor.com.eg"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "mashhoor",
+        "mashhooregypt",
+        "mashhoor.eg"
+      ]
     },
     {
       "id": "900_degrees",
@@ -1933,7 +2838,12 @@
       "domains": [
         "900degrees.co"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "900degrees",
+        "900degreesegypt",
+        "900degrees.eg"
+      ]
     },
     {
       "id": "shagaret_el_dor",
@@ -1943,7 +2853,12 @@
       "domains": [
         "shagareteldor.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "shagareteldor",
+        "shagareteldoregypt",
+        "shagareteldor.eg"
+      ]
     },
     {
       "id": "hamam_abdo",
@@ -1953,7 +2868,12 @@
       "domains": [
         "hamamabdo.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "hamamabdo",
+        "hamamabdoegypt",
+        "hamamabdo.eg"
+      ]
     },
     {
       "id": "bahary_restaurant",
@@ -1963,7 +2883,12 @@
       "domains": [
         "baharyseafood.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "baharyseafood",
+        "baharyseafoodegypt",
+        "baharyseafood.eg"
+      ]
     },
     {
       "id": "beit_el_mashweyat",
@@ -1973,7 +2898,12 @@
       "domains": [
         "beitelmashweyat.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "beitelmashweyat",
+        "beitelmashweyategypt",
+        "beitelmashweyat.eg"
+      ]
     },
     {
       "id": "babel",
@@ -1983,7 +2913,12 @@
       "domains": [
         "babelrestaurant.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "babelrestaurant",
+        "babelrestaurantegypt",
+        "babelrestaurant.eg"
+      ]
     },
     {
       "id": "bistro_restaurant",
@@ -1993,7 +2928,12 @@
       "domains": [
         "bistroegypt.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "bistroegypt",
+        "bistroegyptegypt",
+        "bistroegypt.eg"
+      ]
     },
     {
       "id": "sushimi_by_k",
@@ -2003,7 +2943,12 @@
       "domains": [
         "sushimibyk.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "sushimibyk",
+        "sushimibykegypt",
+        "sushimibyk.eg"
+      ]
     },
     {
       "id": "tabali",
@@ -2013,7 +2958,12 @@
       "domains": [
         "tabalibistro.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "tabalibistro",
+        "tabalibistroegypt",
+        "tabalibistro.eg"
+      ]
     },
     {
       "id": "bashandy",
@@ -2023,7 +2973,12 @@
       "domains": [
         "bashandy.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "bashandy",
+        "bashandyegypt",
+        "bashandy.eg"
+      ]
     },
     {
       "id": "maharaja",
@@ -2033,7 +2988,12 @@
       "domains": [
         "maharajaegypt.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "maharajaegypt",
+        "maharajaegyptegypt",
+        "maharajaegypt.eg"
+      ]
     },
     {
       "id": "two_spoons",
@@ -2043,7 +3003,12 @@
       "domains": [
         "twospoonsegypt.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "twospoonsegypt",
+        "twospoonsegyptegypt",
+        "twospoonsegypt.eg"
+      ]
     },
     {
       "id": "el_tawheed_el_nour",
@@ -2053,7 +3018,12 @@
       "domains": [
         "eltawheedandelnour.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "eltawheedandelnour",
+        "eltawheedandelnouregypt",
+        "eltawheedandelnour.eg"
+      ]
     },
     {
       "id": "koko_and_s",
@@ -2063,7 +3033,12 @@
       "domains": [
         "kokoands.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "kokoands",
+        "kokoandsegypt",
+        "kokoands.eg"
+      ]
     },
     {
       "id": "banque_misr",
@@ -2073,7 +3048,12 @@
       "domains": [
         "banquemisr.com"
       ],
-      "wiki_en": "Banque Misr"
+      "wiki_en": "Banque Misr",
+      "candidate_handles": [
+        "banquemisr",
+        "banquemisregypt",
+        "banquemisr.eg"
+      ]
     },
     {
       "id": "banque_du_caire",
@@ -2093,7 +3073,12 @@
       "domains": [
         "cibeg.com"
       ],
-      "wiki_en": "Commercial International Bank"
+      "wiki_en": "Commercial International Bank",
+      "candidate_handles": [
+        "cibeg",
+        "cibegegypt",
+        "cibeg.eg"
+      ]
     },
     {
       "id": "nbe",
@@ -2114,7 +3099,12 @@
         "qnbalahli.com",
         "qnb.com"
       ],
-      "wiki_en": "Qatar National Bank"
+      "wiki_en": "Qatar National Bank",
+      "candidate_handles": [
+        "qnbalahli",
+        "qnbalahliegypt",
+        "qnbalahli.eg"
+      ]
     },
     {
       "id": "telda",
@@ -2124,7 +3114,12 @@
       "domains": [
         "telda.app"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "telda",
+        "teldaegypt",
+        "telda.eg"
+      ]
     },
     {
       "id": "bershka",
@@ -2134,7 +3129,12 @@
       "domains": [
         "bershka.com"
       ],
-      "wiki_en": "Bershka"
+      "wiki_en": "Bershka",
+      "candidate_handles": [
+        "bershka",
+        "bershkaegypt",
+        "bershka.eg"
+      ]
     },
     {
       "id": "pull_and_bear",
@@ -2144,7 +3144,12 @@
       "domains": [
         "pullandbear.com"
       ],
-      "wiki_en": "Pull&Bear"
+      "wiki_en": "Pull&Bear",
+      "candidate_handles": [
+        "pullandbear",
+        "pullandbearegypt",
+        "pullandbear.eg"
+      ]
     },
     {
       "id": "stradivarius",
@@ -2154,7 +3159,12 @@
       "domains": [
         "stradivarius.com"
       ],
-      "wiki_en": "Stradivarius (clothing)"
+      "wiki_en": "Stradivarius (clothing)",
+      "candidate_handles": [
+        "stradivarius",
+        "stradivariusegypt",
+        "stradivarius.eg"
+      ]
     },
     {
       "id": "massimo_dutti",
@@ -2164,7 +3174,12 @@
       "domains": [
         "massimodutti.com"
       ],
-      "wiki_en": "Massimo Dutti"
+      "wiki_en": "Massimo Dutti",
+      "candidate_handles": [
+        "massimodutti",
+        "massimoduttiegypt",
+        "massimodutti.eg"
+      ]
     },
     {
       "id": "oysho",
@@ -2174,7 +3189,12 @@
       "domains": [
         "oysho.com"
       ],
-      "wiki_en": "Oysho"
+      "wiki_en": "Oysho",
+      "candidate_handles": [
+        "oysho",
+        "oyshoegypt",
+        "oysho.eg"
+      ]
     },
     {
       "id": "lefties",
@@ -2184,7 +3204,12 @@
       "domains": [
         "lefties.com"
       ],
-      "wiki_en": "Lefties"
+      "wiki_en": "Lefties",
+      "candidate_handles": [
+        "lefties",
+        "leftiesegypt",
+        "lefties.eg"
+      ]
     },
     {
       "id": "american_eagle",
@@ -2226,7 +3251,12 @@
       "domains": [
         "marksandspencer.com"
       ],
-      "wiki_en": "Marks & Spencer"
+      "wiki_en": "Marks & Spencer",
+      "candidate_handles": [
+        "marksandspencer",
+        "marksandspenceregypt",
+        "marksandspencer.eg"
+      ]
     },
     {
       "id": "centrepoint",
@@ -2236,7 +3266,12 @@
       "domains": [
         "centrepointstores.com"
       ],
-      "wiki_en": "Centrepoint (retailer)"
+      "wiki_en": "Centrepoint (retailer)",
+      "candidate_handles": [
+        "centrepointstores",
+        "centrepointstoresegypt",
+        "centrepointstores.eg"
+      ]
     },
     {
       "id": "splash",
@@ -2246,7 +3281,12 @@
       "domains": [
         "splashfashions.com"
       ],
-      "wiki_en": "Splash (fashion)"
+      "wiki_en": "Splash (fashion)",
+      "candidate_handles": [
+        "splashfashions",
+        "splashfashionsegypt",
+        "splashfashions.eg"
+      ]
     },
     {
       "id": "babyshop",
@@ -2256,7 +3296,12 @@
       "domains": [
         "babyshopstores.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "babyshopstores",
+        "babyshopstoresegypt",
+        "babyshopstores.eg"
+      ]
     },
     {
       "id": "mothercare",
@@ -2266,7 +3311,12 @@
       "domains": [
         "mothercare.com"
       ],
-      "wiki_en": "Mothercare"
+      "wiki_en": "Mothercare",
+      "candidate_handles": [
+        "mothercare",
+        "mothercareegypt",
+        "mothercare.eg"
+      ]
     },
     {
       "id": "carters",
@@ -2276,7 +3326,12 @@
       "domains": [
         "carters.com"
       ],
-      "wiki_en": "Carter's"
+      "wiki_en": "Carter's",
+      "candidate_handles": [
+        "carters",
+        "cartersegypt",
+        "carters.eg"
+      ]
     },
     {
       "id": "koton",
@@ -2286,7 +3341,12 @@
       "domains": [
         "koton.com"
       ],
-      "wiki_en": "Koton"
+      "wiki_en": "Koton",
+      "candidate_handles": [
+        "koton",
+        "kotonegypt",
+        "koton.eg"
+      ]
     },
     {
       "id": "mavi",
@@ -2296,7 +3356,12 @@
       "domains": [
         "mavi.com"
       ],
-      "wiki_en": "Mavi Jeans"
+      "wiki_en": "Mavi Jeans",
+      "candidate_handles": [
+        "mavi",
+        "maviegypt",
+        "mavi.eg"
+      ]
     },
     {
       "id": "colins",
@@ -2306,7 +3371,12 @@
       "domains": [
         "colins.com"
       ],
-      "wiki_en": "Colin's"
+      "wiki_en": "Colin's",
+      "candidate_handles": [
+        "colins",
+        "colinsegypt",
+        "colins.eg"
+      ]
     },
     {
       "id": "us_polo_assn",
@@ -2317,7 +3387,12 @@
         "uspoloassn.com",
         "uspoloassn.eg"
       ],
-      "wiki_en": "U.S. Polo Assn."
+      "wiki_en": "U.S. Polo Assn.",
+      "candidate_handles": [
+        "uspoloassn",
+        "uspoloassnegypt",
+        "uspoloassn.eg"
+      ]
     },
     {
       "id": "tommy_hilfiger",
@@ -2327,7 +3402,12 @@
       "domains": [
         "tommy.com"
       ],
-      "wiki_en": "Tommy Hilfiger"
+      "wiki_en": "Tommy Hilfiger",
+      "candidate_handles": [
+        "tommy",
+        "tommyegypt",
+        "tommy.eg"
+      ]
     },
     {
       "id": "calvin_klein",
@@ -2337,7 +3417,12 @@
       "domains": [
         "calvinklein.com"
       ],
-      "wiki_en": "Calvin Klein"
+      "wiki_en": "Calvin Klein",
+      "candidate_handles": [
+        "calvinklein",
+        "calvinkleinegypt",
+        "calvinklein.eg"
+      ]
     },
     {
       "id": "lacoste",
@@ -2348,7 +3433,12 @@
         "lacoste.com",
         "lacoste.com.eg"
       ],
-      "wiki_en": "Lacoste"
+      "wiki_en": "Lacoste",
+      "candidate_handles": [
+        "lacoste",
+        "lacosteegypt",
+        "lacoste.eg"
+      ]
     },
     {
       "id": "guess",
@@ -2358,7 +3448,12 @@
       "domains": [
         "guess.com"
       ],
-      "wiki_en": "Guess (clothing)"
+      "wiki_en": "Guess (clothing)",
+      "candidate_handles": [
+        "guess",
+        "guessegypt",
+        "guess.eg"
+      ]
     },
     {
       "id": "diesel",
@@ -2368,7 +3463,12 @@
       "domains": [
         "diesel.com"
       ],
-      "wiki_en": "Diesel (brand)"
+      "wiki_en": "Diesel (brand)",
+      "candidate_handles": [
+        "diesel",
+        "dieselegypt",
+        "diesel.eg"
+      ]
     },
     {
       "id": "levis",
@@ -2378,7 +3478,12 @@
       "domains": [
         "levi.com"
       ],
-      "wiki_en": "Levi Strauss & Co."
+      "wiki_en": "Levi Strauss & Co.",
+      "candidate_handles": [
+        "levi",
+        "leviegypt",
+        "levi.eg"
+      ]
     },
     {
       "id": "timberland",
@@ -2388,7 +3493,12 @@
       "domains": [
         "timberland.com"
       ],
-      "wiki_en": "Timberland (company)"
+      "wiki_en": "Timberland (company)",
+      "candidate_handles": [
+        "timberland",
+        "timberlandegypt",
+        "timberland.eg"
+      ]
     },
     {
       "id": "kiabi",
@@ -2398,7 +3508,12 @@
       "domains": [
         "kiabi.com"
       ],
-      "wiki_en": "Kiabi"
+      "wiki_en": "Kiabi",
+      "candidate_handles": [
+        "kiabi",
+        "kiabiegypt",
+        "kiabi.eg"
+      ]
     },
     {
       "id": "terranova",
@@ -2408,7 +3523,12 @@
       "domains": [
         "terranovastyle.com"
       ],
-      "wiki_en": "Teddy (company)"
+      "wiki_en": "Teddy (company)",
+      "candidate_handles": [
+        "terranovastyle",
+        "terranovastyleegypt",
+        "terranovastyle.eg"
+      ]
     },
     {
       "id": "calliope",
@@ -2418,7 +3538,12 @@
       "domains": [
         "calliope.style"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "calliope",
+        "calliopeegypt",
+        "calliope.eg"
+      ]
     },
     {
       "id": "victorias_secret",
@@ -2428,7 +3553,12 @@
       "domains": [
         "victoriassecret.com"
       ],
-      "wiki_en": "Victoria's Secret"
+      "wiki_en": "Victoria's Secret",
+      "candidate_handles": [
+        "victoriassecret",
+        "victoriassecretegypt",
+        "victoriassecret.eg"
+      ]
     },
     {
       "id": "la_senza",
@@ -2438,7 +3568,12 @@
       "domains": [
         "lasenza.com"
       ],
-      "wiki_en": "La Senza"
+      "wiki_en": "La Senza",
+      "candidate_handles": [
+        "lasenza",
+        "lasenzaegypt",
+        "lasenza.eg"
+      ]
     },
     {
       "id": "women_secret",
@@ -2448,7 +3583,12 @@
       "domains": [
         "womensecret.com"
       ],
-      "wiki_en": "Women'secret"
+      "wiki_en": "Women'secret",
+      "candidate_handles": [
+        "omensecret",
+        "omensecretegypt",
+        "omensecret.eg"
+      ]
     },
     {
       "id": "calzedonia",
@@ -2458,7 +3598,12 @@
       "domains": [
         "calzedonia.com"
       ],
-      "wiki_en": "Calzedonia"
+      "wiki_en": "Calzedonia",
+      "candidate_handles": [
+        "calzedonia",
+        "calzedoniaegypt",
+        "calzedonia.eg"
+      ]
     },
     {
       "id": "intimissimi",
@@ -2468,7 +3613,12 @@
       "domains": [
         "intimissimi.com"
       ],
-      "wiki_en": "Intimissimi"
+      "wiki_en": "Intimissimi",
+      "candidate_handles": [
+        "intimissimi",
+        "intimissimiegypt",
+        "intimissimi.eg"
+      ]
     },
     {
       "id": "aldo",
@@ -2478,7 +3628,12 @@
       "domains": [
         "aldoshoes.com"
       ],
-      "wiki_en": "Aldo Group"
+      "wiki_en": "Aldo Group",
+      "candidate_handles": [
+        "aldoshoes",
+        "aldoshoesegypt",
+        "aldoshoes.eg"
+      ]
     },
     {
       "id": "charles_and_keith",
@@ -2488,7 +3643,12 @@
       "domains": [
         "charleskeith.com"
       ],
-      "wiki_en": "Charles & Keith"
+      "wiki_en": "Charles & Keith",
+      "candidate_handles": [
+        "charleskeith",
+        "charleskeithegypt",
+        "charleskeith.eg"
+      ]
     },
     {
       "id": "steve_madden",
@@ -2498,7 +3658,12 @@
       "domains": [
         "stevemadden.com"
       ],
-      "wiki_en": "Steve Madden"
+      "wiki_en": "Steve Madden",
+      "candidate_handles": [
+        "stevemadden",
+        "stevemaddenegypt",
+        "stevemadden.eg"
+      ]
     },
     {
       "id": "clarks",
@@ -2508,7 +3673,12 @@
       "domains": [
         "clarks.com"
       ],
-      "wiki_en": "C. & J. Clark"
+      "wiki_en": "C. & J. Clark",
+      "candidate_handles": [
+        "clarks",
+        "clarksegypt",
+        "clarks.eg"
+      ]
     },
     {
       "id": "shoexpress",
@@ -2518,7 +3688,12 @@
       "domains": [
         "shoexpressme.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "shoexpressme",
+        "shoexpressmeegypt",
+        "shoexpressme.eg"
+      ]
     },
     {
       "id": "deichmann",
@@ -2528,7 +3703,12 @@
       "domains": [
         "deichmann.com"
       ],
-      "wiki_en": "Deichmann SE"
+      "wiki_en": "Deichmann SE",
+      "candidate_handles": [
+        "deichmann",
+        "deichmannegypt",
+        "deichmann.eg"
+      ]
     },
     {
       "id": "call_it_spring",
@@ -2538,7 +3718,12 @@
       "domains": [
         "callitspring.com"
       ],
-      "wiki_en": "Call It Spring"
+      "wiki_en": "Call It Spring",
+      "candidate_handles": [
+        "callitspring",
+        "callitspringegypt",
+        "callitspring.eg"
+      ]
     },
     {
       "id": "nine_west",
@@ -2548,7 +3733,12 @@
       "domains": [
         "ninewest.com"
       ],
-      "wiki_en": "Nine West"
+      "wiki_en": "Nine West",
+      "candidate_handles": [
+        "ninewest",
+        "ninewestegypt",
+        "ninewest.eg"
+      ]
     },
     {
       "id": "crocs",
@@ -2558,7 +3748,12 @@
       "domains": [
         "crocs.com"
       ],
-      "wiki_en": "Crocs"
+      "wiki_en": "Crocs",
+      "candidate_handles": [
+        "crocs",
+        "crocsegypt",
+        "crocs.eg"
+      ]
     },
     {
       "id": "ecco",
@@ -2568,7 +3763,12 @@
       "domains": [
         "ecco.com"
       ],
-      "wiki_en": "ECCO"
+      "wiki_en": "ECCO",
+      "candidate_handles": [
+        "ecco",
+        "eccoegypt",
+        "ecco.eg"
+      ]
     },
     {
       "id": "birkenstock",
@@ -2578,7 +3778,12 @@
       "domains": [
         "birkenstock.com"
       ],
-      "wiki_en": "Birkenstock"
+      "wiki_en": "Birkenstock",
+      "candidate_handles": [
+        "birkenstock",
+        "birkenstockegypt",
+        "birkenstock.eg"
+      ]
     },
     {
       "id": "claires",
@@ -2588,7 +3793,12 @@
       "domains": [
         "claires.com"
       ],
-      "wiki_en": "Claire's"
+      "wiki_en": "Claire's",
+      "candidate_handles": [
+        "claires",
+        "clairesegypt",
+        "claires.eg"
+      ]
     },
     {
       "id": "accessorize",
@@ -2598,7 +3808,12 @@
       "domains": [
         "accessorize.com"
       ],
-      "wiki_en": "Monsoon Accessorize"
+      "wiki_en": "Monsoon Accessorize",
+      "candidate_handles": [
+        "accessorize",
+        "accessorizeegypt",
+        "accessorize.eg"
+      ]
     },
     {
       "id": "samsonite",
@@ -2608,7 +3823,12 @@
       "domains": [
         "samsonite.com"
       ],
-      "wiki_en": "Samsonite"
+      "wiki_en": "Samsonite",
+      "candidate_handles": [
+        "samsonite",
+        "samsoniteegypt",
+        "samsonite.eg"
+      ]
     },
     {
       "id": "kipling",
@@ -2618,7 +3838,12 @@
       "domains": [
         "kipling.com"
       ],
-      "wiki_en": "Kipling (brand)"
+      "wiki_en": "Kipling (brand)",
+      "candidate_handles": [
+        "kipling",
+        "kiplingegypt",
+        "kipling.eg"
+      ]
     },
     {
       "id": "miniso",
@@ -2629,7 +3854,12 @@
         "miniso.com",
         "miniso.eg"
       ],
-      "wiki_en": "Miniso"
+      "wiki_en": "Miniso",
+      "candidate_handles": [
+        "miniso",
+        "minisoegypt",
+        "miniso.eg"
+      ]
     },
     {
       "id": "mumuso",
@@ -2639,7 +3869,12 @@
       "domains": [
         "mumuso.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "mumuso",
+        "mumusoegypt",
+        "mumuso.eg"
+      ]
     },
     {
       "id": "puma",
@@ -2649,7 +3884,12 @@
       "domains": [
         "puma.com"
       ],
-      "wiki_en": "Puma (brand)"
+      "wiki_en": "Puma (brand)",
+      "candidate_handles": [
+        "puma",
+        "pumaegypt",
+        "puma.eg"
+      ]
     },
     {
       "id": "reebok",
@@ -2659,7 +3899,12 @@
       "domains": [
         "reebok.com"
       ],
-      "wiki_en": "Reebok"
+      "wiki_en": "Reebok",
+      "candidate_handles": [
+        "reebok",
+        "reebokegypt",
+        "reebok.eg"
+      ]
     },
     {
       "id": "under_armour",
@@ -2669,7 +3914,12 @@
       "domains": [
         "underarmour.com"
       ],
-      "wiki_en": "Under Armour"
+      "wiki_en": "Under Armour",
+      "candidate_handles": [
+        "underarmour",
+        "underarmouregypt",
+        "underarmour.eg"
+      ]
     },
     {
       "id": "skechers",
@@ -2679,7 +3929,12 @@
       "domains": [
         "skechers.com"
       ],
-      "wiki_en": "Skechers"
+      "wiki_en": "Skechers",
+      "candidate_handles": [
+        "skechers",
+        "skechersegypt",
+        "skechers.eg"
+      ]
     },
     {
       "id": "new_balance",
@@ -2689,7 +3944,12 @@
       "domains": [
         "newbalance.com"
       ],
-      "wiki_en": "New Balance"
+      "wiki_en": "New Balance",
+      "candidate_handles": [
+        "newbalance",
+        "newbalanceegypt",
+        "newbalance.eg"
+      ]
     },
     {
       "id": "asics",
@@ -2699,7 +3959,12 @@
       "domains": [
         "asics.com"
       ],
-      "wiki_en": "Asics"
+      "wiki_en": "Asics",
+      "candidate_handles": [
+        "asics",
+        "asicsegypt",
+        "asics.eg"
+      ]
     },
     {
       "id": "vans",
@@ -2709,7 +3974,12 @@
       "domains": [
         "vans.com"
       ],
-      "wiki_en": "Vans"
+      "wiki_en": "Vans",
+      "candidate_handles": [
+        "vans",
+        "vansegypt",
+        "vans.eg"
+      ]
     },
     {
       "id": "converse",
@@ -2719,7 +3989,12 @@
       "domains": [
         "converse.com"
       ],
-      "wiki_en": "Converse (shoe company)"
+      "wiki_en": "Converse (shoe company)",
+      "candidate_handles": [
+        "converse",
+        "converseegypt",
+        "converse.eg"
+      ]
     },
     {
       "id": "foot_locker",
@@ -2729,7 +4004,12 @@
       "domains": [
         "footlocker.com"
       ],
-      "wiki_en": "Foot Locker"
+      "wiki_en": "Foot Locker",
+      "candidate_handles": [
+        "footlocker",
+        "footlockeregypt",
+        "footlocker.eg"
+      ]
     },
     {
       "id": "sun_and_sand_sports",
@@ -2739,7 +4019,12 @@
       "domains": [
         "sssports.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "sssports",
+        "sssportsegypt",
+        "sssports.eg"
+      ]
     },
     {
       "id": "intersport",
@@ -2750,7 +4035,12 @@
         "intersport.com",
         "intersport.com.eg"
       ],
-      "wiki_en": "Intersport"
+      "wiki_en": "Intersport",
+      "candidate_handles": [
+        "intersport",
+        "intersportegypt",
+        "intersport.eg"
+      ]
     },
     {
       "id": "columbia",
@@ -2760,7 +4050,12 @@
       "domains": [
         "columbia.com"
       ],
-      "wiki_en": "Columbia Sportswear"
+      "wiki_en": "Columbia Sportswear",
+      "candidate_handles": [
+        "columbia",
+        "columbiaegypt",
+        "columbia.eg"
+      ]
     },
     {
       "id": "activ",
@@ -2770,7 +4065,12 @@
       "domains": [
         "activ.eg"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "activ",
+        "activegypt",
+        "activ.eg"
+      ]
     },
     {
       "id": "sutra",
@@ -2780,7 +4080,12 @@
       "domains": [
         "sutrastores.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "sutrastores",
+        "sutrastoresegypt",
+        "sutrastores.eg"
+      ]
     },
     {
       "id": "andora",
@@ -2790,7 +4095,12 @@
       "domains": [
         "andorastore.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "andorastore",
+        "andorastoreegypt",
+        "andorastore.eg"
+      ]
     },
     {
       "id": "carina",
@@ -2800,7 +4110,12 @@
       "domains": [
         "carinawear.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "carinawear",
+        "carinawearegypt",
+        "carinawear.eg"
+      ]
     },
     {
       "id": "daly_dress",
@@ -2810,7 +4125,12 @@
       "domains": [
         "dalydress.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "dalydress",
+        "dalydressegypt",
+        "dalydress.eg"
+      ]
     },
     {
       "id": "tie_house",
@@ -2820,7 +4140,12 @@
       "domains": [
         "tiehouse.com.eg"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "tiehouse",
+        "tiehouseegypt",
+        "tiehouse.eg"
+      ]
     },
     {
       "id": "cottonil",
@@ -2831,7 +4156,12 @@
         "cottonil.com",
         "cottonilegypt.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "cottonil",
+        "cottonilegypt",
+        "cottonil.eg"
+      ]
     },
     {
       "id": "dice",
@@ -2841,7 +4171,12 @@
       "domains": [
         "dice.eg"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "dice",
+        "diceegypt",
+        "dice.eg"
+      ]
     },
     {
       "id": "shein",
@@ -2851,7 +4186,12 @@
       "domains": [
         "shein.com"
       ],
-      "wiki_en": "Shein"
+      "wiki_en": "Shein",
+      "candidate_handles": [
+        "shein",
+        "sheinegypt",
+        "shein.eg"
+      ]
     },
     {
       "id": "diwan",
@@ -2861,7 +4201,12 @@
       "domains": [
         "diwanegypt.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "diwanegypt",
+        "diwanegyptegypt",
+        "diwanegypt.eg"
+      ]
     },
     {
       "id": "alef_bookstore",
@@ -2871,7 +4216,12 @@
       "domains": [
         "alefbookstores.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "alefbookstores",
+        "alefbookstoresegypt",
+        "alefbookstores.eg"
+      ]
     },
     {
       "id": "shorouk_bookstore",
@@ -2881,7 +4231,12 @@
       "domains": [
         "shoroukbookstores.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "shoroukbookstores",
+        "shoroukbookstoresegypt",
+        "shoroukbookstores.eg"
+      ]
     },
     {
       "id": "bakier",
@@ -2891,7 +4246,12 @@
       "domains": [
         "bakierstationery.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "bakierstationery",
+        "bakierstationeryegypt",
+        "bakierstationery.eg"
+      ]
     },
     {
       "id": "bath_and_body_works",
@@ -2902,7 +4262,12 @@
         "bathandbodyworks.com",
         "bathandbodyworks.com.eg"
       ],
-      "wiki_en": "Bath & Body Works"
+      "wiki_en": "Bath & Body Works",
+      "candidate_handles": [
+        "bathandbodyworks",
+        "bathandbodyworksegypt",
+        "bathandbodyworks.eg"
+      ]
     },
     {
       "id": "the_body_shop",
@@ -2912,7 +4277,12 @@
       "domains": [
         "thebodyshop.com"
       ],
-      "wiki_en": "The Body Shop"
+      "wiki_en": "The Body Shop",
+      "candidate_handles": [
+        "thebodyshop",
+        "thebodyshopegypt",
+        "thebodyshop.eg"
+      ]
     },
     {
       "id": "mac_cosmetics",
@@ -2922,7 +4292,12 @@
       "domains": [
         "maccosmetics.com"
       ],
-      "wiki_en": "MAC Cosmetics"
+      "wiki_en": "MAC Cosmetics",
+      "candidate_handles": [
+        "maccosmetics",
+        "maccosmeticsegypt",
+        "maccosmetics.eg"
+      ]
     },
     {
       "id": "kiko_milano",
@@ -2932,7 +4307,12 @@
       "domains": [
         "kikocosmetics.com"
       ],
-      "wiki_en": "Kiko Milano"
+      "wiki_en": "Kiko Milano",
+      "candidate_handles": [
+        "kikocosmetics",
+        "kikocosmeticsegypt",
+        "kikocosmetics.eg"
+      ]
     },
     {
       "id": "mazaya",
@@ -2942,7 +4322,12 @@
       "domains": [
         "mazayastores.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "mazayastores",
+        "mazayastoresegypt",
+        "mazayastores.eg"
+      ]
     },
     {
       "id": "faces",
@@ -2953,7 +4338,12 @@
         "faces.eg",
         "faces.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "faces",
+        "facesegypt",
+        "faces.eg"
+      ]
     },
     {
       "id": "fortune_stores",
@@ -2963,7 +4353,12 @@
       "domains": [
         "fortunestores.com.eg"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "fortunestores",
+        "fortunestoresegypt",
+        "fortunestores.eg"
+      ]
     },
     {
       "id": "inglot",
@@ -2973,7 +4368,12 @@
       "domains": [
         "inglotcosmetics.com"
       ],
-      "wiki_en": "Inglot Cosmetics"
+      "wiki_en": "Inglot Cosmetics",
+      "candidate_handles": [
+        "inglotcosmetics",
+        "inglotcosmeticsegypt",
+        "inglotcosmetics.eg"
+      ]
     },
     {
       "id": "flormar",
@@ -2983,7 +4383,12 @@
       "domains": [
         "flormar.com"
       ],
-      "wiki_en": "Flormar"
+      "wiki_en": "Flormar",
+      "candidate_handles": [
+        "flormar",
+        "flormaregypt",
+        "flormar.eg"
+      ]
     },
     {
       "id": "nyx",
@@ -2993,7 +4398,12 @@
       "domains": [
         "nyxcosmetics.com"
       ],
-      "wiki_en": "NYX Professional Makeup"
+      "wiki_en": "NYX Professional Makeup",
+      "candidate_handles": [
+        "nyxcosmetics",
+        "nyxcosmeticsegypt",
+        "nyxcosmetics.eg"
+      ]
     },
     {
       "id": "loccitane",
@@ -3004,7 +4414,12 @@
         "loccitane.com",
         "eg.loccitane.com"
       ],
-      "wiki_en": "L'Occitane en Provence"
+      "wiki_en": "L'Occitane en Provence",
+      "candidate_handles": [
+        "loccitane",
+        "loccitaneegypt",
+        "loccitane.eg"
+      ]
     },
     {
       "id": "rituals",
@@ -3014,7 +4429,12 @@
       "domains": [
         "rituals.com"
       ],
-      "wiki_en": "Rituals Cosmetics"
+      "wiki_en": "Rituals Cosmetics",
+      "candidate_handles": [
+        "rituals",
+        "ritualsegypt",
+        "rituals.eg"
+      ]
     },
     {
       "id": "yves_rocher",
@@ -3025,7 +4445,12 @@
         "yves-rocher.com",
         "yvesrocher.com.eg"
       ],
-      "wiki_en": "Yves Rocher (company)"
+      "wiki_en": "Yves Rocher (company)",
+      "candidate_handles": [
+        "yves-rocher",
+        "yves-rocheregypt",
+        "yves-rocher.eg"
+      ]
     },
     {
       "id": "jo_malone",
@@ -3035,7 +4460,12 @@
       "domains": [
         "jomalone.com"
       ],
-      "wiki_en": "Jo Malone London"
+      "wiki_en": "Jo Malone London",
+      "candidate_handles": [
+        "jomalone",
+        "jomaloneegypt",
+        "jomalone.eg"
+      ]
     },
     {
       "id": "source_beauty",
@@ -3045,7 +4475,12 @@
       "domains": [
         "sourcebeauty.me"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "sourcebeauty",
+        "sourcebeautyegypt",
+        "sourcebeauty.eg"
+      ]
     },
     {
       "id": "arabian_oud",
@@ -3055,7 +4490,12 @@
       "domains": [
         "arabianoud.com"
       ],
-      "wiki_en": "Arabian Oud"
+      "wiki_en": "Arabian Oud",
+      "candidate_handles": [
+        "arabianoud",
+        "arabianoudegypt",
+        "arabianoud.eg"
+      ]
     },
     {
       "id": "abdul_samad_al_qurashi",
@@ -3065,7 +4505,12 @@
       "domains": [
         "asqgrp.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "asqgrp",
+        "asqgrpegypt",
+        "asqgrp.eg"
+      ]
     },
     {
       "id": "ibrahim_al_qurashi",
@@ -3075,7 +4520,12 @@
       "domains": [
         "ibrahimalqurashi.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "ibrahimalqurashi",
+        "ibrahimalqurashiegypt",
+        "ibrahimalqurashi.eg"
+      ]
     },
     {
       "id": "ma_el_zahab",
@@ -3085,7 +4535,12 @@
       "domains": [
         "maelzahab.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "maelzahab",
+        "maelzahabegypt",
+        "maelzahab.eg"
+      ]
     },
     {
       "id": "magrabi",
@@ -3095,7 +4550,12 @@
       "domains": [
         "magrabi.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "magrabi",
+        "magrabiegypt",
+        "magrabi.eg"
+      ]
     },
     {
       "id": "baraka_optics",
@@ -3105,7 +4565,12 @@
       "domains": [
         "barakaoptics.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "barakaoptics",
+        "barakaopticsegypt",
+        "barakaoptics.eg"
+      ]
     },
     {
       "id": "jolly_optics",
@@ -3115,7 +4580,12 @@
       "domains": [
         "jollyoptics.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "jollyoptics",
+        "jollyopticsegypt",
+        "jollyoptics.eg"
+      ]
     },
     {
       "id": "pandora",
@@ -3125,7 +4595,12 @@
       "domains": [
         "pandora.net"
       ],
-      "wiki_en": "Pandora (jewelry)"
+      "wiki_en": "Pandora (jewelry)",
+      "candidate_handles": [
+        "pandora",
+        "pandoraegypt",
+        "pandora.eg"
+      ]
     },
     {
       "id": "swarovski",
@@ -3135,7 +4610,12 @@
       "domains": [
         "swarovski.com"
       ],
-      "wiki_en": "Swarovski"
+      "wiki_en": "Swarovski",
+      "candidate_handles": [
+        "swarovski",
+        "swarovskiegypt",
+        "swarovski.eg"
+      ]
     },
     {
       "id": "lazurde",
@@ -3145,7 +4625,12 @@
       "domains": [
         "lazurde.com"
       ],
-      "wiki_en": "L'azurde"
+      "wiki_en": "L'azurde",
+      "candidate_handles": [
+        "lazurde",
+        "lazurdeegypt",
+        "lazurde.eg"
+      ]
     },
     {
       "id": "miss_l",
@@ -3155,7 +4640,12 @@
       "domains": [
         "lazurde.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "lazurde",
+        "lazurdeegypt",
+        "lazurde.eg"
+      ]
     },
     {
       "id": "damas",
@@ -3165,7 +4655,12 @@
       "domains": [
         "damasjewellery.com"
       ],
-      "wiki_en": "Damas Jewellery"
+      "wiki_en": "Damas Jewellery",
+      "candidate_handles": [
+        "damasjewellery",
+        "damasjewelleryegypt",
+        "damasjewellery.eg"
+      ]
     },
     {
       "id": "btc_gold",
@@ -3175,7 +4670,12 @@
       "domains": [
         "btcegyptgold.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "btcegyptgold",
+        "btcegyptgoldegypt",
+        "btcegyptgold.eg"
+      ]
     },
     {
       "id": "iram_jewelry",
@@ -3185,7 +4685,12 @@
       "domains": [
         "iramjewelry.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "iramjewelry",
+        "iramjewelryegypt",
+        "iramjewelry.eg"
+      ]
     },
     {
       "id": "swatch",
@@ -3195,7 +4700,12 @@
       "domains": [
         "swatch.com"
       ],
-      "wiki_en": "Swatch"
+      "wiki_en": "Swatch",
+      "candidate_handles": [
+        "swatch",
+        "swatchegypt",
+        "swatch.eg"
+      ]
     },
     {
       "id": "casio",
@@ -3206,7 +4716,12 @@
         "casio.com",
         "gshock.casio.com"
       ],
-      "wiki_en": "Casio"
+      "wiki_en": "Casio",
+      "candidate_handles": [
+        "casio",
+        "casioegypt",
+        "casio.eg"
+      ]
     },
     {
       "id": "azzam_watches",
@@ -3216,7 +4731,12 @@
       "domains": [
         "azzamwatches.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "azzamwatches",
+        "azzamwatchesegypt",
+        "azzamwatches.eg"
+      ]
     },
     {
       "id": "zara_home",
@@ -3226,7 +4746,12 @@
       "domains": [
         "zarahome.com"
       ],
-      "wiki_en": "Zara Home"
+      "wiki_en": "Zara Home",
+      "candidate_handles": [
+        "zarahome",
+        "zarahomeegypt",
+        "zarahome.eg"
+      ]
     },
     {
       "id": "home_box",
@@ -3236,7 +4761,12 @@
       "domains": [
         "homeboxstores.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "homeboxstores",
+        "homeboxstoresegypt",
+        "homeboxstores.eg"
+      ]
     },
     {
       "id": "jysk",
@@ -3247,7 +4777,12 @@
         "jysk.com",
         "jysk.com.eg"
       ],
-      "wiki_en": "Jysk"
+      "wiki_en": "Jysk",
+      "candidate_handles": [
+        "jysk",
+        "jyskegypt",
+        "jysk.eg"
+      ]
     },
     {
       "id": "ariika",
@@ -3257,7 +4792,12 @@
       "domains": [
         "ariika.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "ariika",
+        "ariikaegypt",
+        "ariika.eg"
+      ]
     },
     {
       "id": "hub_furniture",
@@ -3267,7 +4807,12 @@
       "domains": [
         "hubfurniture.com.eg"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "hubfurniture",
+        "hubfurnitureegypt",
+        "hubfurniture.eg"
+      ]
     },
     {
       "id": "in_and_out_furniture",
@@ -3277,7 +4822,12 @@
       "domains": [
         "inandoutfurniture.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "inandoutfurniture",
+        "inandoutfurnitureegypt",
+        "inandoutfurniture.eg"
+      ]
     },
     {
       "id": "oriental_weavers",
@@ -3287,7 +4837,12 @@
       "domains": [
         "orientalweavers.com"
       ],
-      "wiki_en": "Oriental Weavers"
+      "wiki_en": "Oriental Weavers",
+      "candidate_handles": [
+        "orientalweavers",
+        "orientalweaversegypt",
+        "orientalweavers.eg"
+      ]
     },
     {
       "id": "shata_home",
@@ -3297,7 +4852,12 @@
       "domains": [
         "shata.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "shata",
+        "shataegypt",
+        "shata.eg"
+      ]
     },
     {
       "id": "samsung",
@@ -3307,7 +4867,12 @@
       "domains": [
         "samsung.com"
       ],
-      "wiki_en": "Samsung"
+      "wiki_en": "Samsung",
+      "candidate_handles": [
+        "samsung",
+        "samsungegypt",
+        "samsung.eg"
+      ]
     },
     {
       "id": "xiaomi",
@@ -3327,7 +4892,12 @@
       "domains": [
         "huawei.com"
       ],
-      "wiki_en": "Huawei"
+      "wiki_en": "Huawei",
+      "candidate_handles": [
+        "huawei",
+        "huaweiegypt",
+        "huawei.eg"
+      ]
     },
     {
       "id": "oppo",
@@ -3337,7 +4907,12 @@
       "domains": [
         "oppo.com"
       ],
-      "wiki_en": "Oppo"
+      "wiki_en": "Oppo",
+      "candidate_handles": [
+        "oppo",
+        "oppoegypt",
+        "oppo.eg"
+      ]
     },
     {
       "id": "dream_2000",
@@ -3347,7 +4922,12 @@
       "domains": [
         "dream2000.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "dream2000",
+        "dream2000egypt",
+        "dream2000.eg"
+      ]
     },
     {
       "id": "radioshack",
@@ -3358,7 +4938,12 @@
         "radioshack.com.eg",
         "radioshack.com"
       ],
-      "wiki_en": "RadioShack"
+      "wiki_en": "RadioShack",
+      "candidate_handles": [
+        "radioshack",
+        "radioshackegypt",
+        "radioshack.eg"
+      ]
     },
     {
       "id": "mobile_shop",
@@ -3368,7 +4953,12 @@
       "domains": [
         "mobileshop.com.eg"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "mobileshop",
+        "mobileshopegypt",
+        "mobileshop.eg"
+      ]
     },
     {
       "id": "sigma_computer",
@@ -3378,7 +4968,12 @@
       "domains": [
         "sigma-computer.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "sigma-computer",
+        "sigma-computeregypt",
+        "sigma-computer.eg"
+      ]
     },
     {
       "id": "fresh_appliances",
@@ -3388,7 +4983,12 @@
       "domains": [
         "fresh.com.eg"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "fresh",
+        "freshegypt",
+        "fresh.eg"
+      ]
     },
     {
       "id": "vox_cinemas",
@@ -3409,7 +5009,12 @@
       "domains": [
         "rnscinemas.net"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "rnscinemas",
+        "rnscinemasegypt",
+        "rnscinemas.eg"
+      ]
     },
     {
       "id": "point_90_cinema",
@@ -3419,7 +5024,12 @@
       "domains": [
         "point90cinemas.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "point90cinemas",
+        "point90cinemasegypt",
+        "point90cinemas.eg"
+      ]
     },
     {
       "id": "galaxy_cinema",
@@ -3429,7 +5039,12 @@
       "domains": [
         "galaxycinemas.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "galaxycinemas",
+        "galaxycinemasegypt",
+        "galaxycinemas.eg"
+      ]
     },
     {
       "id": "magic_planet",
@@ -3439,7 +5054,12 @@
       "domains": [
         "magicplanetmena.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "magicplanetmena",
+        "magicplanetmenaegypt",
+        "magicplanetmena.eg"
+      ]
     },
     {
       "id": "kidzania",
@@ -3450,7 +5070,12 @@
         "cairo.kidzania.com",
         "kidzania.com"
       ],
-      "wiki_en": "KidZania"
+      "wiki_en": "KidZania",
+      "candidate_handles": [
+        "cairo",
+        "cairoegypt",
+        "cairo.eg"
+      ]
     },
     {
       "id": "bounce",
@@ -3461,7 +5086,12 @@
         "bounceinc.com.eg",
         "bounceinc.com.au"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "bounceinc",
+        "bounceincegypt",
+        "bounceinc.eg"
+      ]
     },
     {
       "id": "billy_beez",
@@ -3471,7 +5101,12 @@
       "domains": [
         "billybeezus.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "billybeezus",
+        "billybeezusegypt",
+        "billybeezus.eg"
+      ]
     },
     {
       "id": "gravity_code",
@@ -3481,7 +5116,12 @@
       "domains": [
         "gravitycode.com.eg"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "gravitycode",
+        "gravitycodeegypt",
+        "gravitycode.eg"
+      ]
     },
     {
       "id": "hamleys",
@@ -3491,7 +5131,12 @@
       "domains": [
         "hamleys.com"
       ],
-      "wiki_en": "Hamleys"
+      "wiki_en": "Hamleys",
+      "candidate_handles": [
+        "hamleys",
+        "hamleysegypt",
+        "hamleys.eg"
+      ]
     },
     {
       "id": "golds_gym",
@@ -3502,7 +5147,12 @@
         "goldsgym.com",
         "goldsgymegypt.com"
       ],
-      "wiki_en": "Gold's Gym"
+      "wiki_en": "Gold's Gym",
+      "candidate_handles": [
+        "goldsgym",
+        "goldsgymegypt",
+        "goldsgym.eg"
+      ]
     },
     {
       "id": "la7_gym",
@@ -3512,7 +5162,12 @@
       "domains": [
         "la7gym.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "la7gym",
+        "la7gymegypt",
+        "la7gym.eg"
+      ]
     },
     {
       "id": "smart_gym",
@@ -3522,7 +5177,12 @@
       "domains": [
         "smartgymegypt.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "smartgymegypt",
+        "smartgymegyptegypt",
+        "smartgymegypt.eg"
+      ]
     },
     {
       "id": "ignite_egypt",
@@ -3532,7 +5192,12 @@
       "domains": [
         "igniteegypt.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "igniteegypt",
+        "igniteegyptegypt",
+        "igniteegypt.eg"
+      ]
     },
     {
       "id": "power_house_gym",
@@ -3542,7 +5207,12 @@
       "domains": [
         "powerhousegym.com"
       ],
-      "wiki_en": "Powerhouse Gym"
+      "wiki_en": "Powerhouse Gym",
+      "candidate_handles": [
+        "powerhousegym",
+        "powerhousegymegypt",
+        "powerhousegym.eg"
+      ]
     },
     {
       "id": "curves",
@@ -3552,7 +5222,12 @@
       "domains": [
         "curves.com"
       ],
-      "wiki_en": "Curves International"
+      "wiki_en": "Curves International",
+      "candidate_handles": [
+        "curves",
+        "curvesegypt",
+        "curves.eg"
+      ]
     },
     {
       "id": "wadi_degla",
@@ -3562,7 +5237,12 @@
       "domains": [
         "wadidegla.com"
       ],
-      "wiki_en": "Wadi Degla SC"
+      "wiki_en": "Wadi Degla SC",
+      "candidate_handles": [
+        "adidegla",
+        "adideglaegypt",
+        "adidegla.eg"
+      ]
     },
     {
       "id": "madinaty_club",
@@ -3573,7 +5253,12 @@
         "madinaty.com",
         "talaatmoustafa.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "madinaty",
+        "madinatyegypt",
+        "madinaty.eg"
+      ]
     },
     {
       "id": "rehab_club",
@@ -3584,7 +5269,12 @@
         "alrehabcity.com",
         "talaatmoustafa.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "alrehabcity",
+        "alrehabcityegypt",
+        "alrehabcity.eg"
+      ]
     },
     {
       "id": "subway",
@@ -3594,7 +5284,12 @@
       "domains": [
         "subway.com"
       ],
-      "wiki_en": "Subway (restaurant)"
+      "wiki_en": "Subway (restaurant)",
+      "candidate_handles": [
+        "subway",
+        "subwayegypt",
+        "subway.eg"
+      ]
     },
     {
       "id": "texas_chicken",
@@ -3604,7 +5299,12 @@
       "domains": [
         "texaschicken.com"
       ],
-      "wiki_en": "Church's Texas Chicken"
+      "wiki_en": "Church's Texas Chicken",
+      "candidate_handles": [
+        "texaschicken",
+        "texaschickenegypt",
+        "texaschicken.eg"
+      ]
     },
     {
       "id": "little_caesars",
@@ -3614,7 +5314,12 @@
       "domains": [
         "littlecaesars.com"
       ],
-      "wiki_en": "Little Caesars"
+      "wiki_en": "Little Caesars",
+      "candidate_handles": [
+        "littlecaesars",
+        "littlecaesarsegypt",
+        "littlecaesars.eg"
+      ]
     },
     {
       "id": "sbarro",
@@ -3624,7 +5329,12 @@
       "domains": [
         "sbarro.com"
       ],
-      "wiki_en": "Sbarro"
+      "wiki_en": "Sbarro",
+      "candidate_handles": [
+        "sbarro",
+        "sbarroegypt",
+        "sbarro.eg"
+      ]
     },
     {
       "id": "tgi_fridays",
@@ -3634,7 +5344,12 @@
       "domains": [
         "tgifridays.com"
       ],
-      "wiki_en": "TGI Fridays"
+      "wiki_en": "TGI Fridays",
+      "candidate_handles": [
+        "tgifridays",
+        "tgifridaysegypt",
+        "tgifridays.eg"
+      ]
     },
     {
       "id": "pf_changs",
@@ -3644,7 +5359,12 @@
       "domains": [
         "pfchangs.com"
       ],
-      "wiki_en": "P.F. Chang's"
+      "wiki_en": "P.F. Chang's",
+      "candidate_handles": [
+        "pfchangs",
+        "pfchangsegypt",
+        "pfchangs.eg"
+      ]
     },
     {
       "id": "johnny_rockets",
@@ -3654,7 +5374,12 @@
       "domains": [
         "johnnyrockets.com"
       ],
-      "wiki_en": "Johnny Rockets"
+      "wiki_en": "Johnny Rockets",
+      "candidate_handles": [
+        "johnnyrockets",
+        "johnnyrocketsegypt",
+        "johnnyrockets.eg"
+      ]
     },
     {
       "id": "casper_and_gambinis",
@@ -3664,7 +5389,12 @@
       "domains": [
         "casperandgambinis.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "casperandgambinis",
+        "casperandgambinisegypt",
+        "casperandgambinis.eg"
+      ]
     },
     {
       "id": "vapiano",
@@ -3674,7 +5404,12 @@
       "domains": [
         "vapiano.com"
       ],
-      "wiki_en": "Vapiano"
+      "wiki_en": "Vapiano",
+      "candidate_handles": [
+        "vapiano",
+        "vapianoegypt",
+        "vapiano.eg"
+      ]
     },
     {
       "id": "maison_thomas",
@@ -3684,7 +5419,12 @@
       "domains": [
         "maisonthomas.net"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "maisonthomas",
+        "maisonthomasegypt",
+        "maisonthomas.eg"
+      ]
     },
     {
       "id": "teds",
@@ -3694,7 +5434,12 @@
       "domains": [
         "tedsegypt.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "tedsegypt",
+        "tedsegyptegypt",
+        "tedsegypt.eg"
+      ]
     },
     {
       "id": "lucilles",
@@ -3704,7 +5449,12 @@
       "domains": [
         "lucillesegypt.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "lucillesegypt",
+        "lucillesegyptegypt",
+        "lucillesegypt.eg"
+      ]
     },
     {
       "id": "bosporus",
@@ -3714,7 +5464,12 @@
       "domains": [
         "bosporusegypt.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "bosporusegypt",
+        "bosporusegyptegypt",
+        "bosporusegypt.eg"
+      ]
     },
     {
       "id": "abdel_wahab",
@@ -3725,7 +5480,12 @@
         "abdelwahabrestaurant.com",
         "ghiaholding.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "abdelwahabrestaurant",
+        "abdelwahabrestaurantegypt",
+        "abdelwahabrestaurant.eg"
+      ]
     },
     {
       "id": "tamara_bistro",
@@ -3735,7 +5495,12 @@
       "domains": [
         "tamarabistro.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "tamarabistro",
+        "tamarabistroegypt",
+        "tamarabistro.eg"
+      ]
     },
     {
       "id": "enab_beirut",
@@ -3745,7 +5510,12 @@
       "domains": [
         "enabbeirut.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "enabbeirut",
+        "enabbeirutegypt",
+        "enabbeirut.eg"
+      ]
     },
     {
       "id": "kazoku",
@@ -3755,7 +5525,12 @@
       "domains": [
         "kazokuegypt.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "kazokuegypt",
+        "kazokuegyptegypt",
+        "kazokuegypt.eg"
+      ]
     },
     {
       "id": "sachi",
@@ -3765,7 +5540,12 @@
       "domains": [
         "sachirestaurant.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "sachirestaurant",
+        "sachirestaurantegypt",
+        "sachirestaurant.eg"
+      ]
     },
     {
       "id": "peking",
@@ -3775,7 +5555,12 @@
       "domains": [
         "pekingegypt.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "pekingegypt",
+        "pekingegyptegypt",
+        "pekingegypt.eg"
+      ]
     },
     {
       "id": "desoky_and_soda",
@@ -3785,7 +5570,12 @@
       "domains": [
         "desokyandsoda.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "desokyandsoda",
+        "desokyandsodaegypt",
+        "desokyandsoda.eg"
+      ]
     },
     {
       "id": "abou_el_sid",
@@ -3795,7 +5585,12 @@
       "domains": [
         "abouelsid.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "abouelsid",
+        "abouelsidegypt",
+        "abouelsid.eg"
+      ]
     },
     {
       "id": "arabiata",
@@ -3805,7 +5600,12 @@
       "domains": [
         "arabiataegypt.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "arabiataegypt",
+        "arabiataegyptegypt",
+        "arabiataegypt.eg"
+      ]
     },
     {
       "id": "sayed_hanafy",
@@ -3815,7 +5615,12 @@
       "domains": [
         "sayedhanafy.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "sayedhanafy",
+        "sayedhanafyegypt",
+        "sayedhanafy.eg"
+      ]
     },
     {
       "id": "farhat",
@@ -3825,7 +5630,12 @@
       "domains": [
         "farhatrestaurant.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "farhatrestaurant",
+        "farhatrestaurantegypt",
+        "farhatrestaurant.eg"
+      ]
     },
     {
       "id": "el_qazzaz",
@@ -3835,7 +5645,12 @@
       "domains": [
         "elqazzaz.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "elqazzaz",
+        "elqazzazegypt",
+        "elqazzaz.eg"
+      ]
     },
     {
       "id": "zacks",
@@ -3845,7 +5660,12 @@
       "domains": [
         "zackschicken.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "zackschicken",
+        "zackschickenegypt",
+        "zackschicken.eg"
+      ]
     },
     {
       "id": "shawarma_el_reem",
@@ -3855,7 +5675,12 @@
       "domains": [
         "shawarmaelreem.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "shawarmaelreem",
+        "shawarmaelreemegypt",
+        "shawarmaelreem.eg"
+      ]
     },
     {
       "id": "primos_pizza",
@@ -3865,7 +5690,12 @@
       "domains": [
         "primospizzaegypt.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "primospizzaegypt",
+        "primospizzaegyptegypt",
+        "primospizzaegypt.eg"
+      ]
     },
     {
       "id": "ibn_hamido",
@@ -3875,7 +5705,12 @@
       "domains": [
         "ibnhamido.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "ibnhamido",
+        "ibnhamidoegypt",
+        "ibnhamido.eg"
+      ]
     },
     {
       "id": "gloria_jeans",
@@ -3885,7 +5720,12 @@
       "domains": [
         "gloriajeanscoffees.com"
       ],
-      "wiki_en": "Gloria Jean's Coffees"
+      "wiki_en": "Gloria Jean's Coffees",
+      "candidate_handles": [
+        "gloriajeanscoffees",
+        "gloriajeanscoffeesegypt",
+        "gloriajeanscoffees.eg"
+      ]
     },
     {
       "id": "coffee_shop_company",
@@ -3895,7 +5735,12 @@
       "domains": [
         "coffeeshopcompany.com"
       ],
-      "wiki_en": "Coffeeshop Company"
+      "wiki_en": "Coffeeshop Company",
+      "candidate_handles": [
+        "coffeeshopcompany",
+        "coffeeshopcompanyegypt",
+        "coffeeshopcompany.eg"
+      ]
     },
     {
       "id": "coffee_bean",
@@ -3905,7 +5750,12 @@
       "domains": [
         "coffeebean.com"
       ],
-      "wiki_en": "The Coffee Bean & Tea Leaf"
+      "wiki_en": "The Coffee Bean & Tea Leaf",
+      "candidate_handles": [
+        "coffeebean",
+        "coffeebeanegypt",
+        "coffeebean.eg"
+      ]
     },
     {
       "id": "auntie_annes",
@@ -3915,7 +5765,12 @@
       "domains": [
         "auntieannes.com"
       ],
-      "wiki_en": "Auntie Anne's"
+      "wiki_en": "Auntie Anne's",
+      "candidate_handles": [
+        "auntieannes",
+        "auntieannesegypt",
+        "auntieannes.eg"
+      ]
     },
     {
       "id": "maison_kayser",
@@ -3925,7 +5780,12 @@
       "domains": [
         "maison-kayser.com"
       ],
-      "wiki_en": "Eric Kayser"
+      "wiki_en": "Eric Kayser",
+      "candidate_handles": [
+        "maison-kayser",
+        "maison-kayseregypt",
+        "maison-kayser.eg"
+      ]
     },
     {
       "id": "brioche_doree",
@@ -3935,7 +5795,12 @@
       "domains": [
         "briochedoree.com"
       ],
-      "wiki_en": "Brioche Dorée"
+      "wiki_en": "Brioche Dorée",
+      "candidate_handles": [
+        "briochedoree",
+        "briochedoreeegypt",
+        "briochedoree.eg"
+      ]
     },
     {
       "id": "laduree",
@@ -3945,7 +5810,12 @@
       "domains": [
         "laduree.fr"
       ],
-      "wiki_en": "Ladurée"
+      "wiki_en": "Ladurée",
+      "candidate_handles": [
+        "laduree",
+        "ladureeegypt",
+        "laduree.eg"
+      ]
     },
     {
       "id": "mado",
@@ -3955,7 +5825,12 @@
       "domains": [
         "mado.com.tr"
       ],
-      "wiki_en": "Mado (company)"
+      "wiki_en": "Mado (company)",
+      "candidate_handles": [
+        "mado",
+        "madoegypt",
+        "mado.eg"
+      ]
     },
     {
       "id": "greco",
@@ -3965,7 +5840,12 @@
       "domains": [
         "grecocoffee.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "grecocoffee",
+        "grecocoffeeegypt",
+        "grecocoffee.eg"
+      ]
     },
     {
       "id": "godiva",
@@ -3975,7 +5855,12 @@
       "domains": [
         "godiva.com"
       ],
-      "wiki_en": "Godiva Chocolatier"
+      "wiki_en": "Godiva Chocolatier",
+      "candidate_handles": [
+        "godiva",
+        "godivaegypt",
+        "godiva.eg"
+      ]
     },
     {
       "id": "patchi",
@@ -3985,7 +5870,12 @@
       "domains": [
         "patchi.com"
       ],
-      "wiki_en": "Patchi"
+      "wiki_en": "Patchi",
+      "candidate_handles": [
+        "patchi",
+        "patchiegypt",
+        "patchi.eg"
+      ]
     },
     {
       "id": "pinkberry",
@@ -3995,7 +5885,12 @@
       "domains": [
         "pinkberry.com"
       ],
-      "wiki_en": "Pinkberry"
+      "wiki_en": "Pinkberry",
+      "candidate_handles": [
+        "pinkberry",
+        "pinkberryegypt",
+        "pinkberry.eg"
+      ]
     },
     {
       "id": "haagen_dazs",
@@ -4005,7 +5900,12 @@
       "domains": [
         "haagen-dazs.com"
       ],
-      "wiki_en": "Häagen-Dazs"
+      "wiki_en": "Häagen-Dazs",
+      "candidate_handles": [
+        "haagen-dazs",
+        "haagen-dazsegypt",
+        "haagen-dazs.eg"
+      ]
     },
     {
       "id": "gelato_mio",
@@ -4015,7 +5915,12 @@
       "domains": [
         "gelatomio.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "gelatomio",
+        "gelatomioegypt",
+        "gelatomio.eg"
+      ]
     },
     {
       "id": "baba_abdo",
@@ -4025,7 +5930,12 @@
       "domains": [
         "babaabdo.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "babaabdo",
+        "babaabdoegypt",
+        "babaabdo.eg"
+      ]
     },
     {
       "id": "l_aroma",
@@ -4035,7 +5945,12 @@
       "domains": [
         "laromaegypt.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "laromaegypt",
+        "laromaegyptegypt",
+        "laromaegypt.eg"
+      ]
     },
     {
       "id": "fouda_pharmacy",
@@ -4045,7 +5960,12 @@
       "domains": [
         "fouda.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "fouda",
+        "foudaegypt",
+        "fouda.eg"
+      ]
     },
     {
       "id": "sally_pharmacy",
@@ -4055,7 +5975,12 @@
       "domains": [
         "sallypharmacy.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "sallypharmacy",
+        "sallypharmacyegypt",
+        "sallypharmacy.eg"
+      ]
     },
     {
       "id": "hsbc",
@@ -4066,7 +5991,12 @@
         "hsbc.com.eg",
         "hsbc.com"
       ],
-      "wiki_en": "HSBC"
+      "wiki_en": "HSBC",
+      "candidate_handles": [
+        "hsbc",
+        "hsbcegypt",
+        "hsbc.eg"
+      ]
     },
     {
       "id": "aaib",
@@ -4076,7 +6006,12 @@
       "domains": [
         "aaib.com"
       ],
-      "wiki_en": "Arab African International Bank"
+      "wiki_en": "Arab African International Bank",
+      "candidate_handles": [
+        "aaib",
+        "aaibegypt",
+        "aaib.eg"
+      ]
     },
     {
       "id": "alexbank",
@@ -4086,7 +6021,12 @@
       "domains": [
         "alexbank.com"
       ],
-      "wiki_en": "Bank of Alexandria"
+      "wiki_en": "Bank of Alexandria",
+      "candidate_handles": [
+        "alexbank",
+        "alexbankegypt",
+        "alexbank.eg"
+      ]
     },
     {
       "id": "nbk",
@@ -4107,7 +6047,12 @@
         "adib.eg",
         "adib.ae"
       ],
-      "wiki_en": "Abu Dhabi Islamic Bank"
+      "wiki_en": "Abu Dhabi Islamic Bank",
+      "candidate_handles": [
+        "adib",
+        "adibegypt",
+        "adib.eg"
+      ]
     },
     {
       "id": "fabmisr",
@@ -4118,7 +6063,12 @@
         "fabmisr.com.eg",
         "bankfab.com"
       ],
-      "wiki_en": "First Abu Dhabi Bank"
+      "wiki_en": "First Abu Dhabi Bank",
+      "candidate_handles": [
+        "fabmisr",
+        "fabmisregypt",
+        "fabmisr.eg"
+      ]
     },
     {
       "id": "faisal_islamic",
@@ -4128,7 +6078,12 @@
       "domains": [
         "faisalbank.com.eg"
       ],
-      "wiki_en": "Faisal Islamic Bank of Egypt"
+      "wiki_en": "Faisal Islamic Bank of Egypt",
+      "candidate_handles": [
+        "faisalbank",
+        "faisalbankegypt",
+        "faisalbank.eg"
+      ]
     },
     {
       "id": "meeza",
@@ -4138,7 +6093,12 @@
       "domains": [
         "meeza-eg.com"
       ],
-      "wiki_en": "Meeza"
+      "wiki_en": "Meeza",
+      "candidate_handles": [
+        "meeza-eg",
+        "meeza-egegypt",
+        "meeza-eg.eg"
+      ]
     },
     {
       "id": "klivvr",
@@ -4148,7 +6108,12 @@
       "domains": [
         "klivvr.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "klivvr",
+        "klivvregypt",
+        "klivvr.eg"
+      ]
     },
     {
       "id": "halan",
@@ -4159,7 +6124,12 @@
         "mnt-halan.com",
         "halan.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "mnt-halan",
+        "mnt-halanegypt",
+        "mnt-halan.eg"
+      ]
     },
     {
       "id": "souhoola",
@@ -4169,7 +6139,12 @@
       "domains": [
         "souhoola.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "souhoola",
+        "souhoolaegypt",
+        "souhoola.eg"
+      ]
     },
     {
       "id": "sympl",
@@ -4179,7 +6154,12 @@
       "domains": [
         "sympl.ai"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "sympl",
+        "symplegypt",
+        "sympl.eg"
+      ]
     },
     {
       "id": "contact_now",
@@ -4189,7 +6169,12 @@
       "domains": [
         "contact.eg"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "contact",
+        "contactegypt",
+        "contact.eg"
+      ]
     },
     {
       "id": "despacito",
@@ -4200,7 +6185,12 @@
         "despacito.com.eg",
         "despacitoegypt.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "despacito",
+        "despacitoegypt",
+        "despacito.eg"
+      ]
     },
     {
       "id": "daras_ice_cream",
@@ -4210,7 +6200,12 @@
       "domains": [
         "darasicecream.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "darasicecream",
+        "darasicecreamegypt",
+        "darasicecream.eg"
+      ]
     },
     {
       "id": "stavolta",
@@ -4221,7 +6216,12 @@
         "stavolta.com.eg",
         "stavoltagelato.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "stavolta",
+        "stavoltaegypt",
+        "stavolta.eg"
+      ]
     },
     {
       "id": "bouchee",
@@ -4232,7 +6232,12 @@
         "bouchee.com.eg",
         "boucheepatisserie.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "bouchee",
+        "boucheeegypt",
+        "bouchee.eg"
+      ]
     },
     {
       "id": "eatery",
@@ -4243,7 +6248,12 @@
         "eateryegypt.com",
         "eatery.com.eg"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "eateryegypt",
+        "eateryegyptegypt",
+        "eateryegypt.eg"
+      ]
     },
     {
       "id": "sizzler",
@@ -4254,7 +6264,12 @@
         "sizzleregypt.com",
         "sizzler.com"
       ],
-      "wiki_en": "Sizzler"
+      "wiki_en": "Sizzler",
+      "candidate_handles": [
+        "sizzleregypt",
+        "sizzleregyptegypt",
+        "sizzleregypt.eg"
+      ]
     },
     {
       "id": "mince_burgers",
@@ -4264,7 +6279,12 @@
       "domains": [
         "minceburgers.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "minceburgers",
+        "minceburgersegypt",
+        "minceburgers.eg"
+      ]
     },
     {
       "id": "what_the_crust",
@@ -4274,7 +6294,12 @@
       "domains": [
         "whatthecrust.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "hatthecrust",
+        "hatthecrustegypt",
+        "hatthecrust.eg"
+      ]
     },
     {
       "id": "nisantasi",
@@ -4285,7 +6310,12 @@
         "nisantasiegypt.com",
         "nisantasi.com.eg"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "nisantasiegypt",
+        "nisantasiegyptegypt",
+        "nisantasiegypt.eg"
+      ]
     },
     {
       "id": "garnell_sushi",
@@ -4295,7 +6325,12 @@
       "domains": [
         "garnellsushi.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "garnellsushi",
+        "garnellsushiegypt",
+        "garnellsushi.eg"
+      ]
     },
     {
       "id": "katsu",
@@ -4305,7 +6340,12 @@
       "domains": [
         "katsuegypt.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "katsuegypt",
+        "katsuegyptegypt",
+        "katsuegypt.eg"
+      ]
     },
     {
       "id": "sheikh_el_mandi",
@@ -4316,7 +6356,12 @@
         "sheikhelmandi.com",
         "sheikhelmandi.com.eg"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "sheikhelmandi",
+        "sheikhelmandiegypt",
+        "sheikhelmandi.eg"
+      ]
     },
     {
       "id": "cake_cafe",
@@ -4326,7 +6371,12 @@
       "domains": [
         "cakecafeegypt.com"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "cakecafeegypt",
+        "cakecafeegyptegypt",
+        "cakecafeegypt.eg"
+      ]
     },
     {
       "id": "the_lemon_tree",
@@ -4336,7 +6386,12 @@
       "domains": [
         "thelemontree.co"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "thelemontree",
+        "thelemontreeegypt",
+        "thelemontree.eg"
+      ]
     },
     {
       "id": "asmak_seafood",
@@ -4346,7 +6401,1827 @@
       "domains": [
         "asmak.com.eg"
       ],
-      "wiki_en": null
+      "wiki_en": null,
+      "candidate_handles": [
+        "asmak",
+        "asmakegypt",
+        "asmak.eg"
+      ]
+    },
+    {
+      "id": "digital_egypt",
+      "name_en": "Digital Egypt",
+      "name_ar": "مصر الرقمية",
+      "category": "government_utilities",
+      "filename": "digital_egypt.png",
+      "domains": [
+        "digital.gov.eg"
+      ],
+      "wiki_en": null,
+      "fb_handle": "DigitalEgyptGov",
+      "ig_handle": "digitalegyptgov",
+      "snap_handle": null
+    },
+    {
+      "id": "egypt_post",
+      "name_en": "Egypt Post",
+      "name_ar": "البريد المصري",
+      "category": "government_utilities",
+      "filename": "egypt_post.png",
+      "domains": [
+        "egyptpost.org"
+      ],
+      "wiki_en": "Egypt Post",
+      "fb_handle": "EgyptPost.Official",
+      "ig_handle": "egyptpostofficial",
+      "snap_handle": null
+    },
+    {
+      "id": "cairo_metro",
+      "name_en": "Cairo Metro",
+      "name_ar": "مترو أنفاق القاهرة",
+      "category": "transport_fuel",
+      "filename": "cairo_metro.png",
+      "domains": [
+        "cairometro.gov.eg"
+      ],
+      "wiki_en": "Cairo Metro",
+      "fb_handle": "CairoMetroOfficial",
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "egyptian_railways",
+      "name_en": "Egyptian National Railways",
+      "name_ar": "سكك حديد مصر",
+      "category": "transport_fuel",
+      "filename": "egyptian_railways.png",
+      "domains": [
+        "enr.gov.eg"
+      ],
+      "wiki_en": "Egyptian National Railways",
+      "fb_handle": "presidency.railway",
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "egypt_traffic",
+      "name_en": "Egypt Traffic Portal",
+      "name_ar": "بوابة مرور مصر",
+      "category": "government_utilities",
+      "filename": "egypt_traffic.png",
+      "domains": [
+        "ppo.gov.eg",
+        "moi.gov.eg"
+      ],
+      "wiki_en": null,
+      "fb_handle": "MoiEgy",
+      "ig_handle": "moiegy",
+      "snap_handle": null
+    },
+    {
+      "id": "egypt_tax",
+      "name_en": "Egyptian Tax Authority",
+      "name_ar": "مصلحة الضرائب المصرية",
+      "category": "government_utilities",
+      "filename": "egypt_tax.png",
+      "domains": [
+        "eta.gov.eg",
+        "incometax.gov.eg"
+      ],
+      "wiki_en": null,
+      "fb_handle": "EgyptianTaxAuthority",
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "social_insurance_eg",
+      "name_en": "National Organization for Social Insurance",
+      "name_ar": "التأمينات الاجتماعية",
+      "category": "government_utilities",
+      "filename": "social_insurance_eg.png",
+      "domains": [
+        "nosi.gov.eg"
+      ],
+      "wiki_en": null,
+      "fb_handle": "NOSIEgypt",
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "shaher_aqary",
+      "name_en": "Real Estate Publicity Department",
+      "name_ar": "مصلحة الشهر العقاري",
+      "category": "government_utilities",
+      "filename": "shaher_aqary.png",
+      "domains": [
+        "moj.gov.eg"
+      ],
+      "wiki_en": null,
+      "fb_handle": null,
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "eehc_electricity",
+      "name_en": "Egyptian Electricity Holding Co",
+      "name_ar": "شركة الكهرباء المصرية",
+      "category": "government_utilities",
+      "filename": "eehc_electricity.png",
+      "domains": [
+        "eehc.gov.eg"
+      ],
+      "wiki_en": null,
+      "fb_handle": "MinistryOfElectricity",
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "hcww_water",
+      "name_en": "Holding Company for Water & Wastewater",
+      "name_ar": "الشركة القابضة لمياه الشرب",
+      "category": "government_utilities",
+      "filename": "hcww_water.png",
+      "domains": [
+        "hcww.com.eg"
+      ],
+      "wiki_en": null,
+      "fb_handle": "HCWWEgypt",
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "petrotrade_gas",
+      "name_en": "Petrotrade Gas",
+      "name_ar": "بتروتريد للغاز",
+      "category": "government_utilities",
+      "filename": "petrotrade_gas.png",
+      "domains": [
+        "petrotrade.com.eg"
+      ],
+      "wiki_en": null,
+      "fb_handle": "PetrotradeCo",
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "natgas_eg",
+      "name_en": "NATGAS",
+      "name_ar": "ناتجاس",
+      "category": "government_utilities",
+      "filename": "natgas_eg.png",
+      "domains": [
+        "natgas.com.eg"
+      ],
+      "wiki_en": null,
+      "fb_handle": "NatgasEgypt",
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "egypt_gas",
+      "name_en": "Egypt Gas",
+      "name_ar": "غاز مصر",
+      "category": "government_utilities",
+      "filename": "egypt_gas.png",
+      "domains": [
+        "egyptgas.com.eg"
+      ],
+      "wiki_en": null,
+      "fb_handle": "EgyptGasOfficial",
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "nuca_gov",
+      "name_en": "New Urban Communities Authority",
+      "name_ar": "هيئة المجتمعات العمرانية",
+      "category": "government_utilities",
+      "filename": "nuca_gov.png",
+      "domains": [
+        "newcities.gov.eg"
+      ],
+      "wiki_en": null,
+      "fb_handle": null,
+      "ig_handle": null,
+      "snap_handle": null,
+      "candidate_handles": [
+        "newcities",
+        "newcitiesegypt",
+        "newcities.eg"
+      ]
+    },
+    {
+      "id": "khales_payments",
+      "name_en": "Khales",
+      "name_ar": "خالص للمدفوعات",
+      "category": "telecom_payments",
+      "filename": "khales_payments.png",
+      "domains": [
+        "khales.com.eg",
+        "efinance.com.eg"
+      ],
+      "wiki_en": null,
+      "fb_handle": "KhalesEgypt",
+      "ig_handle": "khalesegypt",
+      "snap_handle": null
+    },
+    {
+      "id": "tazkarti",
+      "name_en": "Tazkarti",
+      "name_ar": "تذكرتي",
+      "category": "entertainment_cinema",
+      "filename": "tazkarti.png",
+      "domains": [
+        "tazkarti.com"
+      ],
+      "wiki_en": null,
+      "fb_handle": "Tazkarti",
+      "ig_handle": "tazkarti",
+      "snap_handle": null
+    },
+    {
+      "id": "al_mokhtabar",
+      "name_en": "Al Mokhtabar Labs",
+      "name_ar": "معامل المختبر",
+      "category": "medical_hospitals",
+      "filename": "al_mokhtabar.png",
+      "domains": [
+        "almokhtabar.com"
+      ],
+      "wiki_en": null,
+      "fb_handle": "almokhtabar",
+      "ig_handle": "almokhtabarlabs",
+      "snap_handle": null
+    },
+    {
+      "id": "al_borg_lab",
+      "name_en": "Al Borg Diagnostics",
+      "name_ar": "معامل البرج",
+      "category": "medical_hospitals",
+      "filename": "al_borg_lab.png",
+      "domains": [
+        "alborgdx.com",
+        "alborglab.com"
+      ],
+      "wiki_en": null,
+      "fb_handle": "AlBorgDiagnostics",
+      "ig_handle": "alborgdiagnostics",
+      "snap_handle": null
+    },
+    {
+      "id": "alfa_scan",
+      "name_en": "Alfa Scan & Labs",
+      "name_ar": "ألفا سكان ومعامل ألفا",
+      "category": "medical_hospitals",
+      "filename": "alfa_scan.png",
+      "domains": [
+        "alfascan.com.eg",
+        "alfalaboratory.com"
+      ],
+      "wiki_en": null,
+      "fb_handle": "AlfaScanEgypt",
+      "ig_handle": "alfascanegypt",
+      "snap_handle": null
+    },
+    {
+      "id": "cairo_scan",
+      "name_en": "Cairo Scan",
+      "name_ar": "كايرو سكان",
+      "category": "medical_hospitals",
+      "filename": "cairo_scan.png",
+      "domains": [
+        "cairoscan.com.eg"
+      ],
+      "wiki_en": null,
+      "fb_handle": "CairoScanRadiology",
+      "ig_handle": "cairoscan",
+      "snap_handle": null
+    },
+    {
+      "id": "royal_lab",
+      "name_en": "Royal Lab",
+      "name_ar": "رويال لاب",
+      "category": "medical_hospitals",
+      "filename": "royal_lab.png",
+      "domains": [
+        "royallab.com.eg"
+      ],
+      "wiki_en": null,
+      "fb_handle": "RoyalLabEgypt",
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "cleopatra_hospitals",
+      "name_en": "Cleopatra Hospitals Group",
+      "name_ar": "مستشفيات كليوباترا",
+      "category": "medical_hospitals",
+      "filename": "cleopatra_hospitals.png",
+      "domains": [
+        "cleopatrahospitals.com"
+      ],
+      "wiki_en": null,
+      "fb_handle": "CleopatraHospitalsGroup",
+      "ig_handle": "cleopatrahospitals",
+      "snap_handle": null
+    },
+    {
+      "id": "dar_al_fouad",
+      "name_en": "Dar Al Fouad Hospital",
+      "name_ar": "مستشفى دار الفؤاد",
+      "category": "medical_hospitals",
+      "filename": "dar_al_fouad.png",
+      "domains": [
+        "daralfouad.org"
+      ],
+      "wiki_en": "Dar Al Fouad Hospital",
+      "fb_handle": "DarAlFouadHospital",
+      "ig_handle": "daralfouadhospital",
+      "snap_handle": null
+    },
+    {
+      "id": "saudi_german_hospital",
+      "name_en": "Saudi German Hospital Cairo",
+      "name_ar": "المستشفى السعودي الألماني",
+      "category": "medical_hospitals",
+      "filename": "saudi_german_hospital.png",
+      "domains": [
+        "sghcairo.com",
+        "saudigermanhealth.com"
+      ],
+      "wiki_en": "Saudi German Health",
+      "fb_handle": "SGHCairo",
+      "ig_handle": "sghcairo",
+      "snap_handle": null
+    },
+    {
+      "id": "assalam_international",
+      "name_en": "As-Salam International Hospital",
+      "name_ar": "مستشفى السلام الدولي",
+      "category": "medical_hospitals",
+      "filename": "assalam_international.png",
+      "domains": [
+        "assih.com"
+      ],
+      "wiki_en": null,
+      "fb_handle": "AsSalamInternationalHospital",
+      "ig_handle": "assalamhospital",
+      "snap_handle": null
+    },
+    {
+      "id": "air_force_hospital",
+      "name_en": "Air Force Specialized Hospital",
+      "name_ar": "المستشفى الجوي التخصصي",
+      "category": "medical_hospitals",
+      "filename": "air_force_hospital.png",
+      "domains": [
+        "afsh.med.eg"
+      ],
+      "wiki_en": null,
+      "fb_handle": "AFSHEgypt",
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "wadi_el_neel_hospital",
+      "name_en": "Wadi El Neel Hospital",
+      "name_ar": "مستشفى وادي النيل",
+      "category": "medical_hospitals",
+      "filename": "wadi_el_neel_hospital.png",
+      "domains": [
+        "wadielneelhospital.com"
+      ],
+      "wiki_en": null,
+      "fb_handle": null,
+      "ig_handle": null,
+      "snap_handle": null,
+      "candidate_handles": [
+        "adielneelhospital",
+        "adielneelhospitalegypt",
+        "adielneelhospital.eg"
+      ]
+    },
+    {
+      "id": "hospital_57357",
+      "name_en": "Children's Cancer Hospital 57357",
+      "name_ar": "مستشفى 57357",
+      "category": "medical_hospitals",
+      "filename": "hospital_57357.png",
+      "domains": [
+        "57357.org"
+      ],
+      "wiki_en": "Children's Cancer Hospital Egypt",
+      "fb_handle": "57357Egypt",
+      "ig_handle": "57357hospital",
+      "snap_handle": null
+    },
+    {
+      "id": "magdi_yacoub_heart",
+      "name_en": "Magdi Yacoub Heart Foundation",
+      "name_ar": "مؤسسة مجدي يعقوب للقلب",
+      "category": "medical_hospitals",
+      "filename": "magdi_yacoub_heart.png",
+      "domains": [
+        "myf-egypt.org"
+      ],
+      "wiki_en": "Magdi Yacoub",
+      "fb_handle": "MagdiYacoubHeartFoundation",
+      "ig_handle": "myfegypt",
+      "snap_handle": null
+    },
+    {
+      "id": "baheya_foundation",
+      "name_en": "Baheya Foundation",
+      "name_ar": "مؤسسة بهية",
+      "category": "medical_hospitals",
+      "filename": "baheya_foundation.png",
+      "domains": [
+        "baheya.org"
+      ],
+      "wiki_en": null,
+      "fb_handle": "BaheyaFoundation",
+      "ig_handle": "baheyafoundation",
+      "snap_handle": null
+    },
+    {
+      "id": "vezeeta",
+      "name_en": "Vezeeta",
+      "name_ar": "فيزيتا",
+      "category": "medical_hospitals",
+      "filename": "vezeeta.png",
+      "domains": [
+        "vezeeta.com"
+      ],
+      "wiki_en": "Vezeeta",
+      "fb_handle": "Vezeeta",
+      "ig_handle": "vezeeta",
+      "snap_handle": null
+    },
+    {
+      "id": "chefaa",
+      "name_en": "Chefaa",
+      "name_ar": "شفاء للأدوية",
+      "category": "pharmacy",
+      "filename": "chefaa.png",
+      "domains": [
+        "chefaa.com"
+      ],
+      "wiki_en": null,
+      "fb_handle": "GetChefaa",
+      "ig_handle": "getchefaa",
+      "snap_handle": null
+    },
+    {
+      "id": "yodawy",
+      "name_en": "Yodawy",
+      "name_ar": "يداوي",
+      "category": "pharmacy",
+      "filename": "yodawy.png",
+      "domains": [
+        "yodawy.com"
+      ],
+      "wiki_en": null,
+      "fb_handle": "YodawyApp",
+      "ig_handle": "yodawyapp",
+      "snap_handle": null
+    },
+    {
+      "id": "khalil_pharmacy",
+      "name_en": "Khalil Pharmacies",
+      "name_ar": "صيدليات خليل",
+      "category": "pharmacy",
+      "filename": "khalil_pharmacy.png",
+      "domains": [
+        "khalilpharmacy.com"
+      ],
+      "wiki_en": null,
+      "fb_handle": "KhalilPharmacies",
+      "ig_handle": "khalilpharmacies",
+      "snap_handle": null
+    },
+    {
+      "id": "abdeen_pharmacy",
+      "name_en": "Abdeen Pharmacies",
+      "name_ar": "صيدليات عابدين",
+      "category": "pharmacy",
+      "filename": "abdeen_pharmacy.png",
+      "domains": [
+        "abdeenpharmacies.com"
+      ],
+      "wiki_en": null,
+      "fb_handle": "AbdeenPharmacies",
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "ezz_eldin_pharmacy",
+      "name_en": "Ezz Eldin Pharmacies",
+      "name_ar": "صيدليات عز الدين",
+      "category": "pharmacy",
+      "filename": "ezz_eldin_pharmacy.png",
+      "domains": [
+        "ezzeldinpharmacy.com"
+      ],
+      "wiki_en": null,
+      "fb_handle": "EzzEldinPharmacies",
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "care_pharmacy",
+      "name_en": "Care Pharmacies",
+      "name_ar": "صيدليات كير",
+      "category": "pharmacy",
+      "filename": "care_pharmacy.png",
+      "domains": [
+        "carepharmacies.com"
+      ],
+      "wiki_en": null,
+      "fb_handle": "CarePharmacies",
+      "ig_handle": "carepharmacies",
+      "snap_handle": null
+    },
+    {
+      "id": "el_teby_pharmacy",
+      "name_en": "El Teby Pharmacies",
+      "name_ar": "صيدليات الطيبي",
+      "category": "pharmacy",
+      "filename": "el_teby_pharmacy.png",
+      "domains": [],
+      "wiki_en": null,
+      "fb_handle": "ElTebyPharmacies",
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "abou_ziada_pharmacy",
+      "name_en": "Abou Ziada Pharmacies",
+      "name_ar": "صيدليات أبو زيادة",
+      "category": "pharmacy",
+      "filename": "abou_ziada_pharmacy.png",
+      "domains": [],
+      "wiki_en": null,
+      "fb_handle": "AbouZiadaPharmacies",
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "bosta",
+      "name_en": "Bosta",
+      "name_ar": "بوسطة للشحن",
+      "category": "shipping_services",
+      "filename": "bosta.png",
+      "domains": [
+        "bosta.co"
+      ],
+      "wiki_en": null,
+      "fb_handle": "bostaapp",
+      "ig_handle": "bostaapp",
+      "snap_handle": null
+    },
+    {
+      "id": "mylerz",
+      "name_en": "Mylerz",
+      "name_ar": "مايلرز للشحن",
+      "category": "shipping_services",
+      "filename": "mylerz.png",
+      "domains": [
+        "mylerz.com"
+      ],
+      "wiki_en": null,
+      "fb_handle": "MylerzCo",
+      "ig_handle": "mylerzco",
+      "snap_handle": null
+    },
+    {
+      "id": "aramex_eg",
+      "name_en": "Aramex",
+      "name_ar": "أرامكس",
+      "category": "shipping_services",
+      "filename": "aramex_eg.png",
+      "domains": [
+        "aramex.com"
+      ],
+      "wiki_en": "Aramex",
+      "fb_handle": "Aramex",
+      "ig_handle": "aramex",
+      "snap_handle": null
+    },
+    {
+      "id": "dhl_eg",
+      "name_en": "DHL Express",
+      "name_ar": "دي إتش إل",
+      "category": "shipping_services",
+      "filename": "dhl_eg.png",
+      "domains": [
+        "dhl.com"
+      ],
+      "wiki_en": "DHL",
+      "fb_handle": "dhl",
+      "ig_handle": "dhl_global",
+      "snap_handle": null
+    },
+    {
+      "id": "fedex_eg",
+      "name_en": "FedEx",
+      "name_ar": "فيديكس",
+      "category": "shipping_services",
+      "filename": "fedex_eg.png",
+      "domains": [
+        "fedex.com"
+      ],
+      "wiki_en": "FedEx",
+      "fb_handle": "FedEx",
+      "ig_handle": "fedex",
+      "snap_handle": null
+    },
+    {
+      "id": "smsa_express",
+      "name_en": "SMSA Express",
+      "name_ar": "سمسا إكسبريس",
+      "category": "shipping_services",
+      "filename": "smsa_express.png",
+      "domains": [
+        "smsaexpress.com"
+      ],
+      "wiki_en": null,
+      "fb_handle": "SMSAExpress",
+      "ig_handle": "smsaexpress",
+      "snap_handle": null
+    },
+    {
+      "id": "yalla_super_app",
+      "name_en": "Yalla Super App",
+      "name_ar": "يلا سوبر آب",
+      "category": "telecom_payments",
+      "filename": "yalla_super_app.png",
+      "domains": [
+        "yalla.online"
+      ],
+      "wiki_en": null,
+      "fb_handle": "YallaSuperApp",
+      "ig_handle": "yallasuperapp",
+      "snap_handle": null
+    },
+    {
+      "id": "paymob",
+      "name_en": "Paymob",
+      "name_ar": "باي موب",
+      "category": "telecom_payments",
+      "filename": "paymob.png",
+      "domains": [
+        "paymob.com"
+      ],
+      "wiki_en": null,
+      "fb_handle": "Paymob",
+      "ig_handle": "paymob",
+      "snap_handle": null
+    },
+    {
+      "id": "kashier",
+      "name_en": "Kashier",
+      "name_ar": "كاشير للمدفوعات",
+      "category": "telecom_payments",
+      "filename": "kashier.png",
+      "domains": [
+        "kashier.io"
+      ],
+      "wiki_en": null,
+      "fb_handle": "KashierPayments",
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "thndr_invest",
+      "name_en": "Thndr",
+      "name_ar": "ثاندر للاستثمار",
+      "category": "banks",
+      "filename": "thndr_invest.png",
+      "domains": [
+        "thndr.app"
+      ],
+      "wiki_en": null,
+      "fb_handle": "ThndrApp",
+      "ig_handle": "thndrapp",
+      "snap_handle": null
+    },
+    {
+      "id": "moneyfellows",
+      "name_en": "MoneyFellows",
+      "name_ar": "ماني فيلوز",
+      "category": "banks",
+      "filename": "moneyfellows.png",
+      "domains": [
+        "moneyfellows.com"
+      ],
+      "wiki_en": null,
+      "fb_handle": "MoneyFellows",
+      "ig_handle": "moneyfellows",
+      "snap_handle": null
+    },
+    {
+      "id": "credit_agricole_eg",
+      "name_en": "Crédit Agricole Egypt",
+      "name_ar": "بنك كريدي أجريكول",
+      "category": "banks",
+      "filename": "credit_agricole_eg.png",
+      "domains": [
+        "ca-egypt.com"
+      ],
+      "wiki_en": "Crédit Agricole",
+      "fb_handle": "CreditAgricoleEgypt",
+      "ig_handle": "creditagricoleegypt",
+      "snap_handle": null
+    },
+    {
+      "id": "emirates_nbd_eg",
+      "name_en": "Emirates NBD Egypt",
+      "name_ar": "بنك الإمارات دبي الوطني",
+      "category": "banks",
+      "filename": "emirates_nbd_eg.png",
+      "domains": [
+        "emiratesnbd.com.eg",
+        "emiratesnbd.com"
+      ],
+      "wiki_en": "Emirates NBD",
+      "fb_handle": "EmiratesNBD",
+      "ig_handle": "emiratesnbd_ae",
+      "snap_handle": null
+    },
+    {
+      "id": "mashreq_eg",
+      "name_en": "Mashreq Bank Egypt",
+      "name_ar": "بنك المشرق",
+      "category": "banks",
+      "filename": "mashreq_eg.png",
+      "domains": [
+        "mashreq.com"
+      ],
+      "wiki_en": "Mashreq (bank)",
+      "fb_handle": "Mashreqbank",
+      "ig_handle": "mashreq",
+      "snap_handle": null
+    },
+    {
+      "id": "arab_bank_eg",
+      "name_en": "Arab Bank Egypt",
+      "name_ar": "البنك العربي",
+      "category": "banks",
+      "filename": "arab_bank_eg.png",
+      "domains": [
+        "arabbank.com.eg",
+        "arabbank.com"
+      ],
+      "wiki_en": "Arab Bank",
+      "fb_handle": "ArabBank",
+      "ig_handle": "arabbankgroup",
+      "snap_handle": null
+    },
+    {
+      "id": "saib_bank",
+      "name_en": "saib Bank",
+      "name_ar": "بنك سايب",
+      "category": "banks",
+      "filename": "saib_bank.png",
+      "domains": [
+        "saib.com.eg"
+      ],
+      "wiki_en": null,
+      "fb_handle": "saibbank",
+      "ig_handle": "saibbank",
+      "snap_handle": null
+    },
+    {
+      "id": "housing_dev_bank",
+      "name_en": "Housing & Development Bank",
+      "name_ar": "بنك التعمير والإسكان",
+      "category": "banks",
+      "filename": "housing_dev_bank.png",
+      "domains": [
+        "hdb-egy.com"
+      ],
+      "wiki_en": null,
+      "fb_handle": "HDBankEgypt",
+      "ig_handle": "hdbankegypt",
+      "snap_handle": null
+    },
+    {
+      "id": "albaik",
+      "name_en": "AlBaik",
+      "name_ar": "البيك",
+      "category": "restaurant",
+      "filename": "albaik.png",
+      "domains": [
+        "albaik.com"
+      ],
+      "wiki_en": "Albaik",
+      "fb_handle": "albaik",
+      "ig_handle": "albaik",
+      "snap_handle": "albaik"
+    },
+    {
+      "id": "neama_restaurant",
+      "name_en": "Neama",
+      "name_ar": "نعمة",
+      "category": "restaurant",
+      "filename": "neama_restaurant.png",
+      "domains": [],
+      "wiki_en": null,
+      "fb_handle": "NeamaRestaurant",
+      "ig_handle": "neamarestaurant",
+      "snap_handle": null
+    },
+    {
+      "id": "el_tabei_el_domiaty",
+      "name_en": "El Tabei El Domiaty",
+      "name_ar": "التابعي الدمياطي",
+      "category": "restaurant",
+      "filename": "el_tabei_el_domiaty.png",
+      "domains": [
+        "eltabeieldomiaty.com"
+      ],
+      "wiki_en": null,
+      "fb_handle": "ElTabeiElDomiaty",
+      "ig_handle": "eltabeieldomiaty",
+      "snap_handle": null
+    },
+    {
+      "id": "gahsh_foul",
+      "name_en": "Gahsh",
+      "name_ar": "جحش للفول والطعمية",
+      "category": "restaurant",
+      "filename": "gahsh_foul.png",
+      "domains": [],
+      "wiki_en": null,
+      "fb_handle": null,
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "el_baghl_foul",
+      "name_en": "El Baghl Restaurant",
+      "name_ar": "مطعم البغل",
+      "category": "restaurant",
+      "filename": "el_baghl_foul.png",
+      "domains": [],
+      "wiki_en": null,
+      "fb_handle": null,
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "koshary_hend",
+      "name_en": "Koshary Hend",
+      "name_ar": "كشري هند",
+      "category": "restaurant",
+      "filename": "koshary_hend.png",
+      "domains": [],
+      "wiki_en": null,
+      "fb_handle": "KosharyHend",
+      "ig_handle": "kosharyhend",
+      "snap_handle": null
+    },
+    {
+      "id": "tom_and_basal",
+      "name_en": "Tom & Basal",
+      "name_ar": "توم آند بصل",
+      "category": "restaurant",
+      "filename": "tom_and_basal.png",
+      "domains": [
+        "tomandbasal.com"
+      ],
+      "wiki_en": null,
+      "fb_handle": "TomAndBasal",
+      "ig_handle": "tomandbasal",
+      "snap_handle": null
+    },
+    {
+      "id": "koshary_el_khedive",
+      "name_en": "Koshary El Khedive",
+      "name_ar": "كشري الخديوي",
+      "category": "restaurant",
+      "filename": "koshary_el_khedive.png",
+      "domains": [],
+      "wiki_en": null,
+      "fb_handle": "KosharyElKhedive",
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "hawawshi_el_refai",
+      "name_en": "Hawawshi El Refai",
+      "name_ar": "حواوشي الرفاعي",
+      "category": "restaurant",
+      "filename": "hawawshi_el_refai.png",
+      "domains": [],
+      "wiki_en": null,
+      "fb_handle": "HawawshiElRefai",
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "hawawshi_el_rabie",
+      "name_en": "Hawawshi El Rabie",
+      "name_ar": "حواوشي الربيع",
+      "category": "restaurant",
+      "filename": "hawawshi_el_rabie.png",
+      "domains": [],
+      "wiki_en": null,
+      "fb_handle": "HawawshiElRabie",
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "kebda_el_fallah",
+      "name_en": "Kebda El Fallah",
+      "name_ar": "كبدة الفلاح",
+      "category": "restaurant",
+      "filename": "kebda_el_fallah.png",
+      "domains": [],
+      "wiki_en": null,
+      "fb_handle": "KebdaElFallah",
+      "ig_handle": "kebdaelfallah",
+      "snap_handle": null
+    },
+    {
+      "id": "bahbah_kebda",
+      "name_en": "Bahbah",
+      "name_ar": "بحبح للكبدة والسجق",
+      "category": "restaurant",
+      "filename": "bahbah_kebda.png",
+      "domains": [],
+      "wiki_en": null,
+      "fb_handle": null,
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "shawarma_abou_haidar",
+      "name_en": "Abou Haidar Shawarma",
+      "name_ar": "شاورما أبو حيدر",
+      "category": "restaurant",
+      "filename": "shawarma_abou_haidar.png",
+      "domains": [],
+      "wiki_en": null,
+      "fb_handle": "AbouHaidarShawerma",
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "semsema_restaurant",
+      "name_en": "Semsema",
+      "name_ar": "سمسمة",
+      "category": "restaurant",
+      "filename": "semsema_restaurant.png",
+      "domains": [],
+      "wiki_en": null,
+      "fb_handle": "SemsemaEgypt",
+      "ig_handle": "semsemaegypt",
+      "snap_handle": null
+    },
+    {
+      "id": "ahl_el_sham",
+      "name_en": "Ahl El Sham",
+      "name_ar": "أهل الشام",
+      "category": "restaurant",
+      "filename": "ahl_el_sham.png",
+      "domains": [],
+      "wiki_en": null,
+      "fb_handle": "AhlElShamEgypt",
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "kadoura_seafood",
+      "name_en": "Kadoura Seafood",
+      "name_ar": "أسماك قدورة",
+      "category": "restaurant",
+      "filename": "kadoura_seafood.png",
+      "domains": [],
+      "wiki_en": null,
+      "fb_handle": "KadouraSeafood",
+      "ig_handle": "kadouraseafood",
+      "snap_handle": null
+    },
+    {
+      "id": "asmarket_bahary",
+      "name_en": "Halaket El Samak",
+      "name_ar": "حلقة السمك",
+      "category": "restaurant",
+      "filename": "asmarket_bahary.png",
+      "domains": [],
+      "wiki_en": null,
+      "fb_handle": "HalaketElSamak",
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "wahet_omar",
+      "name_en": "Wahet Omar",
+      "name_ar": "واحة عمر",
+      "category": "restaurant",
+      "filename": "wahet_omar.png",
+      "domains": [],
+      "wiki_en": null,
+      "fb_handle": "WahetOmar",
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "kofta_restaurant",
+      "name_en": "Kofta",
+      "name_ar": "كوفتا",
+      "category": "restaurant",
+      "filename": "kofta_restaurant.png",
+      "domains": [],
+      "wiki_en": null,
+      "fb_handle": "KoftaEgypt",
+      "ig_handle": "koftaegypt",
+      "snap_handle": null
+    },
+    {
+      "id": "farghaly_fruits",
+      "name_en": "Farghaly Fruits",
+      "name_ar": "عصير فرغلي",
+      "category": "cafe",
+      "filename": "farghaly_fruits.png",
+      "domains": [],
+      "wiki_en": null,
+      "fb_handle": "FarghalyFruits",
+      "ig_handle": "farghalyfruits",
+      "snap_handle": null
+    },
+    {
+      "id": "abou_omar_juice",
+      "name_en": "Abou Omar Juice",
+      "name_ar": "عصير أبو عمر",
+      "category": "cafe",
+      "filename": "abou_omar_juice.png",
+      "domains": [],
+      "wiki_en": null,
+      "fb_handle": null,
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "mekka_juice",
+      "name_en": "Mekka Juice",
+      "name_ar": "عصير مكة",
+      "category": "cafe",
+      "filename": "mekka_juice.png",
+      "domains": [],
+      "wiki_en": null,
+      "fb_handle": null,
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "el_fishawy_cafe",
+      "name_en": "El Fishawy Cafe",
+      "name_ar": "قهوة الفيشاوي",
+      "category": "cafe",
+      "filename": "el_fishawy_cafe.png",
+      "domains": [],
+      "wiki_en": null,
+      "fb_handle": null,
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "shaheen_coffee",
+      "name_en": "Shaheen Coffee",
+      "name_ar": "بن شاهين",
+      "category": "cafe",
+      "filename": "shaheen_coffee.png",
+      "domains": [
+        "shaheencoffee.com"
+      ],
+      "wiki_en": null,
+      "fb_handle": "ShaheenCoffee",
+      "ig_handle": "shaheencoffee",
+      "snap_handle": null
+    },
+    {
+      "id": "al_ameed_coffee",
+      "name_en": "Al Ameed Coffee",
+      "name_ar": "بن العميد",
+      "category": "cafe",
+      "filename": "al_ameed_coffee.png",
+      "domains": [
+        "alameedcoffee.com"
+      ],
+      "wiki_en": null,
+      "fb_handle": "AlAmeedCoffee",
+      "ig_handle": "alameedcoffee",
+      "snap_handle": null
+    },
+    {
+      "id": "abdel_maaboud_coffee",
+      "name_en": "Abdel Maaboud Coffee",
+      "name_ar": "بن عبد المعبود",
+      "category": "cafe",
+      "filename": "abdel_maaboud_coffee.png",
+      "domains": [
+        "abdelmaaboud.com"
+      ],
+      "wiki_en": null,
+      "fb_handle": "AbdelMaaboudCoffee",
+      "ig_handle": "abdelmaaboudcoffee",
+      "snap_handle": null
+    },
+    {
+      "id": "al_rifai_roastery",
+      "name_en": "Al Rifai Roastery",
+      "name_ar": "محمصة الرفاعي",
+      "category": "supermarket",
+      "filename": "al_rifai_roastery.png",
+      "domains": [
+        "alrifai.com"
+      ],
+      "wiki_en": null,
+      "fb_handle": "AlRifaiArabia",
+      "ig_handle": "alrifaiarabia",
+      "snap_handle": null
+    },
+    {
+      "id": "al_kawthar_dairy",
+      "name_en": "Al Kawthar Dairy",
+      "name_ar": "ألبان الكوثر",
+      "category": "bakery_sweets",
+      "filename": "al_kawthar_dairy.png",
+      "domains": [],
+      "wiki_en": null,
+      "fb_handle": "AlKawtharDairy",
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "el_saeedy_pastry",
+      "name_en": "El Saeedy Pastry",
+      "name_ar": "حلواني الصعيدي",
+      "category": "bakery_sweets",
+      "filename": "el_saeedy_pastry.png",
+      "domains": [],
+      "wiki_en": null,
+      "fb_handle": "ElSaeedyPastry",
+      "ig_handle": "elsaeedypastry",
+      "snap_handle": null
+    },
+    {
+      "id": "el_reda_patisserie",
+      "name_en": "El Reda Patisserie",
+      "name_ar": "حلواني الرضا",
+      "category": "bakery_sweets",
+      "filename": "el_reda_patisserie.png",
+      "domains": [],
+      "wiki_en": null,
+      "fb_handle": "ElRedaPatisserie",
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "twinky_sweets",
+      "name_en": "Twinky Patisserie",
+      "name_ar": "حلواني توينكي",
+      "category": "bakery_sweets",
+      "filename": "twinky_sweets.png",
+      "domains": [],
+      "wiki_en": null,
+      "fb_handle": "TwinkyEgypt",
+      "ig_handle": "twinkyegypt",
+      "snap_handle": null
+    },
+    {
+      "id": "fluckiger_pastry",
+      "name_en": "Flückiger Patisserie",
+      "name_ar": "حلواني فلوكيجر",
+      "category": "bakery_sweets",
+      "filename": "fluckiger_pastry.png",
+      "domains": [],
+      "wiki_en": null,
+      "fb_handle": "FluckigerEgypt",
+      "ig_handle": "fluckigeregypt",
+      "snap_handle": null
+    },
+    {
+      "id": "la_reine_pastry",
+      "name_en": "La Reine Patisserie",
+      "name_ar": "حلواني لارين",
+      "category": "bakery_sweets",
+      "filename": "la_reine_pastry.png",
+      "domains": [],
+      "wiki_en": null,
+      "fb_handle": "LaReinePatisserie",
+      "ig_handle": "lareinepatisserie",
+      "snap_handle": null
+    },
+    {
+      "id": "bisco_misr",
+      "name_en": "Bisco Misr",
+      "name_ar": "بسكو مصر",
+      "category": "bakery_sweets",
+      "filename": "bisco_misr.png",
+      "domains": [
+        "biscomisr.com"
+      ],
+      "wiki_en": "Bisco Misr",
+      "fb_handle": "BiscoMisr",
+      "ig_handle": "biscomisr",
+      "snap_handle": null
+    },
+    {
+      "id": "othaim_markets_eg",
+      "name_en": "Abdullah Al Othaim Markets",
+      "name_ar": "أسواق العثيم",
+      "category": "supermarket",
+      "filename": "othaim_markets_eg.png",
+      "domains": [
+        "othaimmarkets.com"
+      ],
+      "wiki_en": "Abdullah Al-Othaim Markets",
+      "fb_handle": "OthaimMarketsEg",
+      "ig_handle": "othaimmarketseg",
+      "snap_handle": "othaimmarkets"
+    },
+    {
+      "id": "panda_egypt",
+      "name_en": "Panda Retail Egypt",
+      "name_ar": "بنده مصر",
+      "category": "supermarket",
+      "filename": "panda_egypt.png",
+      "domains": [
+        "panda.com.eg",
+        "panda.com.sa"
+      ],
+      "wiki_en": "Panda Retail Company",
+      "fb_handle": "PandaEgypt",
+      "ig_handle": "pandaegypt",
+      "snap_handle": "pandasaudi"
+    },
+    {
+      "id": "zahran_market",
+      "name_en": "Zahran Market",
+      "name_ar": "زهران ماركت",
+      "category": "supermarket",
+      "filename": "zahran_market.png",
+      "domains": [
+        "zahranmarket.com"
+      ],
+      "wiki_en": null,
+      "fb_handle": "ZahranMarket",
+      "ig_handle": "zahranmarket",
+      "snap_handle": null
+    },
+    {
+      "id": "el_morshedy_markets",
+      "name_en": "El Morshedy Markets",
+      "name_ar": "أسواق المرشدي",
+      "category": "supermarket",
+      "filename": "el_morshedy_markets.png",
+      "domains": [],
+      "wiki_en": null,
+      "fb_handle": "ElMorshedyMarkets",
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "wesh_el_kheir",
+      "name_en": "Wesh El Kheir",
+      "name_ar": "وش الخير ماركت",
+      "category": "supermarket",
+      "filename": "wesh_el_kheir.png",
+      "domains": [],
+      "wiki_en": null,
+      "fb_handle": null,
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "wesh_el_saad",
+      "name_en": "Wesh El Saad Produce",
+      "name_ar": "وش السعد للخضار والفاكهة",
+      "category": "fresh_produce_butcher",
+      "filename": "wesh_el_saad.png",
+      "domains": [],
+      "wiki_en": null,
+      "fb_handle": null,
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "dina_farms",
+      "name_en": "Dina Farms",
+      "name_ar": "مزارع دينا",
+      "category": "fresh_produce_butcher",
+      "filename": "dina_farms.png",
+      "domains": [
+        "dinafarms.com"
+      ],
+      "wiki_en": null,
+      "fb_handle": "DinaFarms",
+      "ig_handle": "dinafarms",
+      "snap_handle": null
+    },
+    {
+      "id": "harraz_spices",
+      "name_en": "Harraz Herbs & Spices",
+      "name_ar": "حراز للعطارة والأعشاب",
+      "category": "fresh_produce_butcher",
+      "filename": "harraz_spices.png",
+      "domains": [
+        "harrazegypt.com"
+      ],
+      "wiki_en": null,
+      "fb_handle": "HarrazEgypt",
+      "ig_handle": "harrazegypt",
+      "snap_handle": null
+    },
+    {
+      "id": "ragab_el_attar",
+      "name_en": "Ragab El Attar",
+      "name_ar": "رجب العطار",
+      "category": "fresh_produce_butcher",
+      "filename": "ragab_el_attar.png",
+      "domains": [
+        "ragabelattar.com"
+      ],
+      "wiki_en": null,
+      "fb_handle": "RagabElAttar",
+      "ig_handle": "ragabelattar",
+      "snap_handle": null
+    },
+    {
+      "id": "khadr_el_attar",
+      "name_en": "Khadr El Attar",
+      "name_ar": "خضر العطار",
+      "category": "fresh_produce_butcher",
+      "filename": "khadr_el_attar.png",
+      "domains": [],
+      "wiki_en": null,
+      "fb_handle": "KhadrElAttar",
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "shahd_poultry",
+      "name_en": "Shahd Poultry",
+      "name_ar": "شهد للدواجن",
+      "category": "fresh_produce_butcher",
+      "filename": "shahd_poultry.png",
+      "domains": [],
+      "wiki_en": null,
+      "fb_handle": null,
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "obour_market",
+      "name_en": "Obour Wholesale Market",
+      "name_ar": "سوق العبور",
+      "category": "fresh_produce_butcher",
+      "filename": "obour_market.png",
+      "domains": [
+        "obourmarket.org.eg"
+      ],
+      "wiki_en": null,
+      "fb_handle": null,
+      "ig_handle": null,
+      "snap_handle": null,
+      "candidate_handles": [
+        "obourmarket",
+        "obourmarketegypt",
+        "obourmarket.eg"
+      ]
+    },
+    {
+      "id": "al_ahly_club",
+      "name_en": "Al Ahly Sporting Club",
+      "name_ar": "النادي الأهلي",
+      "category": "fitness_gym",
+      "filename": "al_ahly_club.png",
+      "domains": [
+        "alahlyegypt.com"
+      ],
+      "wiki_en": "Al Ahly SC",
+      "fb_handle": "alahly",
+      "ig_handle": "alahly",
+      "snap_handle": null
+    },
+    {
+      "id": "zamalek_club",
+      "name_en": "Zamalek Sporting Club",
+      "name_ar": "نادي الزمالك",
+      "category": "fitness_gym",
+      "filename": "zamalek_club.png",
+      "domains": [
+        "zamalek.sc"
+      ],
+      "wiki_en": "Zamalek SC",
+      "fb_handle": "ZSCOfficial",
+      "ig_handle": "zscofficial",
+      "snap_handle": null
+    },
+    {
+      "id": "gezira_club",
+      "name_en": "Gezira Sporting Club",
+      "name_ar": "نادي الجزيرة الرياضي",
+      "category": "fitness_gym",
+      "filename": "gezira_club.png",
+      "domains": [
+        "gsc.org.eg"
+      ],
+      "wiki_en": "Gezira Sporting Club",
+      "fb_handle": "GeziraSportingClub",
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "shooting_club",
+      "name_en": "Egyptian Shooting Club",
+      "name_ar": "نادي الصيد المصري",
+      "category": "fitness_gym",
+      "filename": "shooting_club.png",
+      "domains": [
+        "egyptianshootingclub.com"
+      ],
+      "wiki_en": "Egyptian Shooting Club",
+      "fb_handle": "EgyptianShootingClub",
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "heliopolis_club",
+      "name_en": "Heliopolis Sporting Club",
+      "name_ar": "نادي هليوبوليس الرياضي",
+      "category": "fitness_gym",
+      "filename": "heliopolis_club.png",
+      "domains": [
+        "hsc.com.eg"
+      ],
+      "wiki_en": "Heliopolis Sporting Club",
+      "fb_handle": "HeliopolisSportingClub",
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "alex_sporting_club",
+      "name_en": "Alexandria Sporting Club",
+      "name_ar": "نادي سبورتنج",
+      "category": "fitness_gym",
+      "filename": "alex_sporting_club.png",
+      "domains": [
+        "alexsportingclub.com"
+      ],
+      "wiki_en": "Alexandria Sporting Club",
+      "fb_handle": "AlexSportingClub",
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "smouha_club",
+      "name_en": "Smouha Sporting Club",
+      "name_ar": "نادي سموحة",
+      "category": "fitness_gym",
+      "filename": "smouha_club.png",
+      "domains": [
+        "smouhaclub.com"
+      ],
+      "wiki_en": "Smouha SC",
+      "fb_handle": "SmouhaOfficial",
+      "ig_handle": "smouhaofficial",
+      "snap_handle": null
+    },
+    {
+      "id": "el_shams_club",
+      "name_en": "El Shams Sporting Club",
+      "name_ar": "نادي الشمس",
+      "category": "fitness_gym",
+      "filename": "el_shams_club.png",
+      "domains": [
+        "elshamsclub.com"
+      ],
+      "wiki_en": null,
+      "fb_handle": "ElShamsClubOfficial",
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "al_zohour_club",
+      "name_en": "Al Zohour Sporting Club",
+      "name_ar": "نادي الزهور",
+      "category": "fitness_gym",
+      "filename": "al_zohour_club.png",
+      "domains": [],
+      "wiki_en": null,
+      "fb_handle": "AlZohourClub",
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "maadi_club",
+      "name_en": "Maadi Sporting & Yacht Club",
+      "name_ar": "نادي المعادي الرياضي",
+      "category": "fitness_gym",
+      "filename": "maadi_club.png",
+      "domains": [],
+      "wiki_en": null,
+      "fb_handle": "MaadiSportingClub",
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "ufc_gym_eg",
+      "name_en": "UFC GYM Egypt",
+      "name_ar": "يو إف سي جيم",
+      "category": "fitness_gym",
+      "filename": "ufc_gym_eg.png",
+      "domains": [
+        "ufcgym.com.eg",
+        "ufcgym.com"
+      ],
+      "wiki_en": null,
+      "fb_handle": "UFCGYMEgypt",
+      "ig_handle": "ufcgymegypt",
+      "snap_handle": null
+    },
+    {
+      "id": "world_gym_eg",
+      "name_en": "World Gym Egypt",
+      "name_ar": "وورلد جيم",
+      "category": "fitness_gym",
+      "filename": "world_gym_eg.png",
+      "domains": [
+        "worldgymegypt.com",
+        "worldgym.com"
+      ],
+      "wiki_en": "World Gym",
+      "fb_handle": "WorldGymEgypt",
+      "ig_handle": "worldgymegypt",
+      "snap_handle": null
+    },
+    {
+      "id": "befit_360",
+      "name_en": "BeFit 360",
+      "name_ar": "بي فيت 360",
+      "category": "fitness_gym",
+      "filename": "befit_360.png",
+      "domains": [
+        "befit360.com"
+      ],
+      "wiki_en": null,
+      "fb_handle": "BeFitEgypt",
+      "ig_handle": "befitegypt",
+      "snap_handle": null
+    },
+    {
+      "id": "heroes_gym",
+      "name_en": "Heroes Gym",
+      "name_ar": "هيروز جيم",
+      "category": "fitness_gym",
+      "filename": "heroes_gym.png",
+      "domains": [],
+      "wiki_en": null,
+      "fb_handle": "HeroesGymEgypt",
+      "ig_handle": "heroesgymegypt",
+      "snap_handle": null
+    },
+    {
+      "id": "titanium_gym",
+      "name_en": "Titanium Gym",
+      "name_ar": "تيتانيوم جيم",
+      "category": "fitness_gym",
+      "filename": "titanium_gym.png",
+      "domains": [],
+      "wiki_en": null,
+      "fb_handle": "TitaniumGymEgypt",
+      "ig_handle": "titaniumgymegypt",
+      "snap_handle": null
+    },
+    {
+      "id": "homzmart",
+      "name_en": "Homzmart",
+      "name_ar": "هومزمارت",
+      "category": "electronics_home",
+      "filename": "homzmart.png",
+      "domains": [
+        "homzmart.com"
+      ],
+      "wiki_en": null,
+      "fb_handle": "Homzmart",
+      "ig_handle": "homzmart",
+      "snap_handle": null
+    },
+    {
+      "id": "unionaire",
+      "name_en": "Unionaire",
+      "name_ar": "يونيون إير",
+      "category": "electronics_home",
+      "filename": "unionaire.png",
+      "domains": [
+        "unionaire.com"
+      ],
+      "wiki_en": null,
+      "fb_handle": "UnionaireOfficial",
+      "ig_handle": "unionaireofficial",
+      "snap_handle": null
+    },
+    {
+      "id": "lg_egypt",
+      "name_en": "LG Electronics Egypt",
+      "name_ar": "إل جي مصر",
+      "category": "electronics_home",
+      "filename": "lg_egypt.png",
+      "domains": [
+        "lg.com"
+      ],
+      "wiki_en": "LG Electronics",
+      "fb_handle": "LGEgypt",
+      "ig_handle": "lgegypt",
+      "snap_handle": null
+    },
+    {
+      "id": "el_sallab",
+      "name_en": "El Sallab",
+      "name_ar": "السلاب للسيراميك",
+      "category": "electronics_home",
+      "filename": "el_sallab.png",
+      "domains": [
+        "elsallab.com"
+      ],
+      "wiki_en": null,
+      "fb_handle": "ElSallabOfficial",
+      "ig_handle": "elsallabofficial",
+      "snap_handle": null
+    },
+    {
+      "id": "mazloum_home",
+      "name_en": "Mazloum",
+      "name_ar": "مظلوم للسيراميك",
+      "category": "electronics_home",
+      "filename": "mazloum_home.png",
+      "domains": [
+        "mazloumhome.com"
+      ],
+      "wiki_en": null,
+      "fb_handle": "MazloumHome",
+      "ig_handle": "mazloumhome",
+      "snap_handle": null
+    },
+    {
+      "id": "ceramica_cleopatra",
+      "name_en": "Ceramica Cleopatra",
+      "name_ar": "سيراميكا كليوباترا",
+      "category": "electronics_home",
+      "filename": "ceramica_cleopatra.png",
+      "domains": [
+        "ceramicacleopatra.com"
+      ],
+      "wiki_en": "Cleopatra Group",
+      "fb_handle": "CeramicaCleopatraGroup",
+      "ig_handle": "ceramicacleopatra",
+      "snap_handle": null
+    },
+    {
+      "id": "omar_effendi",
+      "name_en": "Omar Effendi",
+      "name_ar": "عمر أفندي",
+      "category": "electronics_home",
+      "filename": "omar_effendi.png",
+      "domains": [
+        "omareffendi.com"
+      ],
+      "wiki_en": "Omar Effendi",
+      "fb_handle": "OmarEffendiOfficial",
+      "ig_handle": null,
+      "snap_handle": null
+    },
+    {
+      "id": "citystars_mall",
+      "name_en": "Citystars Heliopolis",
+      "name_ar": "سيتي ستارز",
+      "category": "shopping_fashion",
+      "filename": "citystars_mall.png",
+      "domains": [
+        "citystars-heliopolis.com.eg"
+      ],
+      "wiki_en": "Citystars",
+      "fb_handle": "CitystarsHeliopolis",
+      "ig_handle": "citystarsheliopolis",
+      "snap_handle": null
+    },
+    {
+      "id": "cairo_festival_city_mall",
+      "name_en": "Cairo Festival City Mall",
+      "name_ar": "كايرو فيستيفال سيتي مول",
+      "category": "shopping_fashion",
+      "filename": "cairo_festival_city_mall.png",
+      "domains": [
+        "cairofestivalcity.com"
+      ],
+      "wiki_en": "Cairo Festival City",
+      "fb_handle": "CairoFestivalCityMall",
+      "ig_handle": "cfcmall",
+      "snap_handle": null
+    },
+    {
+      "id": "mall_of_egypt",
+      "name_en": "Mall of Egypt",
+      "name_ar": "مول مصر",
+      "category": "shopping_fashion",
+      "filename": "mall_of_egypt.png",
+      "domains": [
+        "mallofegypt.com"
+      ],
+      "wiki_en": "Mall of Egypt",
+      "fb_handle": "MallOfEgypt",
+      "ig_handle": "mallofegypt",
+      "snap_handle": null
+    },
+    {
+      "id": "mall_of_arabia_eg",
+      "name_en": "Mall of Arabia Cairo",
+      "name_ar": "مول العرب",
+      "category": "shopping_fashion",
+      "filename": "mall_of_arabia_eg.png",
+      "domains": [
+        "mallofarabia.com.eg"
+      ],
+      "wiki_en": "Mall of Arabia (Cairo)",
+      "fb_handle": "MallOfArabia",
+      "ig_handle": "mallofarabia",
+      "snap_handle": null
+    },
+    {
+      "id": "city_centre_almaza",
+      "name_en": "City Centre Almaza",
+      "name_ar": "سيتي سنتر ألماظة",
+      "category": "shopping_fashion",
+      "filename": "city_centre_almaza.png",
+      "domains": [
+        "citycentrealmaza.com"
+      ],
+      "wiki_en": null,
+      "fb_handle": "CityCentreAlmaza",
+      "ig_handle": "citycentrealmaza",
+      "snap_handle": null
+    },
+    {
+      "id": "auc_cairo",
+      "name_en": "The American University in Cairo",
+      "name_ar": "الجامعة الأمريكية بالقاهرة",
+      "category": "education_universities",
+      "filename": "auc_cairo.png",
+      "domains": [
+        "aucegypt.edu"
+      ],
+      "wiki_en": "American University in Cairo",
+      "fb_handle": "AUCEgypt",
+      "ig_handle": "aucegypt",
+      "snap_handle": null
+    },
+    {
+      "id": "guc_cairo",
+      "name_en": "German University in Cairo",
+      "name_ar": "الجامعة الألمانية بالقاهرة",
+      "category": "education_universities",
+      "filename": "guc_cairo.png",
+      "domains": [
+        "guc.edu.eg"
+      ],
+      "wiki_en": "German University in Cairo",
+      "fb_handle": "GUCEgypt",
+      "ig_handle": "gucegypt",
+      "snap_handle": null
+    },
+    {
+      "id": "aastmt_eg",
+      "name_en": "AASTMT",
+      "name_ar": "الأكاديمية العربية للعلوم والتكنولوجيا",
+      "category": "education_universities",
+      "filename": "aastmt_eg.png",
+      "domains": [
+        "aast.edu"
+      ],
+      "wiki_en": "Arab Academy for Science, Technology & Maritime Transport",
+      "fb_handle": "AASTMTOfficial",
+      "ig_handle": "aastmtofficial",
+      "snap_handle": null
+    },
+    {
+      "id": "british_council_eg",
+      "name_en": "British Council Egypt",
+      "name_ar": "المجلس الثقافي البريطاني",
+      "category": "education_universities",
+      "filename": "british_council_eg.png",
+      "domains": [
+        "britishcouncil.org.eg",
+        "britishcouncil.org"
+      ],
+      "wiki_en": "British Council",
+      "fb_handle": "BritishCouncilEgypt",
+      "ig_handle": "britishcouncilegypt",
+      "snap_handle": null
     }
   ]
 }
