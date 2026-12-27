@@ -3561,3 +3561,115 @@ html:root[data-theme=dark] :is(#root,body) .masroof-period-tab.active {
   padding: 1px 6px !important;
   line-height: 1.2 !important;
 }
+
+/* ===== v92 Final Polish: Planning Modal Rows, Chart Ticks & Expenses Table ===== */
+:is(#root,body) .masroof-plan-modal-window .planning-form > .planning-field-wide {
+  order: 1 !important;
+  grid-column: 1 / -1 !important;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+:is(#root,body) .masroof-plan-modal-window .planning-form > .category-field {
+  order: 5 !important;
+  grid-column: span 1 !important;
+}
+:is(#root,body) .masroof-plan-modal-window .planning-form > .subcategory-field {
+  order: 6 !important;
+  grid-column: span 1 !important;
+}
+:is(#root,body) .masroof-plan-modal-window .planning-form > button.compact-button,
+:is(#root,body) .masroof-plan-modal-window .planning-form > button.save-button {
+  order: 7 !important;
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  min-height: 42px !important;
+}
+:is(#root,body) .reports-page-section .recharts-wrapper .recharts-yAxis .recharts-cartesian-axis-tick-value {
+  font-size: 8.5px !important;
+}
+:is(#root,body) .reports-page-section .recharts-wrapper .recharts-xAxis .recharts-cartesian-axis-tick-value {
+  font-size: 14px !important;
+  transform: translateY(8px) !important;
+}
+:is(#root,body) .expenses-page-section .table-panel th:nth-child(2),
+:is(#root,body) .expenses-page-section .table-panel td:nth-child(2) {
+  width: 14.5% !important;
+  min-width: 84px !important;
+}
+:is(#root,body) .expenses-page-section .table-panel td:nth-child(3) .masroof-amt-wrap {
+  font-size: 16px !important;
+  font-weight: 800 !important;
+}
+
+/* ===== v93 Final Polish: Modals, Charts, Table Amounts & Merchant/Notes Cell ===== */
+:is(#root,body) .masroof-plan-modal-window .planning-form > .planning-field-wide {
+  order: 1 !important;
+  grid-column: 1 / -1 !important;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+:is(#root,body) .masroof-plan-modal-window .planning-form > .category-field {
+  order: 5 !important;
+  grid-column: span 1 !important;
+}
+:is(#root,body) .masroof-plan-modal-window .planning-form > .subcategory-field {
+  order: 6 !important;
+  grid-column: span 1 !important;
+}
+:is(#root,body) .masroof-plan-modal-window .planning-form > button.compact-button,
+:is(#root,body) .masroof-plan-modal-window .planning-form > button.save-button {
+  order: 7 !important;
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  min-height: 42px !important;
+}
+:is(#root,body) .reports-page-section .recharts-wrapper .recharts-yAxis .recharts-cartesian-axis-tick-value {
+  font-size: 8.2px !important;
+}
+:is(#root,body) .reports-page-section .recharts-wrapper .recharts-xAxis .recharts-cartesian-axis-tick-value {
+  font-size: 13.5px !important;
+  transform: translateY(10px) !important;
+}
+:is(#root,body) .expenses-page-section .table-panel th:nth-child(2),
+:is(#root,body) .expenses-page-section .table-panel td:nth-child(2) {
+  width: 13.5% !important;
+  min-width: 78px !important;
+}
+:is(#root,body) .expenses-page-section .table-panel td:nth-child(3) .masroof-amt-wrap {
+  font-size: 16.5px !important;
+  font-weight: 800 !important;
+}
+:is(#root,body) .expenses-page-section .table-panel td:nth-child(4) .masroof-shop-line1 {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  line-height: 1.35 !important;
+}
+:is(#root,body) .expenses-page-section .table-panel td:nth-child(4) .masroof-shop-name-only {
+  font-weight: 700 !important;
+  color: var(--ink) !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+}
+:is(#root,body) .expenses-page-section .table-panel td:nth-child(4) .masroof-shop-line2 {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  margin-top: 4px !important;
+  line-height: 1.35 !important;
+}
+:is(#root,body) .expenses-page-section .table-panel td:nth-child(4) .masroof-receipt-square {
+  width: 28px !important;
+  height: 28px !important;
+  flex: 0 0 28px !important;
+  border-radius: 6px !important;
+  object-fit: cover !important;
+}
+:is(#root,body) .expenses-page-section .table-panel td:nth-child(4) .masroof-restored-small-20 {
+  font-size: 7.2px !important;
+  padding: 1px 6px !important;
+  line-height: 1.2 !important;
+}
