@@ -32,7 +32,11 @@ self.addEventListener("install", (event) => {
       .open(CACHE_NAME)
       .then((cache) =>
         cache
-          .addAll([BASE_PATH, BASE_PATH + "assets/egypt_merchants.json?v=v97-20261227"])
+          .addAll([
+            BASE_PATH,
+            BASE_PATH + "assets/egypt_merchants.json?v=v97-20261227",
+            BASE_PATH + "assets/masroof-logo-navy.png?v=v97-20261227"
+          ])
           .catch(() => cache.add(BASE_PATH).catch(() => undefined))
       )
   );
