@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.2.0",
+  "schema_version": "1.3.0",
   "country": "EG",
   "description": "Egypt & East Cairo malls (New Cairo / 5th Settlement, Madinaty, Al Rehab, Nasr City, Heliopolis, Shubra) merchants mapping file v1.2.0. Includes international fashion, beauty, optics/jewelry, entertainment/cinemas, gyms/clubs, F&B, supermarkets, pharmacies, delivery, transport/fuel, telecom/payments, and Egyptian banks. Place PNG/SVG logos in assets/logos/<id>.png or fall back to brand_color + text_color + initials / fallback_icon.",
   "categories": {
@@ -92,6 +92,36 @@
       "name_en": "Gyms, Fitness & Sports Clubs",
       "default_icon": "dumbbell",
       "default_color": "#0F766E"
+    },
+    "government_utilities": {
+      "name_ar": "خدمات حكومية ومرافق عامة",
+      "name_en": "Government & Public Utilities",
+      "default_icon": "landmark",
+      "default_color": "#1E3A8A"
+    },
+    "medical_hospitals": {
+      "name_ar": "مستشفيات ومعامل وخدمات طبية",
+      "name_en": "Hospitals, Labs & Medical Services",
+      "default_icon": "heart-pulse",
+      "default_color": "#0D9488"
+    },
+    "fresh_produce_butcher": {
+      "name_ar": "خضروات ولحوم ودواجن وعطارة",
+      "name_en": "Produce, Butchers, Poultry & Spices",
+      "default_icon": "shopping-basket",
+      "default_color": "#15803D"
+    },
+    "shipping_services": {
+      "name_ar": "شحن وتوصيل وخدمات خاصة",
+      "name_en": "Shipping, Couriers & Services",
+      "default_icon": "truck",
+      "default_color": "#2563EB"
+    },
+    "education_universities": {
+      "name_ar": "جامعات ومراكز تعليمية",
+      "name_en": "Universities & Education",
+      "default_icon": "graduation-cap",
+      "default_color": "#4F46E5"
     }
   },
   "merchants": [
@@ -7711,6 +7741,2375 @@
       "initials_en": "AS",
       "logo_path": "assets/logos/asmak_seafood.png",
       "fallback_icon": "utensils"
+    },
+    {
+      "id": "digital_egypt",
+      "name_ar": "مصر الرقمية",
+      "name_en": "Digital Egypt",
+      "category": "government_utilities",
+      "keywords": [
+        "مصر الرقمية",
+        "منصة مصر الرقمية",
+        "بوابة مصر الرقمية",
+        "digital egypt"
+      ],
+      "brand_color": "#1E3A8A",
+      "text_color": "#FFFFFF",
+      "initials_ar": "مر",
+      "initials_en": "DE",
+      "logo_path": "assets/logos/digital_egypt.png",
+      "fallback_icon": "landmark"
+    },
+    {
+      "id": "egypt_post",
+      "name_ar": "البريد المصري",
+      "name_en": "Egypt Post",
+      "category": "government_utilities",
+      "keywords": [
+        "البريد المصري",
+        "مكتب بريد",
+        "هيئة البريد",
+        "ايزي باي",
+        "egypt post",
+        "easy pay"
+      ],
+      "brand_color": "#15803D",
+      "text_color": "#FFFFFF",
+      "initials_ar": "بم",
+      "initials_en": "EP",
+      "logo_path": "assets/logos/egypt_post.png",
+      "fallback_icon": "landmark"
+    },
+    {
+      "id": "cairo_metro",
+      "name_ar": "مترو أنفاق القاهرة",
+      "name_en": "Cairo Metro",
+      "category": "transport_fuel",
+      "keywords": [
+        "مترو الانفاق",
+        "تذكرة مترو",
+        "اشتراك المترو",
+        "مترو القاهرة",
+        "cairo metro"
+      ],
+      "brand_color": "#B91C1C",
+      "text_color": "#FFFFFF",
+      "initials_ar": "مأ",
+      "initials_en": "CM",
+      "logo_path": "assets/logos/cairo_metro.png",
+      "fallback_icon": "car"
+    },
+    {
+      "id": "egyptian_railways",
+      "name_ar": "سكك حديد مصر",
+      "name_en": "Egyptian National Railways",
+      "category": "transport_fuel",
+      "keywords": [
+        "سكك حديد مصر",
+        "سكة حديد",
+        "تذكرة قطار",
+        "قطار VIP",
+        "قطار تالجو",
+        "enr",
+        "egyptian railways"
+      ],
+      "brand_color": "#1E40AF",
+      "text_color": "#FFFFFF",
+      "initials_ar": "سح",
+      "initials_en": "EN",
+      "logo_path": "assets/logos/egyptian_railways.png",
+      "fallback_icon": "car"
+    },
+    {
+      "id": "egypt_traffic",
+      "name_ar": "بوابة مرور مصر",
+      "name_en": "Egypt Traffic Portal",
+      "category": "government_utilities",
+      "keywords": [
+        "مرور مصر",
+        "مخالفات المرور",
+        "تجديد رخصة",
+        "نيابة المرور",
+        "بوابة المرور",
+        "traffic violations"
+      ],
+      "brand_color": "#1E3A8A",
+      "text_color": "#FFFFFF",
+      "initials_ar": "بم",
+      "initials_en": "ET",
+      "logo_path": "assets/logos/egypt_traffic.png",
+      "fallback_icon": "landmark"
+    },
+    {
+      "id": "egypt_tax",
+      "name_ar": "مصلحة الضرائب المصرية",
+      "name_en": "Egyptian Tax Authority",
+      "category": "government_utilities",
+      "keywords": [
+        "مصلحة الضرائب",
+        "الضرائب المصرية",
+        "ضريبة الدخل",
+        "الفاتورة الالكترونية",
+        "eta",
+        "incometax"
+      ],
+      "brand_color": "#0F172A",
+      "text_color": "#FFFFFF",
+      "initials_ar": "مض",
+      "initials_en": "ET",
+      "logo_path": "assets/logos/egypt_tax.png",
+      "fallback_icon": "landmark"
+    },
+    {
+      "id": "social_insurance_eg",
+      "name_ar": "التأمينات الاجتماعية",
+      "name_en": "National Organization for Social Insurance",
+      "category": "government_utilities",
+      "keywords": [
+        "التأمينات الاجتماعية",
+        "هيئة التأمينات",
+        "تأمينات ومعاشات",
+        "nosi"
+      ],
+      "brand_color": "#0369A1",
+      "text_color": "#FFFFFF",
+      "initials_ar": "تا",
+      "initials_en": "NO",
+      "logo_path": "assets/logos/social_insurance_eg.png",
+      "fallback_icon": "landmark"
+    },
+    {
+      "id": "shaher_aqary",
+      "name_ar": "مصلحة الشهر العقاري",
+      "name_en": "Real Estate Publicity Department",
+      "category": "government_utilities",
+      "keywords": [
+        "الشهر العقاري",
+        "توكيل شهر عقاري",
+        "توثيق عقد",
+        "مكتب توثيق"
+      ],
+      "brand_color": "#334155",
+      "text_color": "#FFFFFF",
+      "initials_ar": "مش",
+      "initials_en": "RE",
+      "logo_path": "assets/logos/shaher_aqary.png",
+      "fallback_icon": "landmark"
+    },
+    {
+      "id": "eehc_electricity",
+      "name_ar": "شركة الكهرباء المصرية",
+      "name_en": "Egyptian Electricity Holding Co",
+      "category": "government_utilities",
+      "keywords": [
+        "فاتورة الكهرباء",
+        "شحن كارت الكهرباء",
+        "شركة الكهرباء",
+        "كهرباء شمال القاهرة",
+        "كهرباء جنوب القاهرة",
+        "eehc"
+      ],
+      "brand_color": "#D97706",
+      "text_color": "#FFFFFF",
+      "initials_ar": "شك",
+      "initials_en": "EE",
+      "logo_path": "assets/logos/eehc_electricity.png",
+      "fallback_icon": "landmark"
+    },
+    {
+      "id": "hcww_water",
+      "name_ar": "الشركة القابضة لمياه الشرب",
+      "name_en": "Holding Company for Water & Wastewater",
+      "category": "government_utilities",
+      "keywords": [
+        "فاتورة المياه",
+        "شركة المياه",
+        "مياه الشرب",
+        "تطبيق قراءتي",
+        "hcww"
+      ],
+      "brand_color": "#0284C7",
+      "text_color": "#FFFFFF",
+      "initials_ar": "شق",
+      "initials_en": "HC",
+      "logo_path": "assets/logos/hcww_water.png",
+      "fallback_icon": "landmark"
+    },
+    {
+      "id": "petrotrade_gas",
+      "name_ar": "بتروتريد للغاز",
+      "name_en": "Petrotrade Gas",
+      "category": "government_utilities",
+      "keywords": [
+        "بتروتريد",
+        "فاتورة الغاز",
+        "قراءة الغاز",
+        "بتروتريد غاز",
+        "petrotrade"
+      ],
+      "brand_color": "#EA580C",
+      "text_color": "#FFFFFF",
+      "initials_ar": "بل",
+      "initials_en": "PG",
+      "logo_path": "assets/logos/petrotrade_gas.png",
+      "fallback_icon": "landmark"
+    },
+    {
+      "id": "natgas_eg",
+      "name_ar": "ناتجاس",
+      "name_en": "NATGAS",
+      "category": "government_utilities",
+      "keywords": [
+        "ناتجاس",
+        "شركة ناتجاس",
+        "غاز ناتجاس",
+        "natgas"
+      ],
+      "brand_color": "#0284C7",
+      "text_color": "#FFFFFF",
+      "initials_ar": "نا",
+      "initials_en": "NAT",
+      "logo_path": "assets/logos/natgas_eg.png",
+      "fallback_icon": "landmark"
+    },
+    {
+      "id": "egypt_gas",
+      "name_ar": "غاز مصر",
+      "name_en": "Egypt Gas",
+      "category": "government_utilities",
+      "keywords": [
+        "غاز مصر",
+        "شركة غاز مصر",
+        "egypt gas"
+      ],
+      "brand_color": "#0369A1",
+      "text_color": "#FFFFFF",
+      "initials_ar": "غم",
+      "initials_en": "EG",
+      "logo_path": "assets/logos/egypt_gas.png",
+      "fallback_icon": "landmark"
+    },
+    {
+      "id": "nuca_gov",
+      "name_ar": "هيئة المجتمعات العمرانية",
+      "name_en": "New Urban Communities Authority",
+      "category": "government_utilities",
+      "keywords": [
+        "هيئة المجتمعات العمرانية",
+        "جهاز المدينة",
+        "جهاز التجمع",
+        "جهاز زايد",
+        "جهاز اكتوبر",
+        "nuca"
+      ],
+      "brand_color": "#1E3A8A",
+      "text_color": "#FFFFFF",
+      "initials_ar": "هم",
+      "initials_en": "NU",
+      "logo_path": "assets/logos/nuca_gov.png",
+      "fallback_icon": "landmark"
+    },
+    {
+      "id": "khales_payments",
+      "name_ar": "خالص للمدفوعات",
+      "name_en": "Khales",
+      "category": "telecom_payments",
+      "keywords": [
+        "خالص",
+        "مدفوعات خالص",
+        "اي فاينانس",
+        "khales",
+        "efinance"
+      ],
+      "brand_color": "#0F766E",
+      "text_color": "#FFFFFF",
+      "initials_ar": "خل",
+      "initials_en": "KHA",
+      "logo_path": "assets/logos/khales_payments.png",
+      "fallback_icon": "smartphone"
+    },
+    {
+      "id": "tazkarti",
+      "name_ar": "تذكرتي",
+      "name_en": "Tazkarti",
+      "category": "entertainment_cinema",
+      "keywords": [
+        "تذكرتي",
+        "حجز تذكرتي",
+        "tazkarti"
+      ],
+      "brand_color": "#15803D",
+      "text_color": "#FFFFFF",
+      "initials_ar": "تذ",
+      "initials_en": "TAZ",
+      "logo_path": "assets/logos/tazkarti.png",
+      "fallback_icon": "clapperboard"
+    },
+    {
+      "id": "al_mokhtabar",
+      "name_ar": "معامل المختبر",
+      "name_en": "Al Mokhtabar Labs",
+      "category": "medical_hospitals",
+      "keywords": [
+        "المختبر",
+        "معمل المختبر",
+        "معامل المختبر",
+        "تحاليل المختبر",
+        "al mokhtabar",
+        "mokhtabar"
+      ],
+      "brand_color": "#DC2626",
+      "text_color": "#FFFFFF",
+      "initials_ar": "مم",
+      "initials_en": "ML",
+      "logo_path": "assets/logos/al_mokhtabar.png",
+      "fallback_icon": "heart-pulse"
+    },
+    {
+      "id": "al_borg_lab",
+      "name_ar": "معامل البرج",
+      "name_en": "Al Borg Diagnostics",
+      "category": "medical_hospitals",
+      "keywords": [
+        "معمل البرج",
+        "معامل البرج",
+        "تحاليل البرج",
+        "البرج سكان",
+        "al borg lab",
+        "alborg"
+      ],
+      "brand_color": "#1E3A8A",
+      "text_color": "#FFFFFF",
+      "initials_ar": "مب",
+      "initials_en": "BD",
+      "logo_path": "assets/logos/al_borg_lab.png",
+      "fallback_icon": "heart-pulse"
+    },
+    {
+      "id": "alfa_scan",
+      "name_ar": "ألفا سكان ومعامل ألفا",
+      "name_en": "Alfa Scan & Labs",
+      "category": "medical_hospitals",
+      "keywords": [
+        "الفا سكان",
+        "ألفا سكان",
+        "معمل الفا",
+        "معامل الفا",
+        "alfa scan",
+        "alfa lab"
+      ],
+      "brand_color": "#0284C7",
+      "text_color": "#FFFFFF",
+      "initials_ar": "أس",
+      "initials_en": "AS",
+      "logo_path": "assets/logos/alfa_scan.png",
+      "fallback_icon": "heart-pulse"
+    },
+    {
+      "id": "cairo_scan",
+      "name_ar": "كايرو سكان",
+      "name_en": "Cairo Scan",
+      "category": "medical_hospitals",
+      "keywords": [
+        "كايرو سكان",
+        "مركز كايرو سكان",
+        "اشعة كايرو سكان",
+        "cairo scan"
+      ],
+      "brand_color": "#0369A1",
+      "text_color": "#FFFFFF",
+      "initials_ar": "كس",
+      "initials_en": "CS",
+      "logo_path": "assets/logos/cairo_scan.png",
+      "fallback_icon": "heart-pulse"
+    },
+    {
+      "id": "royal_lab",
+      "name_ar": "رويال لاب",
+      "name_en": "Royal Lab",
+      "category": "medical_hospitals",
+      "keywords": [
+        "رويال لاب",
+        "معمل رويال لاب",
+        "royal lab"
+      ],
+      "brand_color": "#4F46E5",
+      "text_color": "#FFFFFF",
+      "initials_ar": "رل",
+      "initials_en": "RL",
+      "logo_path": "assets/logos/royal_lab.png",
+      "fallback_icon": "heart-pulse"
+    },
+    {
+      "id": "cleopatra_hospitals",
+      "name_ar": "مستشفيات كليوباترا",
+      "name_en": "Cleopatra Hospitals Group",
+      "category": "medical_hospitals",
+      "keywords": [
+        "مستشفى كليوباترا",
+        "مستشفى الشروق",
+        "مستشفى النيل بدراوي",
+        "مستشفى القاهرة التخصصي",
+        "cleopatra hospital"
+      ],
+      "brand_color": "#0D9488",
+      "text_color": "#FFFFFF",
+      "initials_ar": "مك",
+      "initials_en": "CH",
+      "logo_path": "assets/logos/cleopatra_hospitals.png",
+      "fallback_icon": "heart-pulse"
+    },
+    {
+      "id": "dar_al_fouad",
+      "name_ar": "مستشفى دار الفؤاد",
+      "name_en": "Dar Al Fouad Hospital",
+      "category": "medical_hospitals",
+      "keywords": [
+        "دار الفؤاد",
+        "مستشفى دار الفؤاد",
+        "dar al fouad"
+      ],
+      "brand_color": "#1E3A8A",
+      "text_color": "#FFFFFF",
+      "initials_ar": "مد",
+      "initials_en": "DF",
+      "logo_path": "assets/logos/dar_al_fouad.png",
+      "fallback_icon": "heart-pulse"
+    },
+    {
+      "id": "saudi_german_hospital",
+      "name_ar": "المستشفى السعودي الألماني",
+      "name_en": "Saudi German Hospital Cairo",
+      "category": "medical_hospitals",
+      "keywords": [
+        "السعودي الالماني",
+        "المستشفى السعودي الألماني",
+        "saudi german hospital",
+        "sgh cairo"
+      ],
+      "brand_color": "#15803D",
+      "text_color": "#FFFFFF",
+      "initials_ar": "مس",
+      "initials_en": "SG",
+      "logo_path": "assets/logos/saudi_german_hospital.png",
+      "fallback_icon": "heart-pulse"
+    },
+    {
+      "id": "assalam_international",
+      "name_ar": "مستشفى السلام الدولي",
+      "name_en": "As-Salam International Hospital",
+      "category": "medical_hospitals",
+      "keywords": [
+        "السلام الدولي",
+        "مستشفى السلام الدولي",
+        "as-salam international"
+      ],
+      "brand_color": "#0284C7",
+      "text_color": "#FFFFFF",
+      "initials_ar": "مس",
+      "initials_en": "AS",
+      "logo_path": "assets/logos/assalam_international.png",
+      "fallback_icon": "heart-pulse"
+    },
+    {
+      "id": "air_force_hospital",
+      "name_ar": "المستشفى الجوي التخصصي",
+      "name_en": "Air Force Specialized Hospital",
+      "category": "medical_hospitals",
+      "keywords": [
+        "المستشفى الجوي",
+        "الجوي التخصصي",
+        "air force hospital",
+        "afsh"
+      ],
+      "brand_color": "#1E3A8A",
+      "text_color": "#FFFFFF",
+      "initials_ar": "مج",
+      "initials_en": "AF",
+      "logo_path": "assets/logos/air_force_hospital.png",
+      "fallback_icon": "heart-pulse"
+    },
+    {
+      "id": "wadi_el_neel_hospital",
+      "name_ar": "مستشفى وادي النيل",
+      "name_en": "Wadi El Neel Hospital",
+      "category": "medical_hospitals",
+      "keywords": [
+        "مستشفى وادي النيل",
+        "wadi el neel hospital"
+      ],
+      "brand_color": "#0F766E",
+      "text_color": "#FFFFFF",
+      "initials_ar": "مو",
+      "initials_en": "WN",
+      "logo_path": "assets/logos/wadi_el_neel_hospital.png",
+      "fallback_icon": "heart-pulse"
+    },
+    {
+      "id": "hospital_57357",
+      "name_ar": "مستشفى 57357",
+      "name_en": "Children's Cancer Hospital 57357",
+      "category": "medical_hospitals",
+      "keywords": [
+        "57357",
+        "مستشفى 57357",
+        "تبرع 57357"
+      ],
+      "brand_color": "#EA580C",
+      "text_color": "#FFFFFF",
+      "initials_ar": "م5",
+      "initials_en": "CS",
+      "logo_path": "assets/logos/hospital_57357.png",
+      "fallback_icon": "heart-pulse"
+    },
+    {
+      "id": "magdi_yacoub_heart",
+      "name_ar": "مؤسسة مجدي يعقوب للقلب",
+      "name_en": "Magdi Yacoub Heart Foundation",
+      "category": "medical_hospitals",
+      "keywords": [
+        "مجدي يعقوب",
+        "مؤسسة مجدي يعقوب",
+        "مركز اسوان للقلب",
+        "magdi yacoub"
+      ],
+      "brand_color": "#DC2626",
+      "text_color": "#FFFFFF",
+      "initials_ar": "مم",
+      "initials_en": "MY",
+      "logo_path": "assets/logos/magdi_yacoub_heart.png",
+      "fallback_icon": "heart-pulse"
+    },
+    {
+      "id": "baheya_foundation",
+      "name_ar": "مؤسسة بهية",
+      "name_en": "Baheya Foundation",
+      "category": "medical_hospitals",
+      "keywords": [
+        "مستشفى بهية",
+        "مؤسسة بهية",
+        "تبرع بهية",
+        "baheya"
+      ],
+      "brand_color": "#DB2777",
+      "text_color": "#FFFFFF",
+      "initials_ar": "مب",
+      "initials_en": "BF",
+      "logo_path": "assets/logos/baheya_foundation.png",
+      "fallback_icon": "heart-pulse"
+    },
+    {
+      "id": "vezeeta",
+      "name_ar": "فيزيتا",
+      "name_en": "Vezeeta",
+      "category": "medical_hospitals",
+      "keywords": [
+        "فيزيتا",
+        "حجز دكتور فيزيتا",
+        "صيدلية فيزيتا",
+        "vezeeta"
+      ],
+      "brand_color": "#0284C7",
+      "text_color": "#FFFFFF",
+      "initials_ar": "في",
+      "initials_en": "VEZ",
+      "logo_path": "assets/logos/vezeeta.png",
+      "fallback_icon": "heart-pulse"
+    },
+    {
+      "id": "chefaa",
+      "name_ar": "شفاء للأدوية",
+      "name_en": "Chefaa",
+      "category": "pharmacy",
+      "keywords": [
+        "شفاء",
+        "تطبيق شفاء",
+        "صيدلية شفاء",
+        "chefaa"
+      ],
+      "brand_color": "#0D9488",
+      "text_color": "#FFFFFF",
+      "initials_ar": "شل",
+      "initials_en": "CHE",
+      "logo_path": "assets/logos/chefaa.png",
+      "fallback_icon": "pill"
+    },
+    {
+      "id": "yodawy",
+      "name_ar": "يداوي",
+      "name_en": "Yodawy",
+      "category": "pharmacy",
+      "keywords": [
+        "يداوي",
+        "تطبيق يداوي",
+        "yodawy"
+      ],
+      "brand_color": "#0284C7",
+      "text_color": "#FFFFFF",
+      "initials_ar": "يد",
+      "initials_en": "YOD",
+      "logo_path": "assets/logos/yodawy.png",
+      "fallback_icon": "pill"
+    },
+    {
+      "id": "khalil_pharmacy",
+      "name_ar": "صيدليات خليل",
+      "name_en": "Khalil Pharmacies",
+      "category": "pharmacy",
+      "keywords": [
+        "صيدلية خليل",
+        "صيدليات خليل",
+        "khalil pharmacy"
+      ],
+      "brand_color": "#0D9488",
+      "text_color": "#FFFFFF",
+      "initials_ar": "صخ",
+      "initials_en": "KP",
+      "logo_path": "assets/logos/khalil_pharmacy.png",
+      "fallback_icon": "pill"
+    },
+    {
+      "id": "abdeen_pharmacy",
+      "name_ar": "صيدليات عابدين",
+      "name_en": "Abdeen Pharmacies",
+      "category": "pharmacy",
+      "keywords": [
+        "صيدلية عابدين",
+        "صيدليات عابدين",
+        "abdeen pharmacy"
+      ],
+      "brand_color": "#15803D",
+      "text_color": "#FFFFFF",
+      "initials_ar": "صع",
+      "initials_en": "AP",
+      "logo_path": "assets/logos/abdeen_pharmacy.png",
+      "fallback_icon": "pill"
+    },
+    {
+      "id": "ezz_eldin_pharmacy",
+      "name_ar": "صيدليات عز الدين",
+      "name_en": "Ezz Eldin Pharmacies",
+      "category": "pharmacy",
+      "keywords": [
+        "صيدلية عز الدين",
+        "صيدليات عز الدين",
+        "ezz eldin pharmacy"
+      ],
+      "brand_color": "#0369A1",
+      "text_color": "#FFFFFF",
+      "initials_ar": "صع",
+      "initials_en": "EE",
+      "logo_path": "assets/logos/ezz_eldin_pharmacy.png",
+      "fallback_icon": "pill"
+    },
+    {
+      "id": "care_pharmacy",
+      "name_ar": "صيدليات كير",
+      "name_en": "Care Pharmacies",
+      "category": "pharmacy",
+      "keywords": [
+        "صيدلية كير",
+        "صيدليات كير",
+        "care pharmacy"
+      ],
+      "brand_color": "#0284C7",
+      "text_color": "#FFFFFF",
+      "initials_ar": "صك",
+      "initials_en": "CP",
+      "logo_path": "assets/logos/care_pharmacy.png",
+      "fallback_icon": "pill"
+    },
+    {
+      "id": "el_teby_pharmacy",
+      "name_ar": "صيدليات الطيبي",
+      "name_en": "El Teby Pharmacies",
+      "category": "pharmacy",
+      "keywords": [
+        "صيدلية الطيبي",
+        "صيدليات الطيبي",
+        "el teby pharmacy"
+      ],
+      "brand_color": "#0F766E",
+      "text_color": "#FFFFFF",
+      "initials_ar": "صط",
+      "initials_en": "TP",
+      "logo_path": "assets/logos/el_teby_pharmacy.png",
+      "fallback_icon": "pill"
+    },
+    {
+      "id": "abou_ziada_pharmacy",
+      "name_ar": "صيدليات أبو زيادة",
+      "name_en": "Abou Ziada Pharmacies",
+      "category": "pharmacy",
+      "keywords": [
+        "صيدلية ابو زيادة",
+        "صيدليات أبو زيادة",
+        "abou ziada pharmacy"
+      ],
+      "brand_color": "#15803D",
+      "text_color": "#FFFFFF",
+      "initials_ar": "صأ",
+      "initials_en": "AZ",
+      "logo_path": "assets/logos/abou_ziada_pharmacy.png",
+      "fallback_icon": "pill"
+    },
+    {
+      "id": "bosta",
+      "name_ar": "بوسطة للشحن",
+      "name_en": "Bosta",
+      "category": "shipping_services",
+      "keywords": [
+        "بوسطة",
+        "شحن بوسطة",
+        "مندوب بوسطة",
+        "bosta"
+      ],
+      "brand_color": "#E11D48",
+      "text_color": "#FFFFFF",
+      "initials_ar": "بل",
+      "initials_en": "BOS",
+      "logo_path": "assets/logos/bosta.png",
+      "fallback_icon": "truck"
+    },
+    {
+      "id": "mylerz",
+      "name_ar": "مايلرز للشحن",
+      "name_en": "Mylerz",
+      "category": "shipping_services",
+      "keywords": [
+        "مايلرز",
+        "شحن مايلرز",
+        "mylerz"
+      ],
+      "brand_color": "#DC2626",
+      "text_color": "#FFFFFF",
+      "initials_ar": "مل",
+      "initials_en": "MYL",
+      "logo_path": "assets/logos/mylerz.png",
+      "fallback_icon": "truck"
+    },
+    {
+      "id": "aramex_eg",
+      "name_ar": "أرامكس",
+      "name_en": "Aramex",
+      "category": "shipping_services",
+      "keywords": [
+        "ارامكس",
+        "أرامكس",
+        "شحن ارامكس",
+        "aramex"
+      ],
+      "brand_color": "#DC2626",
+      "text_color": "#FFFFFF",
+      "initials_ar": "أر",
+      "initials_en": "ARA",
+      "logo_path": "assets/logos/aramex_eg.png",
+      "fallback_icon": "truck"
+    },
+    {
+      "id": "dhl_eg",
+      "name_ar": "دي إتش إل",
+      "name_en": "DHL Express",
+      "category": "shipping_services",
+      "keywords": [
+        "دي اتش ال",
+        "شحن dhl",
+        "dhl",
+        "dhl express"
+      ],
+      "brand_color": "#FACC15",
+      "text_color": "#111827",
+      "initials_ar": "دإ",
+      "initials_en": "DE",
+      "logo_path": "assets/logos/dhl_eg.png",
+      "fallback_icon": "truck"
+    },
+    {
+      "id": "fedex_eg",
+      "name_ar": "فيديكس",
+      "name_en": "FedEx",
+      "category": "shipping_services",
+      "keywords": [
+        "فيديكس",
+        "شحن فيديكس",
+        "fedex"
+      ],
+      "brand_color": "#4C1D95",
+      "text_color": "#FFFFFF",
+      "initials_ar": "في",
+      "initials_en": "FED",
+      "logo_path": "assets/logos/fedex_eg.png",
+      "fallback_icon": "truck"
+    },
+    {
+      "id": "smsa_express",
+      "name_ar": "سمسا إكسبريس",
+      "name_en": "SMSA Express",
+      "category": "shipping_services",
+      "keywords": [
+        "سمسا",
+        "شحن سمسا",
+        "smsa",
+        "smsa express"
+      ],
+      "brand_color": "#4F46E5",
+      "text_color": "#FFFFFF",
+      "initials_ar": "سإ",
+      "initials_en": "SE",
+      "logo_path": "assets/logos/smsa_express.png",
+      "fallback_icon": "truck"
+    },
+    {
+      "id": "yalla_super_app",
+      "name_ar": "يلا سوبر آب",
+      "name_en": "Yalla Super App",
+      "category": "telecom_payments",
+      "keywords": [
+        "يلا سوبر اب",
+        "كارت يلا",
+        "تطبيق يلا",
+        "yalla super app",
+        "yalla card"
+      ],
+      "brand_color": "#0284C7",
+      "text_color": "#FFFFFF",
+      "initials_ar": "يس",
+      "initials_en": "YS",
+      "logo_path": "assets/logos/yalla_super_app.png",
+      "fallback_icon": "smartphone"
+    },
+    {
+      "id": "paymob",
+      "name_ar": "باي موب",
+      "name_en": "Paymob",
+      "category": "telecom_payments",
+      "keywords": [
+        "باي موب",
+        "دفع باي موب",
+        "paymob"
+      ],
+      "brand_color": "#1D4ED8",
+      "text_color": "#FFFFFF",
+      "initials_ar": "بم",
+      "initials_en": "PAY",
+      "logo_path": "assets/logos/paymob.png",
+      "fallback_icon": "smartphone"
+    },
+    {
+      "id": "kashier",
+      "name_ar": "كاشير للمدفوعات",
+      "name_en": "Kashier",
+      "category": "telecom_payments",
+      "keywords": [
+        "كاشير",
+        "مدفوعات كاشير",
+        "kashier"
+      ],
+      "brand_color": "#0F172A",
+      "text_color": "#FFFFFF",
+      "initials_ar": "كل",
+      "initials_en": "KAS",
+      "logo_path": "assets/logos/kashier.png",
+      "fallback_icon": "smartphone"
+    },
+    {
+      "id": "thndr_invest",
+      "name_ar": "ثاندر للاستثمار",
+      "name_en": "Thndr",
+      "category": "banks",
+      "keywords": [
+        "ثاندر",
+        "تطبيق ثاندر",
+        "بورصة ثاندر",
+        "thndr"
+      ],
+      "brand_color": "#16A34A",
+      "text_color": "#FFFFFF",
+      "initials_ar": "ثل",
+      "initials_en": "THN",
+      "logo_path": "assets/logos/thndr_invest.png",
+      "fallback_icon": "landmark"
+    },
+    {
+      "id": "moneyfellows",
+      "name_ar": "ماني فيلوز",
+      "name_en": "MoneyFellows",
+      "category": "banks",
+      "keywords": [
+        "ماني فيلوز",
+        "جمعية ماني فيلوز",
+        "moneyfellows"
+      ],
+      "brand_color": "#15803D",
+      "text_color": "#FFFFFF",
+      "initials_ar": "مف",
+      "initials_en": "MON",
+      "logo_path": "assets/logos/moneyfellows.png",
+      "fallback_icon": "landmark"
+    },
+    {
+      "id": "credit_agricole_eg",
+      "name_ar": "بنك كريدي أجريكول",
+      "name_en": "Crédit Agricole Egypt",
+      "category": "banks",
+      "keywords": [
+        "كريدي اجريكول",
+        "بنك كريدي اجريكول",
+        "credit agricole",
+        "banki"
+      ],
+      "brand_color": "#0D9488",
+      "text_color": "#FFFFFF",
+      "initials_ar": "بك",
+      "initials_en": "CD",
+      "logo_path": "assets/logos/credit_agricole_eg.png",
+      "fallback_icon": "landmark"
+    },
+    {
+      "id": "emirates_nbd_eg",
+      "name_ar": "بنك الإمارات دبي الوطني",
+      "name_en": "Emirates NBD Egypt",
+      "category": "banks",
+      "keywords": [
+        "الامارات دبي الوطني",
+        "بنك الامارات دبي",
+        "emirates nbd"
+      ],
+      "brand_color": "#1E3A8A",
+      "text_color": "#FFFFFF",
+      "initials_ar": "بإ",
+      "initials_en": "EN",
+      "logo_path": "assets/logos/emirates_nbd_eg.png",
+      "fallback_icon": "landmark"
+    },
+    {
+      "id": "mashreq_eg",
+      "name_ar": "بنك المشرق",
+      "name_en": "Mashreq Bank Egypt",
+      "category": "banks",
+      "keywords": [
+        "بنك المشرق",
+        "المشرق نيو",
+        "mashreq",
+        "mashreq neo"
+      ],
+      "brand_color": "#EA580C",
+      "text_color": "#FFFFFF",
+      "initials_ar": "بم",
+      "initials_en": "MB",
+      "logo_path": "assets/logos/mashreq_eg.png",
+      "fallback_icon": "landmark"
+    },
+    {
+      "id": "arab_bank_eg",
+      "name_ar": "البنك العربي",
+      "name_en": "Arab Bank Egypt",
+      "category": "banks",
+      "keywords": [
+        "البنك العربي",
+        "عربي اونلاين",
+        "arab bank"
+      ],
+      "brand_color": "#1D4ED8",
+      "text_color": "#FFFFFF",
+      "initials_ar": "بع",
+      "initials_en": "AB",
+      "logo_path": "assets/logos/arab_bank_eg.png",
+      "fallback_icon": "landmark"
+    },
+    {
+      "id": "saib_bank",
+      "name_ar": "بنك سايب",
+      "name_en": "saib Bank",
+      "category": "banks",
+      "keywords": [
+        "بنك سايب",
+        "الشركة المصرفية العربية",
+        "saib",
+        "saib bank"
+      ],
+      "brand_color": "#0284C7",
+      "text_color": "#FFFFFF",
+      "initials_ar": "بس",
+      "initials_en": "SB",
+      "logo_path": "assets/logos/saib_bank.png",
+      "fallback_icon": "landmark"
+    },
+    {
+      "id": "housing_dev_bank",
+      "name_ar": "بنك التعمير والإسكان",
+      "name_en": "Housing & Development Bank",
+      "category": "banks",
+      "keywords": [
+        "بنك التعمير والاسكان",
+        "التعمير والإسكان",
+        "hdb",
+        "hdbank"
+      ],
+      "brand_color": "#B45309",
+      "text_color": "#FFFFFF",
+      "initials_ar": "بت",
+      "initials_en": "HD",
+      "logo_path": "assets/logos/housing_dev_bank.png",
+      "fallback_icon": "landmark"
+    },
+    {
+      "id": "albaik",
+      "name_ar": "البيك",
+      "name_en": "AlBaik",
+      "category": "restaurant",
+      "keywords": [
+        "البيك",
+        "مسحب البيك",
+        "بروست البيك",
+        "albaik",
+        "al baik"
+      ],
+      "brand_color": "#DC2626",
+      "text_color": "#FFFFFF",
+      "initials_ar": "بي",
+      "initials_en": "ALB",
+      "logo_path": "assets/logos/albaik.png",
+      "fallback_icon": "utensils"
+    },
+    {
+      "id": "neama_restaurant",
+      "name_ar": "نعمة",
+      "name_en": "Neama",
+      "category": "restaurant",
+      "keywords": [
+        "نعمة",
+        "فول نعمة",
+        "مطعم نعمة",
+        "نعمة العجوزة",
+        "neama"
+      ],
+      "brand_color": "#15803D",
+      "text_color": "#FFFFFF",
+      "initials_ar": "نع",
+      "initials_en": "NEA",
+      "logo_path": "assets/logos/neama_restaurant.png",
+      "fallback_icon": "utensils"
+    },
+    {
+      "id": "el_tabei_el_domiaty",
+      "name_ar": "التابعي الدمياطي",
+      "name_en": "El Tabei El Domiaty",
+      "category": "restaurant",
+      "keywords": [
+        "التابعي الدمياطي",
+        "التابعي",
+        "فول التابعي",
+        "el tabei"
+      ],
+      "brand_color": "#CA4C0A",
+      "text_color": "#FFFFFF",
+      "initials_ar": "تد",
+      "initials_en": "TD",
+      "logo_path": "assets/logos/el_tabei_el_domiaty.png",
+      "fallback_icon": "utensils"
+    },
+    {
+      "id": "gahsh_foul",
+      "name_ar": "جحش للفول والطعمية",
+      "name_en": "Gahsh",
+      "category": "restaurant",
+      "keywords": [
+        "مطعم جحش",
+        "فول جحش",
+        "جحش السيدة زينب",
+        "gahsh"
+      ],
+      "brand_color": "#166534",
+      "text_color": "#FFFFFF",
+      "initials_ar": "جل",
+      "initials_en": "GAH",
+      "logo_path": "assets/logos/gahsh_foul.png",
+      "fallback_icon": "utensils"
+    },
+    {
+      "id": "el_baghl_foul",
+      "name_ar": "مطعم البغل",
+      "name_en": "El Baghl Restaurant",
+      "category": "restaurant",
+      "keywords": [
+        "مطعم البغل",
+        "فول البغل",
+        "el baghl"
+      ],
+      "brand_color": "#B45309",
+      "text_color": "#FFFFFF",
+      "initials_ar": "مب",
+      "initials_en": "BR",
+      "logo_path": "assets/logos/el_baghl_foul.png",
+      "fallback_icon": "utensils"
+    },
+    {
+      "id": "koshary_hend",
+      "name_ar": "كشري هند",
+      "name_en": "Koshary Hend",
+      "category": "restaurant",
+      "keywords": [
+        "كشري هند",
+        "هند للكشري",
+        "koshary hend"
+      ],
+      "brand_color": "#DC2626",
+      "text_color": "#FFFFFF",
+      "initials_ar": "كه",
+      "initials_en": "KH",
+      "logo_path": "assets/logos/koshary_hend.png",
+      "fallback_icon": "utensils"
+    },
+    {
+      "id": "tom_and_basal",
+      "name_ar": "توم آند بصل",
+      "name_en": "Tom & Basal",
+      "category": "restaurant",
+      "keywords": [
+        "توم اند بصل",
+        "كشري توم اند بصل",
+        "tom and basal",
+        "tom & basal"
+      ],
+      "brand_color": "#EA580C",
+      "text_color": "#FFFFFF",
+      "initials_ar": "تآ",
+      "initials_en": "TB",
+      "logo_path": "assets/logos/tom_and_basal.png",
+      "fallback_icon": "utensils"
+    },
+    {
+      "id": "koshary_el_khedive",
+      "name_ar": "كشري الخديوي",
+      "name_en": "Koshary El Khedive",
+      "category": "restaurant",
+      "keywords": [
+        "كشري الخديوي",
+        "الخديوي للكشري",
+        "koshary el khedive"
+      ],
+      "brand_color": "#B45309",
+      "text_color": "#FFFFFF",
+      "initials_ar": "كخ",
+      "initials_en": "KK",
+      "logo_path": "assets/logos/koshary_el_khedive.png",
+      "fallback_icon": "utensils"
+    },
+    {
+      "id": "hawawshi_el_refai",
+      "name_ar": "حواوشي الرفاعي",
+      "name_en": "Hawawshi El Refai",
+      "category": "restaurant",
+      "keywords": [
+        "حواوشي الرفاعي",
+        "الرفاعي عابدين",
+        "hawawshi el refai"
+      ],
+      "brand_color": "#991B1B",
+      "text_color": "#FFFFFF",
+      "initials_ar": "حر",
+      "initials_en": "HR",
+      "logo_path": "assets/logos/hawawshi_el_refai.png",
+      "fallback_icon": "utensils"
+    },
+    {
+      "id": "hawawshi_el_rabie",
+      "name_ar": "حواوشي الربيع",
+      "name_en": "Hawawshi El Rabie",
+      "category": "restaurant",
+      "keywords": [
+        "حواوشي الربيع",
+        "الربيع امبابة",
+        "hawawshi el rabie"
+      ],
+      "brand_color": "#B91C1C",
+      "text_color": "#FFFFFF",
+      "initials_ar": "حر",
+      "initials_en": "HR",
+      "logo_path": "assets/logos/hawawshi_el_rabie.png",
+      "fallback_icon": "utensils"
+    },
+    {
+      "id": "kebda_el_fallah",
+      "name_ar": "كبدة الفلاح",
+      "name_en": "Kebda El Fallah",
+      "category": "restaurant",
+      "keywords": [
+        "كبدة الفلاح",
+        "الفلاح اسكندرية",
+        "kebda el fallah"
+      ],
+      "brand_color": "#15803D",
+      "text_color": "#FFFFFF",
+      "initials_ar": "كف",
+      "initials_en": "KF",
+      "logo_path": "assets/logos/kebda_el_fallah.png",
+      "fallback_icon": "utensils"
+    },
+    {
+      "id": "bahbah_kebda",
+      "name_ar": "بحبح للكبدة والسجق",
+      "name_en": "Bahbah",
+      "category": "restaurant",
+      "keywords": [
+        "مطعم بحبح",
+        "كبدة بحبح",
+        "bahbah"
+      ],
+      "brand_color": "#991B1B",
+      "text_color": "#FFFFFF",
+      "initials_ar": "بل",
+      "initials_en": "BAH",
+      "logo_path": "assets/logos/bahbah_kebda.png",
+      "fallback_icon": "utensils"
+    },
+    {
+      "id": "shawarma_abou_haidar",
+      "name_ar": "شاورما أبو حيدر",
+      "name_en": "Abou Haidar Shawarma",
+      "category": "restaurant",
+      "keywords": [
+        "شاورما ابو حيدر",
+        "أبو حيدر مصر الجديدة",
+        "abou haidar"
+      ],
+      "brand_color": "#C2410C",
+      "text_color": "#FFFFFF",
+      "initials_ar": "شأ",
+      "initials_en": "AH",
+      "logo_path": "assets/logos/shawarma_abou_haidar.png",
+      "fallback_icon": "utensils"
+    },
+    {
+      "id": "semsema_restaurant",
+      "name_ar": "سمسمة",
+      "name_en": "Semsema",
+      "category": "restaurant",
+      "keywords": [
+        "مطعم سمسمة",
+        "شاورما سمسمة",
+        "semsema"
+      ],
+      "brand_color": "#EA580C",
+      "text_color": "#FFFFFF",
+      "initials_ar": "سم",
+      "initials_en": "SEM",
+      "logo_path": "assets/logos/semsema_restaurant.png",
+      "fallback_icon": "utensils"
+    },
+    {
+      "id": "ahl_el_sham",
+      "name_ar": "أهل الشام",
+      "name_en": "Ahl El Sham",
+      "category": "restaurant",
+      "keywords": [
+        "اهل الشام",
+        "أهل الشام",
+        "مطعم اهل الشام",
+        "ahl el sham"
+      ],
+      "brand_color": "#92400E",
+      "text_color": "#FFFFFF",
+      "initials_ar": "أش",
+      "initials_en": "AS",
+      "logo_path": "assets/logos/ahl_el_sham.png",
+      "fallback_icon": "utensils"
+    },
+    {
+      "id": "kadoura_seafood",
+      "name_ar": "أسماك قدورة",
+      "name_en": "Kadoura Seafood",
+      "category": "restaurant",
+      "keywords": [
+        "قدورة",
+        "اسماك قدورة",
+        "مطعم قدورة",
+        "kadoura"
+      ],
+      "brand_color": "#0369A1",
+      "text_color": "#FFFFFF",
+      "initials_ar": "أق",
+      "initials_en": "KS",
+      "logo_path": "assets/logos/kadoura_seafood.png",
+      "fallback_icon": "utensils"
+    },
+    {
+      "id": "asmarket_bahary",
+      "name_ar": "حلقة السمك",
+      "name_en": "Halaket El Samak",
+      "category": "restaurant",
+      "keywords": [
+        "حلقة السمك",
+        "مطعم حلقة السمك",
+        "halaket el samak"
+      ],
+      "brand_color": "#0284C7",
+      "text_color": "#FFFFFF",
+      "initials_ar": "حس",
+      "initials_en": "HS",
+      "logo_path": "assets/logos/asmarket_bahary.png",
+      "fallback_icon": "utensils"
+    },
+    {
+      "id": "wahet_omar",
+      "name_ar": "واحة عمر",
+      "name_en": "Wahet Omar",
+      "category": "restaurant",
+      "keywords": [
+        "واحة عمر",
+        "ريست واحة عمر",
+        "wahet omar"
+      ],
+      "brand_color": "#78350F",
+      "text_color": "#FFFFFF",
+      "initials_ar": "وع",
+      "initials_en": "WO",
+      "logo_path": "assets/logos/wahet_omar.png",
+      "fallback_icon": "utensils"
+    },
+    {
+      "id": "kofta_restaurant",
+      "name_ar": "كوفتا",
+      "name_en": "Kofta",
+      "category": "restaurant",
+      "keywords": [
+        "مطعم كوفتا",
+        "كوفتا",
+        "kofta restaurant"
+      ],
+      "brand_color": "#991B1B",
+      "text_color": "#FFFFFF",
+      "initials_ar": "كو",
+      "initials_en": "KOF",
+      "logo_path": "assets/logos/kofta_restaurant.png",
+      "fallback_icon": "utensils"
+    },
+    {
+      "id": "farghaly_fruits",
+      "name_ar": "عصير فرغلي",
+      "name_en": "Farghaly Fruits",
+      "category": "cafe",
+      "keywords": [
+        "عصير فرغلي",
+        "فرغلي",
+        "مانجو فرغلي",
+        "farghaly",
+        "farghaly fruits"
+      ],
+      "brand_color": "#EA580C",
+      "text_color": "#FFFFFF",
+      "initials_ar": "عف",
+      "initials_en": "FF",
+      "logo_path": "assets/logos/farghaly_fruits.png",
+      "fallback_icon": "coffee"
+    },
+    {
+      "id": "abou_omar_juice",
+      "name_ar": "عصير أبو عمر",
+      "name_en": "Abou Omar Juice",
+      "category": "cafe",
+      "keywords": [
+        "عصير ابو عمر",
+        "أبو عمر للعصائر",
+        "abou omar juice"
+      ],
+      "brand_color": "#16A34A",
+      "text_color": "#FFFFFF",
+      "initials_ar": "عأ",
+      "initials_en": "AO",
+      "logo_path": "assets/logos/abou_omar_juice.png",
+      "fallback_icon": "coffee"
+    },
+    {
+      "id": "mekka_juice",
+      "name_ar": "عصير مكة",
+      "name_en": "Mekka Juice",
+      "category": "cafe",
+      "keywords": [
+        "عصير مكة",
+        "محل عصير مكة",
+        "mekka juice"
+      ],
+      "brand_color": "#D97706",
+      "text_color": "#FFFFFF",
+      "initials_ar": "عم",
+      "initials_en": "MJ",
+      "logo_path": "assets/logos/mekka_juice.png",
+      "fallback_icon": "coffee"
+    },
+    {
+      "id": "el_fishawy_cafe",
+      "name_ar": "قهوة الفيشاوي",
+      "name_en": "El Fishawy Cafe",
+      "category": "cafe",
+      "keywords": [
+        "قهوة الفيشاوي",
+        "الفيشاوي الحسين",
+        "el fishawy"
+      ],
+      "brand_color": "#78350F",
+      "text_color": "#FFFFFF",
+      "initials_ar": "قف",
+      "initials_en": "FC",
+      "logo_path": "assets/logos/el_fishawy_cafe.png",
+      "fallback_icon": "coffee"
+    },
+    {
+      "id": "shaheen_coffee",
+      "name_ar": "بن شاهين",
+      "name_en": "Shaheen Coffee",
+      "category": "cafe",
+      "keywords": [
+        "بن شاهين",
+        "قهوة شاهين",
+        "shaheen coffee"
+      ],
+      "brand_color": "#451A03",
+      "text_color": "#FFFFFF",
+      "initials_ar": "بش",
+      "initials_en": "SC",
+      "logo_path": "assets/logos/shaheen_coffee.png",
+      "fallback_icon": "coffee"
+    },
+    {
+      "id": "al_ameed_coffee",
+      "name_ar": "بن العميد",
+      "name_en": "Al Ameed Coffee",
+      "category": "cafe",
+      "keywords": [
+        "بن العميد",
+        "قهوة العميد",
+        "al ameed coffee"
+      ],
+      "brand_color": "#78350F",
+      "text_color": "#FFFFFF",
+      "initials_ar": "بع",
+      "initials_en": "AC",
+      "logo_path": "assets/logos/al_ameed_coffee.png",
+      "fallback_icon": "coffee"
+    },
+    {
+      "id": "abdel_maaboud_coffee",
+      "name_ar": "بن عبد المعبود",
+      "name_en": "Abdel Maaboud Coffee",
+      "category": "cafe",
+      "keywords": [
+        "بن عبد المعبود",
+        "عبد المعبود",
+        "abdel maaboud"
+      ],
+      "brand_color": "#92400E",
+      "text_color": "#FFFFFF",
+      "initials_ar": "بع",
+      "initials_en": "AM",
+      "logo_path": "assets/logos/abdel_maaboud_coffee.png",
+      "fallback_icon": "coffee"
+    },
+    {
+      "id": "al_rifai_roastery",
+      "name_ar": "محمصة الرفاعي",
+      "name_en": "Al Rifai Roastery",
+      "category": "supermarket",
+      "keywords": [
+        "محمصة الرفاعي",
+        "مكسرات الرفاعي",
+        "al rifai"
+      ],
+      "brand_color": "#78350F",
+      "text_color": "#FFFFFF",
+      "initials_ar": "مر",
+      "initials_en": "RR",
+      "logo_path": "assets/logos/al_rifai_roastery.png",
+      "fallback_icon": "shopping-cart"
+    },
+    {
+      "id": "al_kawthar_dairy",
+      "name_ar": "ألبان الكوثر",
+      "name_en": "Al Kawthar Dairy",
+      "category": "bakery_sweets",
+      "keywords": [
+        "البان الكوثر",
+        "ألبان الكوثر",
+        "جبنة الكوثر",
+        "al kawthar dairy"
+      ],
+      "brand_color": "#0284C7",
+      "text_color": "#FFFFFF",
+      "initials_ar": "أك",
+      "initials_en": "KD",
+      "logo_path": "assets/logos/al_kawthar_dairy.png",
+      "fallback_icon": "cake"
+    },
+    {
+      "id": "el_saeedy_pastry",
+      "name_ar": "حلواني الصعيدي",
+      "name_en": "El Saeedy Pastry",
+      "category": "bakery_sweets",
+      "keywords": [
+        "حلواني الصعيدي",
+        "الصعيدي للحلويات",
+        "مخبز الصعيدي",
+        "el saeedy"
+      ],
+      "brand_color": "#B45309",
+      "text_color": "#FFFFFF",
+      "initials_ar": "حص",
+      "initials_en": "SP",
+      "logo_path": "assets/logos/el_saeedy_pastry.png",
+      "fallback_icon": "cake"
+    },
+    {
+      "id": "el_reda_patisserie",
+      "name_ar": "حلواني الرضا",
+      "name_en": "El Reda Patisserie",
+      "category": "bakery_sweets",
+      "keywords": [
+        "حلواني الرضا",
+        "الرضا للحلويات",
+        "el reda patisserie"
+      ],
+      "brand_color": "#92400E",
+      "text_color": "#FFFFFF",
+      "initials_ar": "حر",
+      "initials_en": "RP",
+      "logo_path": "assets/logos/el_reda_patisserie.png",
+      "fallback_icon": "cake"
+    },
+    {
+      "id": "twinky_sweets",
+      "name_ar": "حلواني توينكي",
+      "name_en": "Twinky Patisserie",
+      "category": "bakery_sweets",
+      "keywords": [
+        "حلواني توينكي",
+        "توينكي",
+        "twinky patisserie"
+      ],
+      "brand_color": "#DB2777",
+      "text_color": "#FFFFFF",
+      "initials_ar": "حت",
+      "initials_en": "TP",
+      "logo_path": "assets/logos/twinky_sweets.png",
+      "fallback_icon": "cake"
+    },
+    {
+      "id": "fluckiger_pastry",
+      "name_ar": "حلواني فلوكيجر",
+      "name_en": "Flückiger Patisserie",
+      "category": "bakery_sweets",
+      "keywords": [
+        "فلوكيجر",
+        "حلواني فلوكيجر",
+        "fluckiger"
+      ],
+      "brand_color": "#7F1D1D",
+      "text_color": "#FFFFFF",
+      "initials_ar": "حف",
+      "initials_en": "FC",
+      "logo_path": "assets/logos/fluckiger_pastry.png",
+      "fallback_icon": "cake"
+    },
+    {
+      "id": "la_reine_pastry",
+      "name_ar": "حلواني لارين",
+      "name_en": "La Reine Patisserie",
+      "category": "bakery_sweets",
+      "keywords": [
+        "حلواني لارين",
+        "لارين",
+        "la reine patisserie"
+      ],
+      "brand_color": "#9D174D",
+      "text_color": "#FFFFFF",
+      "initials_ar": "حل",
+      "initials_en": "LR",
+      "logo_path": "assets/logos/la_reine_pastry.png",
+      "fallback_icon": "cake"
+    },
+    {
+      "id": "bisco_misr",
+      "name_ar": "بسكو مصر",
+      "name_en": "Bisco Misr",
+      "category": "bakery_sweets",
+      "keywords": [
+        "بسكو مصر",
+        "حلواني بسكو مصر",
+        "bisco misr"
+      ],
+      "brand_color": "#DC2626",
+      "text_color": "#FFFFFF",
+      "initials_ar": "بم",
+      "initials_en": "BM",
+      "logo_path": "assets/logos/bisco_misr.png",
+      "fallback_icon": "cake"
+    },
+    {
+      "id": "othaim_markets_eg",
+      "name_ar": "أسواق العثيم",
+      "name_en": "Abdullah Al Othaim Markets",
+      "category": "supermarket",
+      "keywords": [
+        "العثيم",
+        "اسواق العثيم",
+        "أسواق العثيم",
+        "othaim",
+        "othaim markets"
+      ],
+      "brand_color": "#DC2626",
+      "text_color": "#FFFFFF",
+      "initials_ar": "أع",
+      "initials_en": "AO",
+      "logo_path": "assets/logos/othaim_markets_eg.png",
+      "fallback_icon": "shopping-cart"
+    },
+    {
+      "id": "panda_egypt",
+      "name_ar": "بنده مصر",
+      "name_en": "Panda Retail Egypt",
+      "category": "supermarket",
+      "keywords": [
+        "بنده",
+        "هايبر بنده",
+        "سوبرماركت بنده",
+        "panda",
+        "panda egypt"
+      ],
+      "brand_color": "#15803D",
+      "text_color": "#FFFFFF",
+      "initials_ar": "بم",
+      "initials_en": "PR",
+      "logo_path": "assets/logos/panda_egypt.png",
+      "fallback_icon": "shopping-cart"
+    },
+    {
+      "id": "zahran_market",
+      "name_ar": "زهران ماركت",
+      "name_en": "Zahran Market",
+      "category": "supermarket",
+      "keywords": [
+        "زهران ماركت",
+        "سوبرماركت زهران",
+        "zahran market"
+      ],
+      "brand_color": "#EA580C",
+      "text_color": "#FFFFFF",
+      "initials_ar": "زم",
+      "initials_en": "ZM",
+      "logo_path": "assets/logos/zahran_market.png",
+      "fallback_icon": "shopping-cart"
+    },
+    {
+      "id": "el_morshedy_markets",
+      "name_ar": "أسواق المرشدي",
+      "name_en": "El Morshedy Markets",
+      "category": "supermarket",
+      "keywords": [
+        "اسواق المرشدي",
+        "أسواق المرشدي",
+        "المرشدي ماركت",
+        "morshedy market"
+      ],
+      "brand_color": "#1E3A8A",
+      "text_color": "#FFFFFF",
+      "initials_ar": "أم",
+      "initials_en": "MM",
+      "logo_path": "assets/logos/el_morshedy_markets.png",
+      "fallback_icon": "shopping-cart"
+    },
+    {
+      "id": "wesh_el_kheir",
+      "name_ar": "وش الخير ماركت",
+      "name_en": "Wesh El Kheir",
+      "category": "supermarket",
+      "keywords": [
+        "وش الخير",
+        "ماركت وش الخير",
+        "wesh el kheir"
+      ],
+      "brand_color": "#15803D",
+      "text_color": "#FFFFFF",
+      "initials_ar": "وخ",
+      "initials_en": "WK",
+      "logo_path": "assets/logos/wesh_el_kheir.png",
+      "fallback_icon": "shopping-cart"
+    },
+    {
+      "id": "wesh_el_saad",
+      "name_ar": "وش السعد للخضار والفاكهة",
+      "name_en": "Wesh El Saad Produce",
+      "category": "fresh_produce_butcher",
+      "keywords": [
+        "وش السعد",
+        "خضار وش السعد",
+        "فاكهة وش السعد",
+        "wesh el saad"
+      ],
+      "brand_color": "#16A34A",
+      "text_color": "#FFFFFF",
+      "initials_ar": "وس",
+      "initials_en": "WS",
+      "logo_path": "assets/logos/wesh_el_saad.png",
+      "fallback_icon": "shopping-basket"
+    },
+    {
+      "id": "dina_farms",
+      "name_ar": "مزارع دينا",
+      "name_en": "Dina Farms",
+      "category": "fresh_produce_butcher",
+      "keywords": [
+        "مزارع دينا",
+        "حليب مزارع دينا",
+        "سوبرماركت مزارع دينا",
+        "dina farms"
+      ],
+      "brand_color": "#15803D",
+      "text_color": "#FFFFFF",
+      "initials_ar": "مد",
+      "initials_en": "DF",
+      "logo_path": "assets/logos/dina_farms.png",
+      "fallback_icon": "shopping-basket"
+    },
+    {
+      "id": "harraz_spices",
+      "name_ar": "حراز للعطارة والأعشاب",
+      "name_en": "Harraz Herbs & Spices",
+      "category": "fresh_produce_butcher",
+      "keywords": [
+        "عطارة حراز",
+        "حراز للعطارة",
+        "اعشاب حراز",
+        "harraz"
+      ],
+      "brand_color": "#365314",
+      "text_color": "#FFFFFF",
+      "initials_ar": "حل",
+      "initials_en": "HH",
+      "logo_path": "assets/logos/harraz_spices.png",
+      "fallback_icon": "shopping-basket"
+    },
+    {
+      "id": "ragab_el_attar",
+      "name_ar": "رجب العطار",
+      "name_en": "Ragab El Attar",
+      "category": "fresh_produce_butcher",
+      "keywords": [
+        "رجب العطار",
+        "عطارة رجب العطار",
+        "ragab el attar"
+      ],
+      "brand_color": "#78350F",
+      "text_color": "#FFFFFF",
+      "initials_ar": "رع",
+      "initials_en": "RA",
+      "logo_path": "assets/logos/ragab_el_attar.png",
+      "fallback_icon": "shopping-basket"
+    },
+    {
+      "id": "khadr_el_attar",
+      "name_ar": "خضر العطار",
+      "name_en": "Khadr El Attar",
+      "category": "fresh_produce_butcher",
+      "keywords": [
+        "خضر العطار",
+        "عطارة خضر العطار",
+        "khadr el attar"
+      ],
+      "brand_color": "#4D7C0F",
+      "text_color": "#FFFFFF",
+      "initials_ar": "خع",
+      "initials_en": "KA",
+      "logo_path": "assets/logos/khadr_el_attar.png",
+      "fallback_icon": "shopping-basket"
+    },
+    {
+      "id": "shahd_poultry",
+      "name_ar": "شهد للدواجن",
+      "name_en": "Shahd Poultry",
+      "category": "fresh_produce_butcher",
+      "keywords": [
+        "شهد للدواجن",
+        "فراخ شهد",
+        "دواجن شهد",
+        "shahd poultry"
+      ],
+      "brand_color": "#B45309",
+      "text_color": "#FFFFFF",
+      "initials_ar": "شل",
+      "initials_en": "SP",
+      "logo_path": "assets/logos/shahd_poultry.png",
+      "fallback_icon": "shopping-basket"
+    },
+    {
+      "id": "obour_market",
+      "name_ar": "سوق العبور",
+      "name_en": "Obour Wholesale Market",
+      "category": "fresh_produce_butcher",
+      "keywords": [
+        "سوق العبور",
+        "خضار سوق العبور",
+        "فاكهة سوق العبور",
+        "سمك سوق العبور",
+        "obour market"
+      ],
+      "brand_color": "#15803D",
+      "text_color": "#FFFFFF",
+      "initials_ar": "سع",
+      "initials_en": "OW",
+      "logo_path": "assets/logos/obour_market.png",
+      "fallback_icon": "shopping-basket"
+    },
+    {
+      "id": "al_ahly_club",
+      "name_ar": "النادي الأهلي",
+      "name_en": "Al Ahly Sporting Club",
+      "category": "fitness_gym",
+      "keywords": [
+        "النادي الاهلي",
+        "اشتراك النادي الاهلي",
+        "الاهلي الجزيرة",
+        "الاهلي مدينة نصر",
+        "الاهلي الشيخ زايد",
+        "al ahly club"
+      ],
+      "brand_color": "#DC2626",
+      "text_color": "#FFFFFF",
+      "initials_ar": "نأ",
+      "initials_en": "AS",
+      "logo_path": "assets/logos/al_ahly_club.png",
+      "fallback_icon": "dumbbell"
+    },
+    {
+      "id": "zamalek_club",
+      "name_ar": "نادي الزمالك",
+      "name_en": "Zamalek Sporting Club",
+      "category": "fitness_gym",
+      "keywords": [
+        "نادي الزمالك",
+        "اشتراك نادي الزمالك",
+        "zamalek sc",
+        "zamalek club"
+      ],
+      "brand_color": "#B91C1C",
+      "text_color": "#FFFFFF",
+      "initials_ar": "نز",
+      "initials_en": "ZS",
+      "logo_path": "assets/logos/zamalek_club.png",
+      "fallback_icon": "dumbbell"
+    },
+    {
+      "id": "gezira_club",
+      "name_ar": "نادي الجزيرة الرياضي",
+      "name_en": "Gezira Sporting Club",
+      "category": "fitness_gym",
+      "keywords": [
+        "نادي الجزيرة",
+        "اشتراك نادي الجزيرة",
+        "جزيرة زايد",
+        "gezira sporting club",
+        "gsc"
+      ],
+      "brand_color": "#15803D",
+      "text_color": "#FFFFFF",
+      "initials_ar": "نج",
+      "initials_en": "GS",
+      "logo_path": "assets/logos/gezira_club.png",
+      "fallback_icon": "dumbbell"
+    },
+    {
+      "id": "shooting_club",
+      "name_ar": "نادي الصيد المصري",
+      "name_en": "Egyptian Shooting Club",
+      "category": "fitness_gym",
+      "keywords": [
+        "نادي الصيد",
+        "اشتراك نادي الصيد",
+        "الصيد الدقي",
+        "الصيد القطامية",
+        "الصيد اكتوبر",
+        "shooting club"
+      ],
+      "brand_color": "#166534",
+      "text_color": "#FFFFFF",
+      "initials_ar": "نص",
+      "initials_en": "ES",
+      "logo_path": "assets/logos/shooting_club.png",
+      "fallback_icon": "dumbbell"
+    },
+    {
+      "id": "heliopolis_club",
+      "name_ar": "نادي هليوبوليس الرياضي",
+      "name_en": "Heliopolis Sporting Club",
+      "category": "fitness_gym",
+      "keywords": [
+        "نادي هليوبوليس",
+        "هليوبوليس الشروق",
+        "اشتراك نادي هليوبوليس",
+        "heliopolis sporting club",
+        "hsc"
+      ],
+      "brand_color": "#1E3A8A",
+      "text_color": "#FFFFFF",
+      "initials_ar": "نه",
+      "initials_en": "HS",
+      "logo_path": "assets/logos/heliopolis_club.png",
+      "fallback_icon": "dumbbell"
+    },
+    {
+      "id": "alex_sporting_club",
+      "name_ar": "نادي سبورتنج",
+      "name_en": "Alexandria Sporting Club",
+      "category": "fitness_gym",
+      "keywords": [
+        "نادي سبورتنج",
+        "سبورتنج الاسكندرية",
+        "alexandria sporting club"
+      ],
+      "brand_color": "#15803D",
+      "text_color": "#FFFFFF",
+      "initials_ar": "نس",
+      "initials_en": "AS",
+      "logo_path": "assets/logos/alex_sporting_club.png",
+      "fallback_icon": "dumbbell"
+    },
+    {
+      "id": "smouha_club",
+      "name_ar": "نادي سموحة",
+      "name_en": "Smouha Sporting Club",
+      "category": "fitness_gym",
+      "keywords": [
+        "نادي سموحة",
+        "اشتراك نادي سموحة",
+        "smouha club",
+        "smouha sc"
+      ],
+      "brand_color": "#0284C7",
+      "text_color": "#FFFFFF",
+      "initials_ar": "نس",
+      "initials_en": "SS",
+      "logo_path": "assets/logos/smouha_club.png",
+      "fallback_icon": "dumbbell"
+    },
+    {
+      "id": "el_shams_club",
+      "name_ar": "نادي الشمس",
+      "name_en": "El Shams Sporting Club",
+      "category": "fitness_gym",
+      "keywords": [
+        "نادي الشمس",
+        "اشتراك نادي الشمس",
+        "el shams club"
+      ],
+      "brand_color": "#D97706",
+      "text_color": "#FFFFFF",
+      "initials_ar": "نش",
+      "initials_en": "SS",
+      "logo_path": "assets/logos/el_shams_club.png",
+      "fallback_icon": "dumbbell"
+    },
+    {
+      "id": "al_zohour_club",
+      "name_ar": "نادي الزهور",
+      "name_en": "Al Zohour Sporting Club",
+      "category": "fitness_gym",
+      "keywords": [
+        "نادي الزهور",
+        "الزهور التجمع",
+        "الزهور مدينة نصر",
+        "zohour club"
+      ],
+      "brand_color": "#0F766E",
+      "text_color": "#FFFFFF",
+      "initials_ar": "نز",
+      "initials_en": "ZS",
+      "logo_path": "assets/logos/al_zohour_club.png",
+      "fallback_icon": "dumbbell"
+    },
+    {
+      "id": "maadi_club",
+      "name_ar": "نادي المعادي الرياضي",
+      "name_en": "Maadi Sporting & Yacht Club",
+      "category": "fitness_gym",
+      "keywords": [
+        "نادي المعادي",
+        "نادي المعادي واليخت",
+        "maadi club"
+      ],
+      "brand_color": "#1E3A8A",
+      "text_color": "#FFFFFF",
+      "initials_ar": "نم",
+      "initials_en": "MS",
+      "logo_path": "assets/logos/maadi_club.png",
+      "fallback_icon": "dumbbell"
+    },
+    {
+      "id": "ufc_gym_eg",
+      "name_ar": "يو إف سي جيم",
+      "name_en": "UFC GYM Egypt",
+      "category": "fitness_gym",
+      "keywords": [
+        "يو اف سي جيم",
+        "ufc gym",
+        "ufc gym egypt"
+      ],
+      "brand_color": "#DC2626",
+      "text_color": "#FFFFFF",
+      "initials_ar": "يإ",
+      "initials_en": "UG",
+      "logo_path": "assets/logos/ufc_gym_eg.png",
+      "fallback_icon": "dumbbell"
+    },
+    {
+      "id": "world_gym_eg",
+      "name_ar": "وورلد جيم",
+      "name_en": "World Gym Egypt",
+      "category": "fitness_gym",
+      "keywords": [
+        "وورلد جيم",
+        "world gym",
+        "world gym egypt"
+      ],
+      "brand_color": "#B91C1C",
+      "text_color": "#FFFFFF",
+      "initials_ar": "وج",
+      "initials_en": "WG",
+      "logo_path": "assets/logos/world_gym_eg.png",
+      "fallback_icon": "dumbbell"
+    },
+    {
+      "id": "befit_360",
+      "name_ar": "بي فيت 360",
+      "name_en": "BeFit 360",
+      "category": "fitness_gym",
+      "keywords": [
+        "بي فيت",
+        "befit",
+        "befit 360"
+      ],
+      "brand_color": "#111827",
+      "text_color": "#FFFFFF",
+      "initials_ar": "بف",
+      "initials_en": "B3",
+      "logo_path": "assets/logos/befit_360.png",
+      "fallback_icon": "dumbbell"
+    },
+    {
+      "id": "heroes_gym",
+      "name_ar": "هيروز جيم",
+      "name_en": "Heroes Gym",
+      "category": "fitness_gym",
+      "keywords": [
+        "هيروز جيم",
+        "heroes gym"
+      ],
+      "brand_color": "#0F172A",
+      "text_color": "#FFFFFF",
+      "initials_ar": "هج",
+      "initials_en": "HG",
+      "logo_path": "assets/logos/heroes_gym.png",
+      "fallback_icon": "dumbbell"
+    },
+    {
+      "id": "titanium_gym",
+      "name_ar": "تيتانيوم جيم",
+      "name_en": "Titanium Gym",
+      "category": "fitness_gym",
+      "keywords": [
+        "تيتانيوم جيم",
+        "titanium gym"
+      ],
+      "brand_color": "#334155",
+      "text_color": "#FFFFFF",
+      "initials_ar": "تج",
+      "initials_en": "TG",
+      "logo_path": "assets/logos/titanium_gym.png",
+      "fallback_icon": "dumbbell"
+    },
+    {
+      "id": "homzmart",
+      "name_ar": "هومزمارت",
+      "name_en": "Homzmart",
+      "category": "electronics_home",
+      "keywords": [
+        "هومزمارت",
+        "اثاث هومزمارت",
+        "homzmart"
+      ],
+      "brand_color": "#0F766E",
+      "text_color": "#FFFFFF",
+      "initials_ar": "هو",
+      "initials_en": "HOM",
+      "logo_path": "assets/logos/homzmart.png",
+      "fallback_icon": "laptop"
+    },
+    {
+      "id": "unionaire",
+      "name_ar": "يونيون إير",
+      "name_en": "Unionaire",
+      "category": "electronics_home",
+      "keywords": [
+        "يونيون اير",
+        "تكييف يونيون اير",
+        "اجهزة يونيون اير",
+        "unionaire"
+      ],
+      "brand_color": "#0284C7",
+      "text_color": "#FFFFFF",
+      "initials_ar": "يإ",
+      "initials_en": "UNI",
+      "logo_path": "assets/logos/unionaire.png",
+      "fallback_icon": "laptop"
+    },
+    {
+      "id": "lg_egypt",
+      "name_ar": "إل جي مصر",
+      "name_en": "LG Electronics Egypt",
+      "category": "electronics_home",
+      "keywords": [
+        "ال جي",
+        "شاشة ال جي",
+        "غسالة ال جي",
+        "توكيل ال جي",
+        "lg egypt",
+        "lg electronics"
+      ],
+      "brand_color": "#A50034",
+      "text_color": "#FFFFFF",
+      "initials_ar": "إج",
+      "initials_en": "LE",
+      "logo_path": "assets/logos/lg_egypt.png",
+      "fallback_icon": "laptop"
+    },
+    {
+      "id": "el_sallab",
+      "name_ar": "السلاب للسيراميك",
+      "name_en": "El Sallab",
+      "category": "electronics_home",
+      "keywords": [
+        "السلاب",
+        "سيراميك السلاب",
+        "معرض السلاب",
+        "el sallab"
+      ],
+      "brand_color": "#1E3A8A",
+      "text_color": "#FFFFFF",
+      "initials_ar": "سل",
+      "initials_en": "SAL",
+      "logo_path": "assets/logos/el_sallab.png",
+      "fallback_icon": "laptop"
+    },
+    {
+      "id": "mazloum_home",
+      "name_ar": "مظلوم للسيراميك",
+      "name_en": "Mazloum",
+      "category": "electronics_home",
+      "keywords": [
+        "مظلوم",
+        "سيراميك مظلوم",
+        "معرض مظلوم",
+        "mazloum"
+      ],
+      "brand_color": "#B91C1C",
+      "text_color": "#FFFFFF",
+      "initials_ar": "مل",
+      "initials_en": "MAZ",
+      "logo_path": "assets/logos/mazloum_home.png",
+      "fallback_icon": "laptop"
+    },
+    {
+      "id": "ceramica_cleopatra",
+      "name_ar": "سيراميكا كليوباترا",
+      "name_en": "Ceramica Cleopatra",
+      "category": "electronics_home",
+      "keywords": [
+        "سيراميكا كليوباترا",
+        "معرض كليوباترا",
+        "ceramica cleopatra"
+      ],
+      "brand_color": "#92400E",
+      "text_color": "#FFFFFF",
+      "initials_ar": "سك",
+      "initials_en": "CC",
+      "logo_path": "assets/logos/ceramica_cleopatra.png",
+      "fallback_icon": "laptop"
+    },
+    {
+      "id": "omar_effendi",
+      "name_ar": "عمر أفندي",
+      "name_en": "Omar Effendi",
+      "category": "electronics_home",
+      "keywords": [
+        "عمر افندي",
+        "شركة عمر افندي",
+        "omar effendi"
+      ],
+      "brand_color": "#78350F",
+      "text_color": "#FFFFFF",
+      "initials_ar": "عأ",
+      "initials_en": "OE",
+      "logo_path": "assets/logos/omar_effendi.png",
+      "fallback_icon": "laptop"
+    },
+    {
+      "id": "citystars_mall",
+      "name_ar": "سيتي ستارز",
+      "name_en": "Citystars Heliopolis",
+      "category": "shopping_fashion",
+      "keywords": [
+        "سيتي ستارز",
+        "مول سيتي ستارز",
+        "جراج سيتي ستارز",
+        "citystars"
+      ],
+      "brand_color": "#B45309",
+      "text_color": "#FFFFFF",
+      "initials_ar": "سس",
+      "initials_en": "CH",
+      "logo_path": "assets/logos/citystars_mall.png",
+      "fallback_icon": "shopping-bag"
+    },
+    {
+      "id": "cairo_festival_city_mall",
+      "name_ar": "كايرو فيستيفال سيتي مول",
+      "name_en": "Cairo Festival City Mall",
+      "category": "shopping_fashion",
+      "keywords": [
+        "كايرو فيستيفال",
+        "فيستيفال سيتي",
+        "cfc mall",
+        "cairo festival city"
+      ],
+      "brand_color": "#1E3A8A",
+      "text_color": "#FFFFFF",
+      "initials_ar": "كف",
+      "initials_en": "CF",
+      "logo_path": "assets/logos/cairo_festival_city_mall.png",
+      "fallback_icon": "shopping-bag"
+    },
+    {
+      "id": "mall_of_egypt",
+      "name_ar": "مول مصر",
+      "name_en": "Mall of Egypt",
+      "category": "shopping_fashion",
+      "keywords": [
+        "مول مصر",
+        "سكي مصر",
+        "جراج مول مصر",
+        "mall of egypt"
+      ],
+      "brand_color": "#7C3AED",
+      "text_color": "#FFFFFF",
+      "initials_ar": "مم",
+      "initials_en": "ME",
+      "logo_path": "assets/logos/mall_of_egypt.png",
+      "fallback_icon": "shopping-bag"
+    },
+    {
+      "id": "mall_of_arabia_eg",
+      "name_ar": "مول العرب",
+      "name_en": "Mall of Arabia Cairo",
+      "category": "shopping_fashion",
+      "keywords": [
+        "مول العرب",
+        "جراج مول العرب",
+        "mall of arabia"
+      ],
+      "brand_color": "#0369A1",
+      "text_color": "#FFFFFF",
+      "initials_ar": "مع",
+      "initials_en": "MA",
+      "logo_path": "assets/logos/mall_of_arabia_eg.png",
+      "fallback_icon": "shopping-bag"
+    },
+    {
+      "id": "city_centre_almaza",
+      "name_ar": "سيتي سنتر ألماظة",
+      "name_en": "City Centre Almaza",
+      "category": "shopping_fashion",
+      "keywords": [
+        "سيتي سنتر الماظة",
+        "ألماظة مول",
+        "city centre almaza"
+      ],
+      "brand_color": "#991B1B",
+      "text_color": "#FFFFFF",
+      "initials_ar": "سس",
+      "initials_en": "CC",
+      "logo_path": "assets/logos/city_centre_almaza.png",
+      "fallback_icon": "shopping-bag"
+    },
+    {
+      "id": "auc_cairo",
+      "name_ar": "الجامعة الأمريكية بالقاهرة",
+      "name_en": "The American University in Cairo",
+      "category": "education_universities",
+      "keywords": [
+        "الجامعة الامريكية",
+        "رسوم الجامعة الامريكية",
+        "auc",
+        "american university in cairo"
+      ],
+      "brand_color": "#1E3A8A",
+      "text_color": "#FFFFFF",
+      "initials_ar": "جأ",
+      "initials_en": "AU",
+      "logo_path": "assets/logos/auc_cairo.png",
+      "fallback_icon": "graduation-cap"
+    },
+    {
+      "id": "guc_cairo",
+      "name_ar": "الجامعة الألمانية بالقاهرة",
+      "name_en": "German University in Cairo",
+      "category": "education_universities",
+      "keywords": [
+        "الجامعة الالمانية",
+        "رسوم الجامعة الالمانية",
+        "guc",
+        "german university in cairo"
+      ],
+      "brand_color": "#111827",
+      "text_color": "#FFFFFF",
+      "initials_ar": "جأ",
+      "initials_en": "GU",
+      "logo_path": "assets/logos/guc_cairo.png",
+      "fallback_icon": "graduation-cap"
+    },
+    {
+      "id": "aastmt_eg",
+      "name_ar": "الأكاديمية العربية للعلوم والتكنولوجيا",
+      "name_en": "AASTMT",
+      "category": "education_universities",
+      "keywords": [
+        "الاكاديمية البحرية",
+        "الأكاديمية العربية",
+        "aast",
+        "aastmt"
+      ],
+      "brand_color": "#0369A1",
+      "text_color": "#FFFFFF",
+      "initials_ar": "أع",
+      "initials_en": "AAS",
+      "logo_path": "assets/logos/aastmt_eg.png",
+      "fallback_icon": "graduation-cap"
+    },
+    {
+      "id": "british_council_eg",
+      "name_ar": "المجلس الثقافي البريطاني",
+      "name_en": "British Council Egypt",
+      "category": "education_universities",
+      "keywords": [
+        "المركز الثقافي البريطاني",
+        "المجلس الثقافي البريطاني",
+        "امتحان ايلتس",
+        "british council",
+        "ielts"
+      ],
+      "brand_color": "#1E3A8A",
+      "text_color": "#FFFFFF",
+      "initials_ar": "مث",
+      "initials_en": "BC",
+      "logo_path": "assets/logos/british_council_eg.png",
+      "fallback_icon": "graduation-cap"
     }
   ]
 }

@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  var DB_URL = './assets/egypt_merchants.json?v=' + ((typeof window !== 'undefined' && window.MASROOF_BUILD_ID) || 'v89-20261227');
+  var DB_URL = './assets/egypt_merchants.json?v=' + ((typeof window !== 'undefined' && window.MASROOF_BUILD_ID) || 'v98-20261227');
   var db = null;
   var loading = false;
   var listeners = [];
@@ -259,6 +259,51 @@
     subscribe: subscribe
   };
 
+
+  var ID_ALIASES = {
+    seoudi_market: 'seoudi',
+    hyper_one: 'hyperone',
+    el_ezaby: 'elezaby',
+    elezaby: 'el_ezaby',
+    mcdonalds_eg: 'mcdonalds',
+    kfc_eg: 'kfc',
+    burger_king_eg: 'burger_king',
+    pizza_hut_eg: 'pizza_hut',
+    starbucks_eg: 'starbucks',
+    costa_eg: 'costa',
+    uber_eg: 'uber',
+    careem_eg: 'careem',
+    vodafone_eg: 'vodafone',
+    orange_eg: 'orange',
+    fawry_eg: 'fawry',
+    amazon_eg: 'amazon',
+    noon_eg: 'noon',
+    jumia_eg: 'jumia',
+    zara_eg: 'zara',
+    hm_eg: 'hm'
+  };
+
+  function resolveCanonicalId(id) {
+    if (!id) return '';
+    return ID_ALIASES[id] || id;
+  }
+
+  function safeRenderSlot(container, shopName, note, lang, size) {
+    if (!container) return null;
+    var badge = api.createBadgeEl(shopName, note, lang || 'ar', size || 'sm');
+    container.textContent = '';
+    if (badge) {
+      container.appendChild(badge);
+      container.classList.add('has-brand');
+    } else {
+      container.classList.remove('has-brand');
+    }
+    return badge;
+  }
+
+  api.resolveCanonicalId = resolveCanonicalId;
+  api.safeRenderSlot = safeRenderSlot;
+  api.version = '1.2.1-unified';
   if (typeof window !== 'undefined') {
     window.MasroofBrands = api;
     ensureLoaded();
