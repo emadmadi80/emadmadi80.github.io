@@ -1,4 +1,4 @@
-const CACHE_NAME = "masroof-pwa-v99-20261227-clean";
+const CACHE_NAME = "masroof-pwa-v100-20261227-clean";
 const BASE_PATH = new URL("./", self.location.href).pathname;
 const ROOT_FILES = new Set([
   BASE_PATH,
@@ -34,7 +34,7 @@ self.addEventListener("install", (event) => {
         cache
           .addAll([
             BASE_PATH,
-            BASE_PATH + "assets/egypt_merchants.json?v=v99-20261227",
+            BASE_PATH + "assets/egypt_merchants.json?v=v100-20261227",
           ])
           .catch(() => cache.add(BASE_PATH).catch(() => undefined))
       )
