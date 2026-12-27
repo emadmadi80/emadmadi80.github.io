@@ -3673,3 +3673,26 @@ html:root[data-theme=dark] :is(#root,body) .masroof-period-tab.active {
   padding: 1px 6px !important;
   line-height: 1.2 !important;
 }
+
+/* ===== v94 Exact 4-Row Planning Modal Layout ===== */
+:is(#root,body) .masroof-plan-modal-window .planning-form {
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  gap: 10px 8px !important;
+  align-items: end !important;
+  width: 100% !important;
+}
+:is(#root,body) .masroof-plan-modal-window .planning-form > .planning-field-wide {
+  display: contents !important;
+}
+:is(#root,body) .masroof-plan-modal-window .planning-form > .category-field,
+:is(#root,body) .masroof-plan-modal-window .planning-form > .subcategory-field {
+  grid-column: span 3 !important;
+  min-width: 0 !important;
+}
+:is(#root,body) .masroof-plan-modal-window .planning-form > button.compact-button,
+:is(#root,body) .masroof-plan-modal-window .planning-form > button.save-button {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  min-height: 42px !important;
+}

@@ -595,7 +595,7 @@
     window.MasroofCategoriesDB.applyOverrides = applyOverridesToExpenses;
     window.MasroofCategoriesDB.expFallbackKey = expFallbackKey;
     window.MasroofCategoriesDB.uiVersion = '5.7-hard-scrub';
-    window.MasroofCategoriesDB.appVersion = 'V2.26122793';
+    window.MasroofCategoriesDB.appVersion = 'V2.26122794';
   }
 
   try {
@@ -1047,7 +1047,7 @@
   function cleanOverviewAndShortcuts() {
     var db = DB();
     /* 0. Sync displayed app version in topbar & sidebar */
-    var targetVer = (db && db.appVersion) ? db.appVersion : 'V2.26122793';
+    var targetVer = (db && db.appVersion) ? db.appVersion : 'V2.26122794';
     var verEls = document.querySelectorAll('.app-version');
     Array.prototype.forEach.call(verEls, function (elVer) {
       if (elVer.textContent.trim() !== targetVer) elVer.textContent = targetVer;
@@ -2303,7 +2303,7 @@
     Array.prototype.forEach.call(marks, function (m) {
       if (m.querySelector('img.masroof-custom-logo-img')) return;
       var img = document.createElement('img');
-      img.src = './masroof-logo-navy.png?v=' + (window.MASROOF_BUILD_ID || 'v93-20261227');
+      img.src = './masroof-logo-navy.png?v=' + (window.MASROOF_BUILD_ID || 'v94-20261227');
       img.alt = 'Masroof';
       img.className = 'masroof-custom-logo-img';
       img.onerror = function () {
@@ -3750,5 +3750,152 @@
       rebuildMerchantNotesCells();
       tuneChartsV93();
     });
+  }
+})();
+
+
+/* v94: Exact 4-Row Planning Modal Layouts (Recurring & Prepaid) + Custom Days Toggle */
+(function () {
+  'use strict';
+
+  function isCustomDaysFreq(form) {
+    if (!form) return false;
+    var selects = form.querySelectorAll('select');
+    for (var i = 0; i < selects.length; i++) {
+      var s = selects[i];
+      if (s.closest && s.closest('.category-field, .subcategory-field')) continue;
+      var val = String(s.value || '').toLowerCase();
+      var txt = (s.options && s.selectedIndex >= 0) ? String(s.options[s.selectedIndex].text || '').toLowerCase() : '';
+      if (/day|days|custom|أيام|ايام|عدد الأيام|عدد الايام/.test(val + ' ' + txt)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function layoutPlanningModalV94() {
+    var modal = document.querySelector('.masroof-plan-modal-window');
+    if (!modal) return;
+    var form = modal.querySelector('.planning-form');
+    if (!form) return;
+
+    var isPrepaid = !!form.classList.contains('prepaid-create-form');
+    var wide = form.querySelector('.planning-field-wide');
+    var catField = form.querySelector('.category-field');
+    var subField = form.querySelector('.subcategory-field');
+    var btn = form.querySelector('button.compact-button, button.save-button');
+
+    form.style.setProperty('display', 'grid', 'important');
+    form.style.setProperty('grid-template-columns', 'repeat(6, minmax(0, 1fr))', 'important');
+    form.style.setProperty('gap', '10px 8px', 'important');
+    form.style.setProperty('align-items', 'end', 'important');
+    form.style.setProperty('width', '100%', 'important');
+
+    var nameInput = null, amtInput = null;
+    if (wide) {
+      var wInputs = wide.querySelectorAll('input');
+      if (wInputs.length >= 2) {
+        nameInput = wInputs[0];
+        amtInput = wInputs[1];
+      }
+      wide.style.setProperty('display', 'contents', 'important');
+    }
+
+    var freqDiv = null, monthsDiv = null, startDiv = null, endDiv = null, noteInput = null, daysField = null;
+    var children = Array.prototype.slice.call(form.children);
+    children.forEach(function (ch) {
+      if (ch === wide || ch === catField || ch === subField || ch === btn) return;
+      var txt = (ch.textContent || '');
+      var hasDate = !!ch.querySelector('input[type="date"]');
+      var hasSelect = !!ch.querySelector('select');
+      if (hasSelect && /فترة|freq/i.test(txt)) {
+        freqDiv = ch;
+      } else if (/أشهر|month/i.test(txt) && ch.querySelector('input')) {
+        monthsDiv = ch;
+      } else if (hasDate && /بداية|start/i.test(txt)) {
+        startDiv = ch;
+      } else if (hasDate && /نهاية|end/i.test(txt)) {
+        endDiv = ch;
+      } else if (ch.tagName === 'INPUT' && ch.type !== 'date') {
+        var ph = (ch.placeholder || '');
+        if (/أيام|ايام|day/i.test(ph + ' ' + txt)) daysField = ch;
+        else noteInput = ch;
+      } else if (ch.tagName === 'DIV' && /أيام|ايام|day/i.test(txt)) {
+        daysField = ch;
+      }
+    });
+
+    function place(node, order, span) {
+      if (!node) return;
+      node.style.setProperty('order', String(order), 'important');
+      node.style.setProperty('grid-column', 'span ' + span, 'important');
+      node.style.setProperty('grid-row', 'auto', 'important');
+      node.style.setProperty('min-width', '0', 'important');
+      node.style.setProperty('width', '100%', 'important');
+      node.style.setProperty('display', '', 'important');
+    }
+
+    if (!isPrepaid) {
+      /* Recurring:
+         Row 1: Name (2) | Amount (2) | Frequency (2)
+         Row 2: Start Date (3) | End Date (3)
+         Optional Days row (only if custom days selected): full width
+         Row 3: Main Category (3) | Subcategory (3)
+         Row 4: Add Button (full width) */
+      place(nameInput, 1, 2);
+      place(amtInput, 2, 2);
+      place(freqDiv, 3, 2);
+      place(startDiv, 4, 3);
+      place(endDiv, 5, 3);
+
+      var showDays = isCustomDaysFreq(form);
+      if (daysField) {
+        if (showDays) {
+          daysField.style.setProperty('order', '6', 'important');
+          daysField.style.setProperty('grid-column', '1 / -1', 'important');
+          daysField.style.setProperty('display', '', 'important');
+        } else {
+          daysField.style.setProperty('display', 'none', 'important');
+        }
+      }
+      place(catField, 7, 3);
+      place(subField, 8, 3);
+    } else {
+      /* Prepaid:
+         Row 1: Name (2) | Amount (2) | Months (2)
+         Row 2: Start/Recurring Date (3) | Note (3)
+         Row 3: Main Category (3) | Subcategory (3)
+         Row 4: Add Button (full width) */
+      place(nameInput, 1, 2);
+      place(amtInput, 2, 2);
+      place(monthsDiv, 3, 2);
+      place(startDiv, 4, 3);
+      place(noteInput, 5, 3);
+      place(catField, 7, 3);
+      place(subField, 8, 3);
+    }
+
+    if (btn) {
+      btn.style.setProperty('order', '9', 'important');
+      btn.style.setProperty('grid-column', '1 / -1', 'important');
+      btn.style.setProperty('width', '100%', 'important');
+      btn.style.setProperty('min-height', '42px', 'important');
+      btn.style.setProperty('display', 'inline-flex', 'important');
+    }
+
+    /* Bind live change listener on frequency select to toggle daysField immediately */
+    Array.prototype.forEach.call(form.querySelectorAll('select'), function (sel) {
+      if (sel.closest && sel.closest('.category-field, .subcategory-field')) return;
+      if (!sel.getAttribute('data-v94-freq-bound')) {
+        sel.setAttribute('data-v94-freq-bound', '1');
+        sel.addEventListener('change', function () {
+          layoutPlanningModalV94();
+        });
+      }
+    });
+  }
+
+  if (window.__masroofUIHub) {
+    window.__masroofUIHub.register(layoutPlanningModalV94);
   }
 })();
