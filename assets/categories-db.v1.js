@@ -3203,7 +3203,10 @@
           rSp.textContent = restoredTxt;
           l2.appendChild(rSp);
         }
-        if (l2.childNodes.length) shopCell.appendChild(l2);
+        if (l2.childNodes.length) {
+          scrubSubcatFromNode(l2, db);
+          shopCell.appendChild(l2);
+        }
       }
     });
   }
@@ -3265,11 +3268,25 @@
 
     backdrop = document.createElement('div');
     backdrop.className = 'masroof-plan-modal-backdrop';
-    backdrop.addEventListener('click', closeActiveModal);
+    backdrop.addEventListener('click', function (e) {
+      if (e.target === backdrop) closeActiveModal();
+    });
     document.body.appendChild(backdrop);
 
     panel.classList.remove('masroof-collapsed-form');
     panel.classList.add('masroof-plan-modal-open');
+    var form = panel.querySelector('.planning-form');
+    if (form) {
+      form.style.setProperty('display', 'grid', 'important');
+      form.style.setProperty('visibility', 'visible', 'important');
+      form.style.setProperty('opacity', '1', 'important');
+    }
+    var picker = panel.querySelector('.full-payment-picker');
+    if (picker) {
+      picker.style.setProperty('display', 'grid', 'important');
+      picker.style.setProperty('visibility', 'visible', 'important');
+      picker.style.setProperty('opacity', '1', 'important');
+    }
     document.body.style.overflow = 'hidden';
 
     if (window.__masroofUIHub) window.__masroofUIHub.schedule();

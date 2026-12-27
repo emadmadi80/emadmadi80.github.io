@@ -3201,3 +3201,162 @@ html:root[data-theme=dark] :is(#root,body) .masroof-period-tab.active {
   min-width: 58px !important;
   padding-inline: 3px !important;
 }
+
+/* ===== Phase 4 Table Refinements (v87-p6) ===== */
+:is(#root,body) .expenses-page-section .table-panel table {
+  min-width: 560px !important;
+  table-layout: fixed !important;
+}
+
+/* Date column: +15% font size, clearer contrast, compact width */
+:is(#root,body) .expenses-page-section .table-panel th:nth-child(1),
+:is(#root,body) .expenses-page-section .table-panel td:nth-child(1) {
+  width: 11% !important;
+  min-width: 66px !important;
+  padding-inline: 3px !important;
+}
+:is(#root,body) .expenses-page-section .table-panel td:nth-child(1) .expense-date-cell {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: var(--ink) !important;
+  line-height: 1.3 !important;
+}
+
+/* Category column: +15% font size, compact width, keep full words without mid-word breaks */
+:is(#root,body) .expenses-page-section .table-panel th:nth-child(2),
+:is(#root,body) .expenses-page-section .table-panel td:nth-child(2) {
+  width: 19% !important;
+  min-width: 104px !important;
+  padding-inline: 4px !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+}
+:is(#root,body) .exp-cat-stack .exp-cat-main,
+:is(#root,body) .exp-cat-stack .exp-cat-label {
+  font-size: 10.8px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  white-space: nowrap !important;
+}
+:is(#root,body) .exp-cat-stack .exp-subcat-badge {
+  font-size: 9.9px !important;
+  line-height: 1.2 !important;
+  padding-inline-start: 6px !important;
+  white-space: nowrap !important;
+}
+:is(#root,body) .exp-cat-stack .exp-emoji {
+  font-size: 14px !important;
+  line-height: 1 !important;
+}
+
+/* Amount column: -15% width while keeping 5-digit capacity */
+:is(#root,body) .expenses-page-section .table-panel th:nth-child(3),
+:is(#root,body) .expenses-page-section .table-panel td:nth-child(3) {
+  width: 11% !important;
+  min-width: 70px !important;
+  padding-inline: 2px !important;
+}
+
+/* Shop & Notes column: expanded & hide any duplicated subcategory badges/icons */
+:is(#root,body) .expenses-page-section .table-panel th:nth-child(4),
+:is(#root,body) .expenses-page-section .table-panel td:nth-child(4) {
+  width: 42% !important;
+  min-width: 215px !important;
+  padding-inline: 6px !important;
+}
+:is(#root,body) .expenses-page-section .table-panel td:nth-child(4) .exp-subcat-badge,
+:is(#root,body) .expenses-page-section .table-panel td:nth-child(4) .subcat-badge,
+:is(#root,body) .expenses-page-section .table-panel td:nth-child(4) .subcat-chip {
+  display: none !important;
+}
+
+/* Action column compact */
+:is(#root,body) .expenses-page-section .table-panel th:nth-child(7),
+:is(#root,body) .expenses-page-section .table-panel td:nth-child(7) {
+  width: 7% !important;
+  min-width: 52px !important;
+  padding-inline: 2px !important;
+}
+
+/* ===== v87-p7 Fix: Recurring & Prepaid Modal Blur/Empty Screen Fix ===== */
+:is(#root,body) .masroof-plan-modal-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 1300 !important;
+  background: rgba(6, 15, 26, 0.62) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+:is(#root,body) .recurring-panel.masroof-plan-modal-open,
+:is(#root,body) .prepaid-panel.masroof-plan-modal-open {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  z-index: 1400 !important;
+  width: min(560px, calc(100vw - 24px)) !important;
+  max-height: calc(100dvh - 36px) !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  background: var(--card, #ffffff) !important;
+  border: 1px solid var(--gold-line, #e4d4b0) !important;
+  border-radius: 18px !important;
+  padding: 16px 18px !important;
+  box-shadow: var(--shadow-float) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+
+:is(#root,body) .recurring-panel.masroof-plan-modal-open *,
+:is(#root,body) .prepaid-panel.masroof-plan-modal-open * {
+  filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+:is(#root,body) .recurring-panel.masroof-plan-modal-open .recurring-card-grid,
+:is(#root,body) .recurring-panel.masroof-plan-modal-open .empty-state,
+:is(#root,body) .recurring-panel.masroof-plan-modal-open .masroof-plan-add-btn,
+:is(#root,body) .prepaid-panel.masroof-plan-modal-open .prepaid-list,
+:is(#root,body) .prepaid-panel.masroof-plan-modal-open .empty-state,
+:is(#root,body) .prepaid-panel.masroof-plan-modal-open .masroof-plan-add-btn {
+  display: none !important;
+}
+
+:is(#root,body) .recurring-panel.masroof-plan-modal-open .planning-form,
+:is(#root,body) .prepaid-panel.masroof-plan-modal-open .planning-form {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+}
+
+:is(#root,body) .recurring-panel.masroof-plan-modal-open .planning-form > .planning-field-wide,
+:is(#root,body) .prepaid-panel.masroof-plan-modal-open .planning-form > .planning-field-wide {
+  grid-column: 1 / -1 !important;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+
+:is(#root,body) .recurring-panel.masroof-plan-modal-open .planning-form > button.compact-button,
+:is(#root,body) .prepaid-panel.masroof-plan-modal-open .planning-form > button.compact-button {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  min-height: 40px !important;
+}
+
+:is(#root,body) .recurring-panel.masroof-plan-modal-open .full-payment-picker,
+:is(#root,body) .prepaid-panel.masroof-plan-modal-open .full-payment-picker {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
