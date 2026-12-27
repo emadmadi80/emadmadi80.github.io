@@ -595,7 +595,7 @@
     window.MasroofCategoriesDB.applyOverrides = applyOverridesToExpenses;
     window.MasroofCategoriesDB.expFallbackKey = expFallbackKey;
     window.MasroofCategoriesDB.uiVersion = '5.7-hard-scrub';
-    window.MasroofCategoriesDB.appVersion = 'V2.26122789';
+    window.MasroofCategoriesDB.appVersion = 'V2.26122791';
   }
 
   try {
@@ -1047,7 +1047,7 @@
   function cleanOverviewAndShortcuts() {
     var db = DB();
     /* 0. Sync displayed app version in topbar & sidebar */
-    var targetVer = (db && db.appVersion) ? db.appVersion : 'V2.26122789';
+    var targetVer = (db && db.appVersion) ? db.appVersion : 'V2.26122791';
     var verEls = document.querySelectorAll('.app-version');
     Array.prototype.forEach.call(verEls, function (elVer) {
       if (elVer.textContent.trim() !== targetVer) elVer.textContent = targetVer;
@@ -2303,7 +2303,7 @@
     Array.prototype.forEach.call(marks, function (m) {
       if (m.querySelector('img.masroof-custom-logo-img')) return;
       var img = document.createElement('img');
-      img.src = './masroof-logo-navy.png?v=' + (window.MASROOF_BUILD_ID || 'v89-20261227');
+      img.src = './masroof-logo-navy.png?v=' + (window.MASROOF_BUILD_ID || 'v91-20261227');
       img.alt = 'Masroof';
       img.className = 'masroof-custom-logo-img';
       img.onerror = function () {
@@ -3030,10 +3030,7 @@
 
   function formatExpensesTableStep3() {
     var sec = document.querySelector('.expenses-page-section');
-    if (!sec) {
-      /* Reset to compact 5-row default when leaving Expenses tab (unless Overview See-All just clicked) */
-      return;
-    }
+    if (!sec) return;
 
     sec.classList.toggle('masroof-exp-show-all', showAllExpenses);
     sec.classList.toggle('masroof-exp-compact', !showAllExpenses);
@@ -3046,7 +3043,6 @@
     var lang = isAr() ? 'ar' : 'en';
     var totalRows = table.querySelectorAll('tbody tr').length;
 
-    /* Inject top toggle bar inside .table-panel with "إظهار كل المصروفات" on the left */
     var bar = tablePanel.querySelector('.masroof-exp-toggle-bar');
     if (!bar) {
       bar = document.createElement('div');
@@ -3089,6 +3085,7 @@
     var db = window.MasroofCategoriesDB;
     var list = loadExpenses();
     var rows = table.querySelectorAll('tbody tr');
+
     Array.prototype.forEach.call(rows, function (tr) {
       var tds = tr.querySelectorAll('td');
       if (tds.length < 7) return;
@@ -3104,7 +3101,6 @@
             var rounded = (Math.round(val * 10) / 10).toFixed(1);
             var parts = rounded.split('.');
             var intFmt = Number(parts[0]).toLocaleString('en-US');
-            var curTxt = rawTxt.replace(numMatch[0], '').trim() || T('ج.م', 'EGP');
             amtCell.setAttribute('data-step3-amt', '1');
             amtCell.textContent = '';
             var wrap = document.createElement('span');
@@ -3126,10 +3122,10 @@
       }
 
       var shopCell = tds[3];
-      if (shopCell) {
-        Array.prototype.forEach.call(shopCell.querySelectorAll('.exp-subcat-badge, .subcat-badge, .subcat-chip, .masroof-amt-cur'), function (x) { x.remove(); });
-      }
-      if (shopCell && !shopCell.getAttribute('data-step3-shop')) {
+      if (!shopCell) return;
+      Array.prototype.forEach.call(shopCell.querySelectorAll('.exp-subcat-badge, .subcat-badge, .subcat-chip, .masroof-amt-cur'), function (x) { x.remove(); });
+
+      if (!shopCell.getAttribute('data-step3-shop')) {
         var brandBadge = shopCell.querySelector('.brand-badge');
         var hasBrandLogo = !!(brandBadge && (brandBadge.classList.contains('has-logo') || brandBadge.querySelector('img')));
         var restored = shopCell.querySelector('.restored-expense-badge');
@@ -3151,22 +3147,6 @@
           shopName = db.stripSubcatFromNote(shopName, rowMeta && rowMeta.sub ? rowMeta.sub : null);
           noteTxt = db.stripSubcatFromNote(noteTxt, rowMeta && rowMeta.sub ? rowMeta.sub : null);
         }
-        if (noteTxt && db && Array.isArray(db.groups)) {
-          var subLabels = [];
-          db.groups.forEach(function (g) {
-            (g.subcategories || []).forEach(function (sc) {
-              if (sc.ar) subLabels.push(sc.ar);
-              if (sc.en) subLabels.push(sc.en);
-            });
-          });
-          subLabels.sort(function (a, b) { return b.length - a.length; });
-          var parts = noteTxt.split(/\s*[·•|]\s*/).filter(function (part) {
-            var p = part.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE00}-\u{FE0F}\u{200D}]/gu, '').trim().toLowerCase();
-            if (!p) return false;
-            return subLabels.indexOf(part.trim()) === -1 && subLabels.map(function (x) { return x.toLowerCase(); }).indexOf(p) === -1;
-          });
-          noteTxt = parts.join(' · ').trim();
-        }
 
         shopCell.setAttribute('data-step3-shop', '1');
         shopCell.textContent = '';
@@ -3183,21 +3163,26 @@
           l1.appendChild(emojiOnly);
         }
         var l1Txt = document.createElement('span');
+        l1Txt.className = 'masroof-shop-name-only';
         l1Txt.textContent = shopName || '—';
         l1.appendChild(l1Txt);
-        if (thumb) l1.appendChild(thumb);
         shopCell.appendChild(l1);
 
         var l2 = document.createElement('div');
         l2.className = 'masroof-shop-line2';
+        if (thumb) {
+          thumb.classList.add('masroof-receipt-square');
+          l2.appendChild(thumb);
+        }
         if (noteTxt) {
           var nSp = document.createElement('span');
+          nSp.className = 'masroof-note-text';
           nSp.textContent = noteTxt;
           l2.appendChild(nSp);
         }
         if (restoredTxt) {
           var rSp = document.createElement('span');
-          rSp.className = 'restored-expense-badge';
+          rSp.className = 'restored-expense-badge masroof-restored-small';
           rSp.textContent = restoredTxt;
           l2.appendChild(rSp);
         }
@@ -3208,7 +3193,6 @@
       }
     });
   }
-
   /* Reset showAllExpenses when user clicks a different nav tab */
   document.addEventListener('click', function (e) {
     var navBtn = e.target && e.target.closest ? e.target.closest('.mobile-nav button, .main-nav button') : null;
@@ -3436,4 +3420,136 @@
   });
 
   window.__masroofUIHub.register(syncPanels);
+})();
+
+
+/* v90: Strict Planning Modal Field Ordering, Chart Axis Cleanup & Subcategory Scrub */
+(function () {
+  'use strict';
+  function getSubcatTerms() {
+    var db = window.MasroofCategoriesDB;
+    var terms = [];
+    if (db && Array.isArray(db.groups)) {
+      db.groups.forEach(function (g) {
+        (g.subcategories || []).forEach(function (sc) {
+          if (sc.ar) terms.push(sc.ar);
+          if (sc.en) terms.push(sc.en);
+        });
+      });
+    }
+    terms.sort(function (a, b) { return b.length - a.length; });
+    return terms;
+  }
+
+  function scrubText(txt) {
+    if (!txt) return '';
+    var s = String(txt);
+    var terms = getSubcatTerms();
+    var emojiRe = '[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE00}-\u{FE0F}\u{200D}]*';
+    terms.forEach(function (t) {
+      var esc = t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      s = s.replace(new RegExp('(?:^|\s*[·•|\-–—]\s*)' + emojiRe + '\s*' + esc + '(?=\s*(?:[·•|\-–—]|$))', 'giu'), ' ');
+    });
+    s = s.replace(/^[\s·•|\-–—]+|[\s·•|\-–—]+$/g, '')
+      .replace(/(\s*[·•|]\s*){2,}/g, ' · ')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+    return s;
+  }
+
+  function layoutPlanningModal() {
+    var modal = document.querySelector('.masroof-plan-modal-window');
+    if (!modal) return;
+    var form = modal.querySelector('.planning-form');
+    if (!form) return;
+    var isPrepaid = !!form.classList.contains('prepaid-create-form');
+    var wide = form.querySelector('.planning-field-wide');
+    var catField = form.querySelector('.category-field');
+    var subField = form.querySelector('.subcategory-field');
+    var btn = form.querySelector('button.compact-button, button.save-button');
+
+    if (wide) {
+      wide.style.order = '1';
+      wide.style.gridColumn = '1 / -1';
+      wide.style.display = 'grid';
+      wide.style.gridTemplateColumns = 'repeat(2, minmax(0, 1fr))';
+      wide.style.gap = '8px';
+    }
+    var children = Array.prototype.slice.call(form.children);
+    children.forEach(function (ch) {
+      if (ch === wide || ch === catField || ch === subField || ch === btn) return;
+      var txt = (ch.textContent || '');
+      if (/الفترة|Frequency/i.test(txt)) {
+        ch.style.order = '2';
+        ch.style.gridColumn = '1 / -1';
+      } else if (/عدد الأشهر|Months/i.test(txt)) {
+        ch.style.order = '2';
+        ch.style.gridColumn = '1 / -1';
+      } else if (/بداية|Start/i.test(txt) && ch.querySelector('input[type="date"]')) {
+        ch.style.order = '3';
+        ch.style.gridColumn = 'span 1';
+      } else if (/نهاية|End/i.test(txt) && ch.querySelector('input[type="date"]')) {
+        ch.style.order = '4';
+        ch.style.gridColumn = 'span 1';
+      } else if (ch.tagName === 'INPUT') {
+        ch.style.order = '4';
+        ch.style.gridColumn = 'span 1';
+      }
+    });
+    if (catField) {
+      catField.style.order = '5';
+      catField.style.gridColumn = 'span 1';
+    }
+    if (subField) {
+      subField.style.order = '6';
+      subField.style.gridColumn = 'span 1';
+    }
+    if (btn) {
+      btn.style.order = '7';
+      btn.style.gridColumn = '1 / -1';
+      btn.style.width = '100%';
+    }
+  }
+
+  function scrubExpensesShopAndNotes() {
+    var cells = document.querySelectorAll('.expenses-page-section .table-panel tbody tr td:nth-child(4)');
+    Array.prototype.forEach.call(cells, function (cell) {
+      var shopEl = cell.querySelector('.masroof-shop-line1 > span:last-child, .table-shop-name');
+      if (shopEl && !shopEl.querySelector('img')) {
+        var cleaned = scrubText(shopEl.textContent);
+        if (cleaned && shopEl.textContent !== cleaned) shopEl.textContent = cleaned;
+      }
+      var noteEl = cell.querySelector('.masroof-shop-line2 > span:first-child, .table-note');
+      if (noteEl) {
+        var cleanedNote = scrubText(noteEl.textContent);
+        if (noteEl.textContent !== cleanedNote) noteEl.textContent = cleanedNote;
+      }
+    });
+  }
+
+  function tuneCharts() {
+    var wraps = document.querySelectorAll('.reports-page-section .recharts-wrapper');
+    Array.prototype.forEach.call(wraps, function (w) {
+      var texts = w.querySelectorAll('text, tspan');
+      Array.prototype.forEach.call(texts, function (t) {
+        var raw = (t.textContent || '').trim();
+        if (!raw) return;
+        var isEmoji = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(raw);
+        if (isEmoji) {
+          t.setAttribute('font-size', '17');
+          t.setAttribute('dy', '8');
+        } else if (/^[0-9,٠-٩.]+$/.test(raw)) {
+          t.setAttribute('font-size', '9.5');
+        }
+      });
+    });
+  }
+
+  if (window.__masroofUIHub) {
+    window.__masroofUIHub.register(function () {
+      layoutPlanningModal();
+      scrubExpensesShopAndNotes();
+      tuneCharts();
+    });
+  }
 })();
