@@ -1,0 +1,107 @@
+name: "Masroof — Auto Expand & Fetch Brand Logos (Steps 2-5)"
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_step2_osm:
+        description: "الخطوة 2: سحب متاجر ومطاعم وصيدليات إضافية من خرائط مصر (OpenStreetMap)"
+        required: false
+        type: boolean
+        default: true
+      osm_limit:
+        description: "الحد الأقصى للعلامات الجديدة من OpenStreetMap"
+        required: false
+        type: string
+        default: "400"
+      run_step3_7tier:
+        description: "الخطوة 3: تشغيل محرك الجلب السريع ذي الـ 7 طبقات (دون المساس بالشعارات الحالية)"
+        required: false
+        type: boolean
+        default: true
+      run_step4_playwright:
+        description: "الخطوة 4: تشغيل المتصفح الآلي (Playwright) لحسابات السوشيال والتوصيل المتبقية"
+        required: false
+        type: boolean
+        default: true
+      playwright_limit:
+        description: "أقصى عدد علامات متبقية يفحصها Playwright في التشغيل الواحد (لتجنب انتهاء وقت GitHub)"
+        required: false
+        type: string
+        default: "120"
+      step5_prune_ids:
+        description: "الخطوة 5 (اختياري): معرّفات شعارات تريد حذفها مفصولة بفاصلة (مثال: brand_a,brand_b)"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  expand-and-fetch-logos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install system & Python dependencies (Pillow, CairoSVG, Playwright)
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y libcairo2
+          python -m pip install --upgrade pip
+          pip install pillow cairosvg playwright
+          if [ "${{ inputs.run_step4_playwright }}" = "true" ]; then
+            playwright install --with-deps chromium
+          fi
+
+      - name: "Step 2: Expand Egypt Catalog (Curated + OpenStreetMap)"
+        if: ${{ inputs.run_step2_osm == true }}
+        run: |
+          python3 tools/expand_egypt_catalog.py --fetch-osm --osm-limit ${{ inputs.osm_limit || '400' }}
+
+      - name: "Step 3: Run 7-Tier Brand Logo Fetcher (Additive-Only)"
+        if: ${{ inputs.run_step3_7tier == true }}
+        run: |
+          python3 tools/fetch_official_logos.py --workers 8
+
+      - name: "Step 4: Run Playwright Headless Social & Delivery Pass"
+        if: ${{ inputs.run_step4_playwright == true }}
+        run: |
+          python3 tools/fetch_social_playwright.py --concurrency 2 --min-delay 1.5 --max-delay 3.2 --limit ${{ inputs.playwright_limit || '120' }}
+
+      - name: "Step 5: Prune Rejected IDs (if provided) & Sync masroof-config.v1.js"
+        run: |
+          if [ -n "${{ inputs.step5_prune_ids }}" ]; then
+            python3 tools/review_and_apply_step5.py --prune-ids "${{ inputs.step5_prune_ids }}" --hard-delete
+          else
+            python3 tools/review_and_apply_step5.py --prune-ids "" --hard-delete || true
+          fi
+
+      - name: Upload Logos ZIP & Visual Preview HTML as Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: masroof-logos-and-preview
+          path: |
+            egypt-merchant-logos-official-128x128.zip
+            preview_logos.html
+            assets/logos/fetch_report.json
+          if-no-files-found: ignore
+
+      - name: Commit & Push New Logos and Updated Config to Repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/logos/ assets/egypt_merchants.json assets/masroof-config.v1.js tools/brand_domains_412.json preview_logos.html || true
+          if git diff --cached --quiet; then
+            echo "No new changes to commit."
+          else
+            git commit -m "chore(logos): auto-expand catalog & fetch 128x128 brand logos [skip ci]"
+            git push
+          fi
