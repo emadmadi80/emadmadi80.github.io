@@ -595,7 +595,7 @@
     window.MasroofCategoriesDB.applyOverrides = applyOverridesToExpenses;
     window.MasroofCategoriesDB.expFallbackKey = expFallbackKey;
     window.MasroofCategoriesDB.uiVersion = '5.7-hard-scrub';
-    window.MasroofCategoriesDB.appVersion = 'V2.26122798';
+    window.MasroofCategoriesDB.appVersion = 'V2.26122799';
   }
 
   try {
@@ -1047,7 +1047,7 @@
   function cleanOverviewAndShortcuts() {
     var db = DB();
     /* 0. Sync displayed app version in topbar & sidebar */
-    var targetVer = (db && db.appVersion) ? db.appVersion : 'V2.26122798';
+    var targetVer = (db && db.appVersion) ? db.appVersion : 'V2.26122799';
     var verEls = document.querySelectorAll('.app-version');
     Array.prototype.forEach.call(verEls, function (elVer) {
       if (elVer.textContent.trim() !== targetVer) elVer.textContent = targetVer;
@@ -2303,7 +2303,7 @@
     Array.prototype.forEach.call(marks, function (m) {
       if (m.querySelector('img.masroof-custom-logo-img')) return;
       var img = document.createElement('img');
-      img.src = './masroof-icon-192.png?v=' + (window.MASROOF_BUILD_ID || 'v98-20261227');
+      img.src = './masroof-icon-192.png?v=' + (window.MASROOF_BUILD_ID || 'v99-20261227');
       img.alt = 'Masroof';
       img.className = 'masroof-custom-logo-img';
       img.onerror = function () {
@@ -3374,7 +3374,8 @@
 
     panel.classList.add('masroof-collapsed-form');
     backdrop.appendChild(modalBox);
-    document.body.appendChild(backdrop);
+    var host = document.querySelector('#root .app-shell') || document.getElementById('root') || document.body;
+    host.appendChild(backdrop);
     document.body.style.overflow = 'hidden';
   }
 
@@ -3463,6 +3464,7 @@
     var form = modal.querySelector('.planning-form');
     if (!form) return;
     var isPrepaid = !!form.classList.contains('prepaid-create-form');
+    // Ensure React-rendered customDays field is never hidden by stale CSS/DOM
     var wide = form.querySelector('.planning-field-wide');
     var catField = form.querySelector('.category-field');
     var subField = form.querySelector('.subcategory-field');
