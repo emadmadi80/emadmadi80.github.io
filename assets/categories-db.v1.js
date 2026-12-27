@@ -595,7 +595,7 @@
     window.MasroofCategoriesDB.applyOverrides = applyOverridesToExpenses;
     window.MasroofCategoriesDB.expFallbackKey = expFallbackKey;
     window.MasroofCategoriesDB.uiVersion = '5.7-hard-scrub';
-    window.MasroofCategoriesDB.appVersion = 'V2.261228103';
+    window.MasroofCategoriesDB.appVersion = 'V2.261228105';
   }
 
   try {
@@ -1047,7 +1047,7 @@
   function cleanOverviewAndShortcuts() {
     var db = DB();
     /* 0. Sync displayed app version in topbar & sidebar */
-    var targetVer = (db && db.appVersion) ? db.appVersion : 'V2.261228103';
+    var targetVer = (db && db.appVersion) ? db.appVersion : 'V2.261228105';
     var verEls = document.querySelectorAll('.app-version');
     Array.prototype.forEach.call(verEls, function (elVer) {
       if (elVer.textContent.trim() !== targetVer) elVer.textContent = targetVer;
@@ -2303,7 +2303,7 @@
     Array.prototype.forEach.call(marks, function (m) {
       if (m.querySelector('img.masroof-custom-logo-img')) return;
       var img = document.createElement('img');
-      img.src = './masroof-icon-192.png?v=' + (window.MASROOF_BUILD_ID || 'v103-20261228');
+      img.src = './masroof-icon-192.png?v=' + (window.MASROOF_BUILD_ID || 'v105-20261228');
       img.alt = 'Masroof';
       img.className = 'masroof-custom-logo-img';
       img.onerror = function () {
@@ -2354,41 +2354,125 @@
     var stats = document.querySelector('.more-page-section .safety-stats');
     if (!stats || !stats.parentNode) return;
     if (stats.parentNode.querySelector('.masroof-storage-meter-wrap')) return;
-
-    var usedBytes = 0;
-    try {
-      for (var i = 0; i < localStorage.length; i++) {
-        var k = localStorage.key(i) || '';
-        var v = localStorage.getItem(k) || '';
-        usedBytes += (k.length + v.length) * 2;
-      }
-    } catch (e) {}
-    var quotaBytes = 5 * 1024 * 1024; // 5 MB typical localStorage budget
-    var pct = Math.min(100, Math.max(1, Math.round((usedBytes / quotaBytes) * 1000) / 10));
-    var kb = Math.round(usedBytes / 1024);
+    /* one-line summary; full details open on tap */
+    var line = document.createElement('button');
+    line.type = 'button';
+    line.className = 'masroof-storage-meter-wrap';
+    line.style.cssText = 'display:flex;align-items:center;gap:8px;width:100%;padding:10px;border:1px solid var(--line,#ddd);border-radius:12px;background:transparent;color:inherit;font:inherit;font-size:12px;cursor:pointer';
+    var used = 0;
+    try { for (var j = 0; j < localStorage.length; j++) { var key = localStorage.key(j) || ''; used += (key.length + (localStorage.getItem(key) || '').length) * 2; } } catch (e) {}
+    var share = Math.min(100, used / (5 * 1024 * 1024) * 100);
+    var name = document.createElement('b'), mini = document.createElement('span'), miniFill = document.createElement('span'), num = document.createElement('span'), more = document.createElement('span');
+    name.textContent = T('التخزين', 'Storage');
+    mini.style.cssText = 'flex:1;height:8px;border-radius:8px;background:rgba(128,128,128,.22);overflow:hidden';
+    miniFill.style.cssText = 'display:block;height:100%;background:#b08d57;width:' + (used ? Math.max(1.5, share) : 0) + '%';
+    mini.appendChild(miniFill);
+    num.textContent = Math.round(share) + '%';
+    more.textContent = T('اضغط للتفاصيل ‹', 'Details ›');
+    [name, mini, num, more].forEach(function (x) { line.appendChild(x); });
+    stats.parentNode.insertBefore(line, stats);
 
     var wrap = document.createElement('div');
-    wrap.className = 'masroof-storage-meter-wrap';
+    line.onclick = function () {
+      var screen = document.createElement('div'), close = document.createElement('button');
+      screen.className = 'masroof-storage-screen';
+      screen.setAttribute('role', 'dialog');
+      var bg = getComputedStyle(document.body).backgroundColor;
+      if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = getComputedStyle(document.documentElement).backgroundColor;
+      if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = '#fff';
+      screen.style.cssText = 'position:fixed;inset:0;z-index:2147483000;overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 24px;background:' + bg + ';color:' + getComputedStyle(document.body).color;
+      close.type = 'button';
+      close.textContent = T('✕ إغلاق', '✕ Close');
+      close.style.cssText = 'padding:8px 16px;border:1px solid rgba(128,128,128,.4);border-radius:12px;background:transparent;color:inherit;font:inherit;margin-bottom:8px';
+      close.onclick = function () { screen.remove(); };
+      wrap.textContent = '';
+      screen.appendChild(close);
+      screen.appendChild(wrap);
+      document.body.appendChild(screen);
+      fill_details();
+    };
 
-    var head = document.createElement('div');
-    head.className = 'masroof-storage-meter-head';
-    var lbl = document.createElement('span');
-    lbl.textContent = T('استهلاك التخزين المحلي', 'Local Storage Usage');
-    var val = document.createElement('b');
-    val.textContent = pct + '% (' + kb + ' KB / 5 MB)';
-    head.appendChild(lbl);
-    head.appendChild(val);
+    function fill_details() {
 
-    var bar = document.createElement('div');
-    bar.className = 'masroof-storage-meter-bar';
-    var fill = document.createElement('div');
-    fill.className = 'masroof-storage-meter-fill';
-    fill.style.width = pct + '%';
-    bar.appendChild(fill);
+    function size(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.round(n / 1024) + ' KB'; }
+    function title(text) {
+      var h = document.createElement('b');
+      h.textContent = text;
+      h.style.cssText = 'display:block;margin:8px 0 2px';
+      wrap.appendChild(h);
+    }
+    function bar(label, bytes, total, color) {
+      var pct = total ? Math.min(100, bytes / total * 100) : 0;
+      var box = document.createElement('div');
+      box.style.cssText = 'margin:6px 0;font-size:12px';
+      var head = document.createElement('div');
+      head.style.cssText = 'display:flex;justify-content:space-between;gap:8px';
+      var l = document.createElement('span'), v = document.createElement('span');
+      l.textContent = label;
+      v.textContent = size(bytes) + ' · ' + (pct < 1 && bytes ? '<1' : Math.round(pct)) + '%';
+      v.dir = 'ltr';
+      head.appendChild(l); head.appendChild(v);
+      var track = document.createElement('div'), fill = document.createElement('div');
+      track.style.cssText = 'height:8px;border-radius:8px;background:rgba(128,128,128,.22);overflow:hidden;margin-top:3px';
+      fill.style.cssText = 'height:100%;border-radius:8px;background:' + color + ';width:' + (bytes ? Math.max(1.5, pct) : 0) + '%';
+      track.appendChild(fill); box.appendChild(head); box.appendChild(track); wrap.appendChild(box);
+    }
 
-    wrap.appendChild(head);
-    wrap.appendChild(bar);
-    stats.parentNode.insertBefore(wrap, stats);
+    var quota = 5 * 1024 * 1024, total = 0, leaked = 0;
+    var g = { exp: 0, cat: 0, sync: 0, other: 0 };
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i) || '', v = localStorage.getItem(k) || '';
+        var n = (k.length + v.length) * 2;
+        total += n;
+        (v.match(/data:image\/[^"']+/g) || []).forEach(function (m) { leaked += m.length * 2; });
+        if (/expense/i.test(k)) g.exp += n;
+        else if (/categor|subcat/i.test(k)) g.cat += n;
+        else if (/sync|queue|migration|snapshot|backup/i.test(k)) g.sync += n;
+        else g.other += n;
+      }
+    } catch (e) {}
+    title(T('التخزين النصي (حد تقديري 5 MB)', 'Text storage (about 5 MB)'));
+    bar(T('الإجمالي', 'Total'), total, quota, '#b08d57');
+    bar(T('المصروفات', 'Expenses'), g.exp, quota, '#2563eb');
+    bar(T('التصنيفات', 'Categories'), g.cat, quota, '#0d9488');
+    bar(T('مزامنة ونسخ داخلية', 'Sync and internal copies'), g.sync, quota, '#d97706');
+    bar(T('أخرى', 'Other'), g.other, quota, '#7c3aed');
+    bar(T('منها صور داخل التخزين النصي', 'Images inside text storage'), leaked, quota, '#e11d48');
+
+    function imageBytes(value) {
+      if (!value) return 0;
+      if (typeof value === 'string') return value.indexOf('data:image/') === 0 ? value.length : 0;
+      if (typeof Blob !== 'undefined' && value instanceof Blob) return value.size;
+      if (value.byteLength) return value.byteLength;
+      if (typeof value !== 'object') return 0;
+      return Object.keys(value).reduce(function (s, key) { return s + imageBytes(value[key]); }, 0);
+    }
+    function deviceUsage(photos) {
+      if (!navigator.storage || !navigator.storage.estimate) return;
+      navigator.storage.estimate().then(function (e) {
+        title(T('مساحة التطبيق على الجهاز', 'App space on this device'));
+        bar(T('المستخدم من المتاح للمتصفح', 'Used of browser quota'), e.usage || 0, e.quota || 0, '#15803d');
+        if (photos !== null) bar(T('صور الفواتير المحفوظة', 'Saved receipt images'), photos, e.quota || 0, '#2563eb');
+      }).catch(function () {});
+    }
+    try {
+      var req = indexedDB.open('masroof-local-db');
+      req.onupgradeneeded = function () { req.transaction.abort(); };
+      req.onerror = function () { deviceUsage(null); };
+      req.onsuccess = function () {
+        var db = req.result;
+        if (!db.objectStoreNames.contains('receipts')) { db.close(); deviceUsage(0); return; }
+        var sum = 0, cur = db.transaction('receipts', 'readonly').objectStore('receipts').openCursor();
+        cur.onsuccess = function () {
+          var c = cur.result;
+          if (c) { sum += imageBytes(c.value); c.continue(); return; }
+          db.close(); deviceUsage(sum);
+        };
+        cur.onerror = function () { db.close(); deviceUsage(null); };
+      };
+    } catch (e) { deviceUsage(null); }
+    }
   }
 
   /* Note 7: Remove duplicate first header, keep single floppy-disk header at top of Local Backup card */
