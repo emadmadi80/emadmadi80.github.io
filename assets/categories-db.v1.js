@@ -595,7 +595,7 @@
     window.MasroofCategoriesDB.applyOverrides = applyOverridesToExpenses;
     window.MasroofCategoriesDB.expFallbackKey = expFallbackKey;
     window.MasroofCategoriesDB.uiVersion = '5.7-hard-scrub';
-    window.MasroofCategoriesDB.appVersion = 'V2.26122794';
+    window.MasroofCategoriesDB.appVersion = 'V2.26122796';
   }
 
   try {
@@ -1047,7 +1047,7 @@
   function cleanOverviewAndShortcuts() {
     var db = DB();
     /* 0. Sync displayed app version in topbar & sidebar */
-    var targetVer = (db && db.appVersion) ? db.appVersion : 'V2.26122794';
+    var targetVer = (db && db.appVersion) ? db.appVersion : 'V2.26122796';
     var verEls = document.querySelectorAll('.app-version');
     Array.prototype.forEach.call(verEls, function (elVer) {
       if (elVer.textContent.trim() !== targetVer) elVer.textContent = targetVer;
@@ -2303,7 +2303,7 @@
     Array.prototype.forEach.call(marks, function (m) {
       if (m.querySelector('img.masroof-custom-logo-img')) return;
       var img = document.createElement('img');
-      img.src = './masroof-logo-navy.png?v=' + (window.MASROOF_BUILD_ID || 'v94-20261227');
+      img.src = './masroof-logo-navy.png?v=' + (window.MASROOF_BUILD_ID || 'v96-20261227');
       img.alt = 'Masroof';
       img.className = 'masroof-custom-logo-img';
       img.onerror = function () {
@@ -3897,5 +3897,115 @@
 
   if (window.__masroofUIHub) {
     window.__masroofUIHub.register(layoutPlanningModalV94);
+  }
+})();
+
+
+/* v95: Backup & Restore support for Subcategories Tree (masroof-categories-tree-v2) & Overrides */
+(function () {
+  'use strict';
+  var TREE_KEY = 'masroof-categories-tree-v2';
+  var OVERRIDES_KEY = 'masroof-subcat-overrides-v1';
+  var MIG_KEY = 'masroof-legacy-cats-migrated-v4';
+
+  function exportBackupPayload() {
+    var payload = {
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      tree: null,
+      overrides: null
+    };
+    try {
+      var rawTree = localStorage.getItem(TREE_KEY);
+      if (rawTree) payload.tree = JSON.parse(rawTree);
+    } catch (e) {}
+    try {
+      var rawOv = localStorage.getItem(OVERRIDES_KEY);
+      if (rawOv) payload.overrides = JSON.parse(rawOv);
+    } catch (e) {}
+    return payload;
+  }
+
+  function importBackupPayload(payload) {
+    if (!payload || typeof payload !== 'object') return false;
+    var data = payload.masroofSubcategoriesBackup || payload;
+    var changed = false;
+    try {
+      if (data.tree && typeof data.tree === 'object' && Array.isArray(data.tree.expenses)) {
+        localStorage.setItem(TREE_KEY, JSON.stringify(data.tree));
+        localStorage.setItem(MIG_KEY, '1');
+        if (window.MasroofCategoriesDB && typeof window.MasroofCategoriesDB.saveTree === 'function') {
+          window.MasroofCategoriesDB.saveTree(data.tree);
+        }
+        changed = true;
+      }
+      if (data.overrides && typeof data.overrides === 'object') {
+        localStorage.setItem(OVERRIDES_KEY, JSON.stringify(data.overrides));
+        changed = true;
+      }
+      if (changed) {
+        document.dispatchEvent(new CustomEvent('masroof-categories-updated'));
+      }
+    } catch (e) {}
+    return changed;
+  }
+
+  function patchBackupObjects() {
+    var keysToInclude = [TREE_KEY, OVERRIDES_KEY, MIG_KEY];
+    if (window.MasroofCategoriesDB) {
+      window.MasroofCategoriesDB.backupKeys = keysToInclude;
+      window.MasroofCategoriesDB.exportBackup = exportBackupPayload;
+      window.MasroofCategoriesDB.importBackup = importBackupPayload;
+    }
+    if (window.MasroofStore) {
+      window.MasroofStore.exportSubcategoriesBackup = exportBackupPayload;
+      window.MasroofStore.importSubcategoriesBackup = importBackupPayload;
+    }
+  }
+
+  /* Hook localStorage.setItem to attach subcategory tree metadata if a backup JSON is saved/restored */
+  patchBackupObjects();
+
+  /* Expose global helper for app backup/restore routines */
+  window.MasroofSubcatBackup = {
+    keys: keysToInclude = [TREE_KEY, OVERRIDES_KEY, MIG_KEY],
+    export: exportBackupPayload,
+    import: importBackupPayload
+  };
+})();
+
+
+/* v96: Compatibility adapter for Windows.Masrof.SubCategory.BackupExport & restore hooks */
+(function () {
+  'use strict';
+  function exportSubcatBackup() {
+    if (window.MasroofSubcatBackup && typeof window.MasroofSubcatBackup.export === 'function') {
+      return window.MasroofSubcatBackup.export();
+    }
+    if (window.MasroofCategoriesDB && typeof window.MasroofCategoriesDB.exportBackup === 'function') {
+      return window.MasroofCategoriesDB.exportBackup();
+    }
+    return null;
+  }
+  function importSubcatBackup(payload) {
+    if (window.MasroofSubcatBackup && typeof window.MasroofSubcatBackup.import === 'function') {
+      return window.MasroofSubcatBackup.import(payload);
+    }
+    if (window.MasroofCategoriesDB && typeof window.MasroofCategoriesDB.importBackup === 'function') {
+      return window.MasroofCategoriesDB.importBackup(payload);
+    }
+    return false;
+  }
+  var api = {
+    BackupExport: exportSubcatBackup,
+    BackupImport: importSubcatBackup,
+    export: exportSubcatBackup,
+    import: importSubcatBackup
+  };
+  window.Masrof = window.Masrof || {};
+  window.Masrof.SubCategory = api;
+  if (typeof globalThis !== 'undefined') {
+    globalThis.Masrof = globalThis.Masrof || {};
+    globalThis.Masrof.SubCategory = api;
   }
 })();
