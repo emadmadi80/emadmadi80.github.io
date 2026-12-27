@@ -433,7 +433,7 @@
   }
 
   try {
-    if (needsCleanup()) {
+    if (!localStorage.getItem(MIG_KEY) && needsCleanup()) {
       reclassifyAllExpenses(true);
     }
   } catch (e) {}
@@ -2303,7 +2303,7 @@
     Array.prototype.forEach.call(marks, function (m) {
       if (m.querySelector('img.masroof-custom-logo-img')) return;
       var img = document.createElement('img');
-      img.src = './masroof-icon-192.png?v=' + (window.MASROOF_BUILD_ID || 'v99-20261227');
+      img.src = './masroof-icon-192.png?v=' + (window.MASROOF_BUILD_ID || 'v101-20261228');
       img.alt = 'Masroof';
       img.className = 'masroof-custom-logo-img';
       img.onerror = function () {
@@ -4004,26 +4004,6 @@
     if (reload) window.location.reload();
   }
 
-  if (!window.__masroofBackupFileHooked) {
-    window.__masroofBackupFileHooked = true;
-    document.addEventListener('change', function (e) {
-      var inp = e.target;
-      if (!inp || inp.type !== 'file' || !inp.files || !inp.files[0]) return;
-      var sec = inp.closest && inp.closest('.more-page-section');
-      if (!sec) return;
-      var file = inp.files[0];
-      if (!/\.json$/i.test(file.name || '') && file.type !== 'application/json') return;
-      var reader = new FileReader();
-      reader.onload = function () {
-        try {
-          var parsed = JSON.parse(String(reader.result || ''));
-          importSubcatBundle(parsed, { reload: false });
-        } catch (err) {}
-      };
-      reader.readAsText(file);
-    }, true);
-  }
-
   var api = {
     keys: [TREE_KEY, OVERRIDES_KEY, MIG_KEY],
     export: exportSubcatBundle,
@@ -4045,4 +4025,76 @@
     window.MasroofCategoriesDB.exportBackup = exportSubcatBundle;
     window.MasroofCategoriesDB.importBackup = importSubcatBundle;
   }
+})();
+
+/* v101: subcategory backup / restore / sync (single path) */
+(function () {
+  var OV = 'masroof-subcat-overrides-v1', TREE = 'masroof-categories-tree-v2';
+  function db() { return window.MasroofCategoriesDB; }
+  function read(k, f) { try { return JSON.parse(localStorage.getItem(k)) || f; } catch (e) { return f; } }
+  window.MasroofSubcatFields = function () {
+    return { subcatSchema: 2, subcatTree: db().getTree(), subcatOverrides: read(OV, {}) };
+  };
+  /* Old-format backups only: convert to the current main category, no subcategory. */
+  window.MasroofNormalizeBackup = function (p) {
+    if (!p || typeof p !== 'object' || p.subcatSchema === 2 || p.subcatTree || p.subcategoriesBackup) return p;
+    var list = Array.isArray(p) ? p : p.expenses;
+    if (!Array.isArray(list) || !db()) return p;
+    var review = [];
+    function conv(code) { return db().mapLegacyCode(code); }
+    function fix(it) {
+      if (!it || typeof it.category !== 'string') return it;
+      var n = conv(it.category);
+      if (n === it.category) return it;
+      var out = Object.assign({}, it, { category: n });
+      delete out.subcategory;
+      if (n === 'MX') review.push(it.shopName || it.note || it.category);
+      return out;
+    }
+    if (Array.isArray(p)) return p.map(fix);
+    var q = Object.assign({}, p, { expenses: list.map(fix) });
+    ['recurringExpenses', 'prepaidExpenses'].forEach(function (k) { if (Array.isArray(q[k])) q[k] = q[k].map(fix); });
+    if (q.categories) q.categories = db().getDefaultExpenseCategories();
+    delete q.categoryOrder;
+    if (q.budgets) {
+      var bud = {};
+      Object.keys(q.budgets).forEach(function (k) { var n = conv(k); bud[n] = (bud[n] || 0) + (+q.budgets[k] || 0); });
+      q.budgets = bud;
+    }
+    if (q.categoryMappings) {
+      var map = {};
+      Object.keys(q.categoryMappings).forEach(function (k) { var v = q.categoryMappings[k]; map[k] = typeof v === 'string' ? conv(v) : v; });
+      q.categoryMappings = map;
+    }
+    q.__review = review;
+    return q;
+  };
+  /* Add missing subcategories only; local edits always win. */
+  window.MasroofMergeSubcats = function (p) {
+    if (!p || Array.isArray(p)) return;
+    if (p.__review && p.__review.length) {
+      var sig = p.__review.join('|');
+      if (localStorage.getItem('masroof-review-seen') !== sig) {
+        localStorage.setItem('masroof-review-seen', sig);
+        setTimeout(function () { alert('مصروفات اتحولت إلى «أخرى» وتحتاج مراجعة (' + p.__review.length + '):\n' + p.__review.slice(0, 15).join('\n')); }, 500);
+      }
+    }
+    var old = p.subcategoriesBackup || {};
+    var inTree = p.subcatTree || old.tree, inOv = p.subcatOverrides || old.overrides;
+    if (inOv) localStorage.setItem(OV, JSON.stringify(Object.assign({}, inOv, read(OV, {}))));
+    if (!inTree || !Array.isArray(inTree.expenses) || !db()) return;
+    var tree = JSON.parse(JSON.stringify(db().getTree())), added = 0;
+    inTree.expenses.forEach(function (g) {
+      var mine = tree.expenses.filter(function (x) { return x.code === g.code; })[0];
+      if (!mine) return;
+      (g.subcategories || []).forEach(function (s) {
+        if (!mine.subcategories.some(function (x) { return x.id === s.id; })) { mine.subcategories.push(s); added++; }
+      });
+    });
+    if (!added) return;
+    var flat = localStorage.getItem('masroof-categories-v1');
+    db().saveTree(tree);
+    if (flat) localStorage.setItem('masroof-categories-v1', flat);
+    localStorage.setItem(TREE, JSON.stringify(tree));
+  };
 })();
