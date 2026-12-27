@@ -3360,3 +3360,33 @@ html:root[data-theme=dark] :is(#root,body) .masroof-period-tab.active {
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   gap: 8px !important;
 }
+
+/* ===== v88 Modal Window + Amount +15% No Currency + Emoji-Only Logo Slot ===== */
+:is(#root,body) .expenses-page-section .table-panel td:nth-child(3) .masroof-amt-cur,
+:is(#root,body) .expenses-page-section .table-panel td:nth-child(3) em {
+  display: none !important;
+}
+:is(#root,body) .expenses-page-section .table-panel td:nth-child(3) .masroof-amt-wrap {
+  font-size: 12.65px !important;
+  font-weight: 700 !important;
+}
+:is(#root,body) .expenses-page-section .table-panel td:nth-child(3) .masroof-amt-int {
+  font-size: 1.15em !important;
+}
+:is(#root,body) .expenses-page-section .table-panel td:nth-child(3) .masroof-amt-dec {
+  font-size: 0.72em !important;
+}
+:is(#root,body) .expenses-page-section .table-panel td:nth-child(4) .exp-subcat-badge,
+:is(#root,body) .expenses-page-section .table-panel td:nth-child(4) .subcat-badge,
+:is(#root,body) .expenses-page-section .table-panel td:nth-child(4) .subcat-chip {
+  display: none !important;
+}
+:is(#root,body) .expenses-page-section .table-panel td:nth-child(4) .masroof-subcat-fallback-badge {
+  display: inline-grid !important;
+  place-items: center !important;
+  width: 22px !important;
+  height: 22px !important;
+  flex: 0 0 22px !important;
+  font-size: 16px !important;
+  line-height: 1 !important;
+}
