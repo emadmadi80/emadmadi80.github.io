@@ -1,168 +1,344 @@
 {
-  "timestamp": "2026-12-26T12:11:15Z",
-  "total_brands": 427,
-  "downloaded_count": 268,
-  "failed_count": 159,
+  "timestamp": "2026-12-27T17:59:29Z",
+  "total_brands": 560,
+  "downloaded_or_cached_count": 521,
+  "failed_count": 39,
+  "tier_breakdown": {
+    "missing": 39,
+    "official": 48,
+    "search": 114,
+    "cached": 268,
+    "social": 73,
+    "domain": 18
+  },
   "downloaded_ids": [
+    "aastmt_eg",
+    "abdeen_pharmacy",
+    "abdel_maaboud_coffee",
     "abdel_wahab",
     "abdul_samad_al_qurashi",
+    "abo_mazen",
+    "abo_shakra",
     "abou_el_sid",
+    "abou_omar_juice",
+    "abou_ziada_pharmacy",
     "abu_auf",
     "accessorize",
+    "activ",
     "adib",
     "adidas",
+    "ahl_el_sham",
+    "air_force_hospital",
+    "al_ahly_club",
+    "al_ameed_coffee",
+    "al_borg_lab",
+    "al_mokhtabar",
+    "al_rifai_roastery",
+    "albaik",
+    "alex_sporting_club",
     "alexbank",
+    "alfa_market",
+    "alfa_scan",
     "aman",
     "aman_food",
     "amazon",
     "american_eagle",
+    "anas_el_demeshky",
+    "andora",
+    "arab_bank_eg",
     "arabian_oud",
+    "arabiata",
+    "aramex_eg",
     "argolla_cafe",
     "asics",
+    "asmak_seafood",
+    "asmarket_bahary",
+    "assalam_international",
+    "auc_cairo",
+    "auntie_annes",
     "awlad_ragab",
     "azzam_watches",
+    "baba_abdo",
+    "babel",
     "babyshop",
+    "bahary_restaurant",
+    "baheya_foundation",
     "bakier",
+    "banque_du_caire",
     "banque_misr",
     "baraka_optics",
+    "bashandy",
     "baskin_robbins",
     "bath_and_body_works",
+    "bazooka",
+    "beanos",
+    "befit_360",
+    "beit_el_gomla",
+    "beit_el_mashweyat",
     "bershka",
     "billy_beez",
     "bim",
     "birkenstock",
+    "bisco_misr",
+    "bistro_restaurant",
     "blaban",
     "blue_bus",
+    "bosporus",
+    "bosta",
+    "bouchee",
     "bounce",
     "breadfast",
+    "brioche_doree",
+    "british_council_eg",
     "brown_nose",
     "brunch_and_cake",
     "btc_gold",
     "btech",
     "buffalo_burger",
     "burger_king",
+    "butchers_burger",
     "cafeholic",
+    "cairo_festival_city_mall",
+    "cairo_metro",
+    "cake_cafe",
+    "call_it_spring",
     "calliope",
     "calvin_klein",
+    "calzedonia",
+    "care_pharmacy",
     "careem",
     "caribou",
     "carina",
     "carrefour",
     "carters",
     "casio",
+    "casper_and_gambinis",
     "centrepoint",
+    "ceramica_cleopatra",
     "charles_and_keith",
+    "chefaa",
     "chilis",
+    "chillout",
     "cib",
+    "cilantro",
     "cinnabon",
     "circle_k",
+    "city_centre_almaza",
     "claires",
     "clarks",
+    "cleopatra_hospitals",
+    "coffee_bean",
     "coffee_shop_company",
     "cold_stone",
     "colins",
+    "columbia",
+    "concrete",
     "contact_now",
+    "converse",
     "cook_door",
     "copper_melt",
     "costa",
+    "cottonil",
     "crave",
+    "credit_agricole_eg",
     "crocs",
     "curves",
     "daly_dress",
     "damas",
+    "dar_al_fouad",
+    "daras_ice_cream",
     "decathlon",
     "defacto",
     "deichmann",
+    "delmar_attalla",
+    "desoky_and_soda",
+    "despacito",
+    "dhl_eg",
     "dice",
+    "didi",
     "diesel",
+    "digital_egypt",
+    "dina_farms",
     "dip_n_dip",
     "diwan",
+    "dolato",
     "dominos",
+    "dream_2000",
     "dubai_phone",
     "dukes",
+    "dunkin",
     "e_and_etisalat",
+    "eatery",
     "ecco",
+    "eehc_electricity",
+    "egypt_gas",
+    "egypt_tax",
+    "egypt_traffic",
+    "egyptair",
+    "egyptian_railways",
     "el_abd",
     "el_araby",
+    "el_baghl_foul",
     "el_dahan",
     "el_ezaby",
     "el_fergany",
+    "el_fishawy_cafe",
+    "el_khabaz",
+    "el_mahlawy",
     "el_menoufy_kababgy",
     "el_mohamady",
+    "el_morshedy_markets",
+    "el_prince",
+    "el_qazzaz",
     "el_raya_market",
+    "el_reda_patisserie",
+    "el_saeedy_pastry",
+    "el_sallab",
+    "el_shams_club",
+    "el_tabei_el_domiaty",
+    "el_teby_pharmacy",
     "elmenus",
     "em_sherif",
+    "emirates_nbd_eg",
     "enab_beirut",
     "espresso_lab",
+    "etoile",
     "exception_market",
     "exception_sweets",
+    "ezz_eldin_pharmacy",
     "fabmisr",
     "faces",
+    "farghaly_fruits",
+    "farhat",
     "fathalla",
     "fawry",
+    "fedex_eg",
     "flormar",
+    "fluckiger_pastry",
     "foot_locker",
+    "fortune_stores",
+    "fouda_pharmacy",
     "fresh_appliances",
     "fresh_food_market",
+    "gad",
+    "gahsh_foul",
     "galaxy_cinema",
     "gap",
+    "gelato_mio",
+    "gezira_club",
     "gloria_jeans",
     "go_bus",
     "golds_gym",
+    "gomla_market",
+    "gourmet",
+    "gravity_code",
+    "greco",
+    "guc_cairo",
     "guess",
     "haagen_dazs",
     "halan",
+    "hamleys",
     "hardees",
+    "harraz_spices",
+    "harris_cafe",
+    "hawawshi_el_rabie",
+    "hawawshi_el_refai",
+    "hcww_water",
+    "heart_attack",
+    "heroes_gym",
     "hm",
     "home_box",
     "home_centre",
+    "homzmart",
+    "hospital_57357",
+    "housing_dev_bank",
     "hsbc",
     "huawei",
     "hub_furniture",
+    "hyperone",
+    "ibn_el_sham",
+    "ibn_hamido",
     "ibrahim_al_qurashi",
+    "ignite_egypt",
     "ikea",
+    "in_and_out_furniture",
     "indrive",
     "inglot",
     "instapay",
     "instashop",
     "intersport",
     "intimissimi",
+    "iram_jewelry",
     "jo_malone",
     "johnny_rockets",
     "jumia",
     "jysk",
+    "kabbani",
+    "kadoura_seafood",
+    "kansas",
     "karam_el_sham",
+    "kashier",
+    "katsu",
     "kazoku",
+    "kazyon",
+    "kebda_el_fallah",
     "kfc",
+    "khadr_el_attar",
+    "khales_payments",
+    "kheir_zaman",
     "kiabi",
     "kidzania",
     "kiko_milano",
+    "kipling",
     "klivvr",
     "koko_and_s",
     "koshary_abou_tarek",
+    "koshary_el_khedive",
+    "koshary_hend",
+    "koton",
     "koueider",
     "krispy_kreme",
+    "l_aroma",
     "la7_gym",
     "la_poire",
+    "la_senza",
     "lacoste",
+    "laduree",
     "lazurde",
+    "lc_waikiki",
     "leclair_paris",
     "lefties",
     "levis",
+    "lg_egypt",
     "little_caesars",
     "loccitane",
+    "lulu_hypermarket",
+    "ma_el_zahab",
+    "maadi_club",
+    "mac_cosmetics",
     "madinaty_club",
     "mado",
+    "magdi_yacoub_heart",
     "magic_planet",
+    "magrabi",
+    "maharaja",
     "maison_kayser",
+    "mall_of_arabia_eg",
+    "mall_of_egypt",
     "mango",
+    "marks_and_spencer",
+    "mashhoor",
+    "mashreq_eg",
     "massimo_dutti",
+    "master_gas",
     "mavi",
     "max_fashion",
     "mazagangy",
     "mazaya",
+    "mazloum_home",
     "mcdonalds",
     "meeza",
+    "mekka_juice",
     "metro_market",
     "mince_burgers",
     "miniso",
@@ -172,103 +348,188 @@
     "mobaco",
     "mobil",
     "mobile_shop",
+    "momen",
+    "moneyfellows",
     "monginis",
     "mori_sushi",
     "mothercare",
     "mrsool",
     "mumuso",
+    "mylerz",
+    "natgas_eg",
     "nbe",
     "nbk",
+    "neama_restaurant",
     "negmet_heliopolis",
     "new_balance",
     "nike",
+    "nine_west",
     "nisantasi",
+    "nola",
     "noon",
+    "nuca_gov",
     "nyx",
     "ola_energy",
+    "omar_effendi",
     "on_the_run",
     "oppo",
     "orange",
     "oriental_weavers",
     "oscar",
+    "othaim_markets_eg",
+    "ovio",
     "oysho",
+    "panda_egypt",
     "pandora",
     "papa_johns",
     "patchi",
+    "paul",
+    "paymob",
+    "peking",
+    "petrotrade_gas",
     "pf_changs",
+    "pharmacy_19011",
+    "pinkberry",
     "pizza_hut",
+    "point_90_cinema",
     "power_house_gym",
+    "primos_pizza",
     "pull_and_bear",
     "puma",
     "qahwa",
+    "qnb",
     "rabbit",
     "radioshack",
+    "ragab_el_attar",
     "raneen",
     "ravin",
     "raya",
+    "reebok",
     "rehab_club",
     "renaissance_cinemas",
     "rituals",
+    "roshdy_pharmacy",
+    "royal_house",
+    "royal_lab",
     "sachi",
+    "saib_bank",
+    "salah_el_din_roastery",
     "sale_sucre",
+    "sally_pharmacy",
+    "sami_salama",
     "samir_aly",
     "samsonite",
     "samsung",
+    "saudi_german_hospital",
     "sayed_hanafy",
     "sbarro",
     "second_cup",
     "seif_pharmacy",
+    "semsema_restaurant",
     "seoudi",
     "shagaret_el_dor",
+    "shahd_poultry",
+    "shaheen_coffee",
+    "shaher_aqary",
+    "sheikh_el_mandi",
     "shein",
     "shell",
+    "shoexpress",
+    "shooting_club",
     "shorouk_bookstore",
     "sigma_computer",
     "simonds",
     "sizzler",
     "skechers",
+    "smart_gym",
+    "smouha_club",
+    "smsa_express",
     "sobhy_kaber",
+    "sobia_el_rahmani",
+    "social_insurance_eg",
+    "soubiko",
     "souhoola",
     "source_beauty",
     "spectra",
     "spinneys",
     "splash",
+    "star_cafe",
     "starbucks",
+    "stavolta",
     "stereo",
+    "steve_madden",
     "stradivarius",
+    "studio_masr",
+    "subway",
+    "sun_and_sand_sports",
+    "sushimi_by_k",
+    "sutra",
     "swarovski",
     "swatch",
+    "switch_plus",
     "swvl",
+    "sympl",
+    "tabali",
     "talabat",
+    "tamara_bistro",
     "taqa",
+    "tazkarti",
     "tbs",
+    "teds",
     "telda",
     "terranova",
     "texas_chicken",
     "tgi_fridays",
+    "the_body_shop",
+    "the_lemon_tree",
     "the_smokery",
+    "thirty_north",
+    "thndr_invest",
+    "thomas_bakery",
     "timberland",
+    "titanium_gym",
+    "tom_and_basal",
     "tommy_hilfiger",
     "total_energies",
     "town_team",
+    "tradeline",
     "tseppas",
+    "twinky_sweets",
     "two_b",
+    "two_spoons",
     "uber",
+    "ufc_gym_eg",
     "under_armour",
+    "unionaire",
     "us_polo_assn",
     "valu",
     "vans",
     "vapiano",
+    "veranda_cafe",
+    "vezeeta",
     "victorias_secret",
     "virgin_megastore",
     "vodafone",
     "vox_cinemas",
     "wadi_degla",
+    "wadi_el_neel_hospital",
+    "wahet_omar",
     "wahmy_burger",
+    "wataniya",
+    "we_telecom",
+    "wesh_el_kheir",
+    "wesh_el_saad",
     "what_the_crust",
     "willys_kitchen",
     "women_secret",
+    "world_gym_eg",
     "xiaomi",
+    "yalla_super_app",
+    "yodawy",
+    "yves_rocher",
+    "zacks",
+    "zahran_market",
+    "zamalek_club",
     "zara",
     "zara_home",
     "zooba"
@@ -276,2726 +537,4524 @@
   "failed_ids": [
     "900_degrees",
     "aaib",
-    "abo_mazen",
-    "abo_shakra",
-    "activ",
+    "al_kawthar_dairy",
     "al_malky",
+    "al_zohour_club",
     "aldo",
     "alef_bookstore",
-    "alfa_market",
-    "anas_el_demeshky",
-    "andora",
-    "arabiata",
     "ariika",
-    "asmak_seafood",
-    "auntie_annes",
-    "baba_abdo",
-    "babel",
-    "bahary_restaurant",
-    "banque_du_caire",
-    "bashandy",
-    "bazooka",
-    "beanos",
-    "beit_el_gomla",
-    "beit_el_mashweyat",
-    "bistro_restaurant",
-    "bosporus",
-    "bouchee",
-    "brioche_doree",
-    "butchers_burger",
-    "cake_cafe",
-    "call_it_spring",
-    "calzedonia",
-    "casper_and_gambinis",
-    "chillout",
-    "cilantro",
-    "coffee_bean",
-    "columbia",
-    "concrete",
-    "converse",
-    "cottonil",
-    "daras_ice_cream",
-    "delmar_attalla",
-    "desoky_and_soda",
-    "despacito",
-    "didi",
-    "dolato",
-    "dream_2000",
-    "dunkin",
-    "eatery",
-    "egyptair",
-    "el_khabaz",
-    "el_mahlawy",
-    "el_prince",
-    "el_qazzaz",
+    "bahbah_kebda",
+    "cairo_scan",
+    "citystars_mall",
+    "egypt_post",
     "el_shabrawy",
     "el_tarshouby",
     "el_tawheed_el_nour",
-    "etoile",
     "faisal_islamic",
-    "farhat",
-    "fortune_stores",
-    "fouda_pharmacy",
-    "gad",
     "garnell_sushi",
-    "gelato_mio",
     "godiva",
-    "gomla_market",
-    "gourmet",
-    "gravity_code",
-    "greco",
     "hadramout_antar",
     "hamam_abdo",
-    "hamleys",
-    "harris_cafe",
-    "heart_attack",
+    "heliopolis_club",
     "holmes_burger",
-    "hyperone",
-    "ibn_el_sham",
-    "ibn_hamido",
-    "ignite_egypt",
-    "in_and_out_furniture",
-    "iram_jewelry",
     "jolly_optics",
-    "kabbani",
-    "kansas",
-    "katsu",
-    "kazyon",
-    "kheir_zaman",
-    "kipling",
+    "khalil_pharmacy",
+    "kofta_restaurant",
     "koshary_tahrir",
-    "koton",
-    "l_aroma",
-    "la_senza",
-    "laduree",
-    "lc_waikiki",
+    "la_reine_pastry",
     "lucilles",
-    "lulu_hypermarket",
-    "ma_el_zahab",
-    "mac_cosmetics",
-    "magrabi",
-    "maharaja",
     "maison_thomas",
-    "marks_and_spencer",
-    "mashhoor",
-    "master_gas",
-    "momen",
-    "nine_west",
-    "nola",
-    "ovio",
-    "paul",
-    "peking",
-    "pharmacy_19011",
-    "pinkberry",
-    "point_90_cinema",
+    "obour_market",
     "pottery_cafe",
-    "primos_pizza",
     "qasr_el_kababgy",
-    "qnb",
-    "reebok",
-    "roshdy_pharmacy",
-    "royal_house",
-    "salah_el_din_roastery",
-    "sally_pharmacy",
-    "sami_salama",
     "sedra",
     "seven_seasons",
     "shata_home",
+    "shawarma_abou_haidar",
     "shawarma_el_reem",
-    "sheikh_el_mandi",
-    "shoexpress",
-    "smart_gym",
-    "sobia_el_rahmani",
-    "soubiko",
-    "star_cafe",
-    "stavolta",
-    "steve_madden",
-    "studio_masr",
-    "subway",
-    "sun_and_sand_sports",
-    "sushimi_by_k",
-    "sutra",
-    "switch_plus",
-    "sympl",
-    "tabali",
-    "tamara_bistro",
-    "teds",
-    "the_body_shop",
-    "the_lemon_tree",
-    "thirty_north",
-    "thomas_bakery",
     "tie_house",
-    "tortina",
-    "tradeline",
-    "two_spoons",
-    "veranda_cafe",
-    "wataniya",
-    "we_telecom",
-    "yves_rocher",
-    "zacks"
+    "tortina"
   ],
   "details": [
     {
       "id": "900_degrees",
       "filename": "900_degrees.png",
       "ok": false,
-      "source": "not-found"
+      "tier": "missing",
+      "source": "not-found",
+      "staged": false
     },
     {
       "id": "aaib",
       "filename": "aaib.png",
       "ok": false,
-      "source": "not-found"
+      "tier": "missing",
+      "source": "not-found",
+      "staged": false
+    },
+    {
+      "id": "aastmt_eg",
+      "filename": "aastmt_eg.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://aast.edu/template/logo-blue03.webp",
+      "staged": false
+    },
+    {
+      "id": "abdeen_pharmacy",
+      "filename": "abdeen_pharmacy.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://doctorsniffs.com/wp-content/uploads/2022/04/ticks-vs-Cimex-lectularius-1024x576.pn",
+      "staged": false
+    },
+    {
+      "id": "abdel_maaboud_coffee",
+      "filename": "abdel_maaboud_coffee.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://abdelmaaboud.com/images/logo.png",
+      "staged": false
     },
     {
       "id": "abdel_wahab",
       "filename": "abdel_wahab.png",
       "ok": true,
-      "source": "official-site:https://ghiaholding.com/wp-content/uploads/2019/05/Ghia-LOGO-1.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "abdul_samad_al_qurashi",
       "filename": "abdul_samad_al_qurashi.png",
       "ok": true,
-      "source": "google-128:asqgrp.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "abo_mazen",
       "filename": "abo_mazen.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://pcfcdn.kommo.com/blog/images/4-reasons-to-use-instagram-for-business1@2x.png",
+      "staged": false
     },
     {
       "id": "abo_shakra",
       "filename": "abo_shakra.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/82c962b9-bfb7-4295-9a87-27bf9ca0",
+      "staged": false
     },
     {
       "id": "abou_el_sid",
       "filename": "abou_el_sid.png",
       "ok": true,
-      "source": "official-site:http://www.abouelsid.com/images/picHome.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "abou_omar_juice",
+      "filename": "abou_omar_juice.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://d3aog8ssp5mt39.cloudfront.net/titles/cc562976/posters/poster_i-play-rocky_nzOxdnIc",
+      "staged": false
+    },
+    {
+      "id": "abou_ziada_pharmacy",
+      "filename": "abou_ziada_pharmacy.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:http://ecx.images-amazon.com/images/I/419QPGEufFL._SY300_.jpg",
+      "staged": false
     },
     {
       "id": "abu_auf",
       "filename": "abu_auf.png",
       "ok": true,
-      "source": "google-128:abu-auf.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "accessorize",
       "filename": "accessorize.png",
       "ok": true,
-      "source": "official-site:https://www.accessorize.com/on/demandware.static/-/Library-Sites-accessorize-content-global/default/dw8340e41c/global/logo.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "activ",
       "filename": "activ.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:activ",
+      "staged": false
     },
     {
       "id": "adib",
       "filename": "adib.png",
       "ok": true,
-      "source": "official-site:https://adib.eg/media/166813/smart-400x222-en.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "adidas",
       "filename": "adidas.png",
       "ok": true,
-      "source": "unavatar:adidas.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "ahl_el_sham",
+      "filename": "ahl_el_sham.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://airsoftpro.hu/images/stories/virtuemart/product/fosco-ghilly-suit-camouflage-head-",
+      "staged": false
+    },
+    {
+      "id": "air_force_hospital",
+      "filename": "air_force_hospital.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://i.gadgets360cdn.com/large/PNR-Status-Without-Login-5-600_(2)_1517555967287.jpg",
+      "staged": false
+    },
+    {
+      "id": "al_ahly_club",
+      "filename": "al_ahly_club.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://www.alahlyegypt.com/icon-512.png",
+      "staged": false
+    },
+    {
+      "id": "al_ameed_coffee",
+      "filename": "al_ameed_coffee.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://alameedcoffee.com/img/global/logo-en.png",
+      "staged": false
+    },
+    {
+      "id": "al_borg_lab",
+      "filename": "al_borg_lab.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://cdn.files.salla.network/theme/1719800421/74d5b775-6f07-4394-a37a-b7ddaf17eeb2-original.webp",
+      "staged": false
+    },
+    {
+      "id": "al_kawthar_dairy",
+      "filename": "al_kawthar_dairy.png",
+      "ok": false,
+      "tier": "missing",
+      "source": "not-found",
+      "staged": false
     },
     {
       "id": "al_malky",
       "filename": "al_malky.png",
       "ok": false,
-      "source": "not-found"
+      "tier": "missing",
+      "source": "not-found",
+      "staged": false
+    },
+    {
+      "id": "al_mokhtabar",
+      "filename": "al_mokhtabar.png",
+      "ok": true,
+      "tier": "domain",
+      "source": "gstatic-256:almokhtabar.com",
+      "staged": false
+    },
+    {
+      "id": "al_rifai_roastery",
+      "filename": "al_rifai_roastery.png",
+      "ok": true,
+      "tier": "domain",
+      "source": "gstatic-256:alrifai.com",
+      "staged": false
+    },
+    {
+      "id": "al_zohour_club",
+      "filename": "al_zohour_club.png",
+      "ok": false,
+      "tier": "missing",
+      "source": "not-found",
+      "staged": false
+    },
+    {
+      "id": "albaik",
+      "filename": "albaik.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://albaik.com/assets/logo_en-4bbf33854ea7afd49a4f426871af04b642becbab3bd4487267047144d176b80c.png",
+      "staged": false
     },
     {
       "id": "aldo",
       "filename": "aldo.png",
       "ok": false,
-      "source": "not-found"
+      "tier": "missing",
+      "source": "not-found",
+      "staged": false
     },
     {
       "id": "alef_bookstore",
       "filename": "alef_bookstore.png",
       "ok": false,
-      "source": "not-found"
+      "tier": "missing",
+      "source": "not-found",
+      "staged": false
+    },
+    {
+      "id": "alex_sporting_club",
+      "filename": "alex_sporting_club.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://alexsportingclub.com/wp-content/uploads/2024/03/Group-11191.svg",
+      "staged": false
     },
     {
       "id": "alexbank",
       "filename": "alexbank.png",
       "ok": true,
-      "source": "gstatic-256:alexbank.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "alfa_market",
       "filename": "alfa_market.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://www.onrpt.store/cdn/shop/files/DF_CD_Packshot.png?v=1687260750",
+      "staged": false
+    },
+    {
+      "id": "alfa_scan",
+      "filename": "alfa_scan.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://alfascan.com/wp-content/uploads/2022/04/alfa-scan-02.png",
+      "staged": false
     },
     {
       "id": "aman",
       "filename": "aman.png",
       "ok": true,
-      "source": "official-site:https://amanstores.com/apple-touch-icon.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "aman_food",
       "filename": "aman_food.png",
       "ok": true,
-      "source": "official-site:https://amanstores.com/apple-touch-icon.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "amazon",
       "filename": "amazon.png",
       "ok": true,
-      "source": "gstatic-256:amazon.eg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "american_eagle",
       "filename": "american_eagle.png",
       "ok": true,
-      "source": "gstatic-256:ae.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "anas_el_demeshky",
       "filename": "anas_el_demeshky.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/36469175-9c2d-449b-9997-d75e6770",
+      "staged": false
     },
     {
       "id": "andora",
       "filename": "andora.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://banijayuk.com/wp-content/uploads/2020/08/Pointless-UK-S21-Logo-scaled.jpg",
+      "staged": false
+    },
+    {
+      "id": "arab_bank_eg",
+      "filename": "arab_bank_eg.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://www.arabbank.com.eg/Mvc/Content/images/Panel-Logo.png",
+      "staged": false
     },
     {
       "id": "arabian_oud",
       "filename": "arabian_oud.png",
       "ok": true,
-      "source": "official-site:https://cdn.salla.sa/doPqe/vHXoeQOxfHkwqgvdgMdeEZugGMRK9oyuqvy8tcgP.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "arabiata",
       "filename": "arabiata.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://i.etsystatic.com/57012328/r/il/a291ca/6787790395/il_1080xN.6787790395_15ew.jpg",
+      "staged": false
+    },
+    {
+      "id": "aramex_eg",
+      "filename": "aramex_eg.png",
+      "ok": true,
+      "tier": "official",
+      "source": "wikidata:Q4120390",
+      "staged": false
     },
     {
       "id": "argolla_cafe",
       "filename": "argolla_cafe.png",
       "ok": true,
-      "source": "gstatic-256:argolla.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "ariika",
       "filename": "ariika.png",
       "ok": false,
-      "source": "not-found"
+      "tier": "missing",
+      "source": "not-found",
+      "staged": false
     },
     {
       "id": "asics",
       "filename": "asics.png",
       "ok": true,
-      "source": "gstatic-256:asics.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "asmak_seafood",
       "filename": "asmak_seafood.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://i.ytimg.com/vi/SU1V09HWsJk/maxresdefault.jpg",
+      "staged": false
+    },
+    {
+      "id": "asmarket_bahary",
+      "filename": "asmarket_bahary.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://media.tenor.com/Bb1-ex2YL0IAAAAM/cartoon-eating.gif",
+      "staged": false
+    },
+    {
+      "id": "assalam_international",
+      "filename": "assalam_international.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://alameda-hc.com/wp-content/uploads/2024/02/cropped-logo-sidebar-180x180.png",
+      "staged": false
+    },
+    {
+      "id": "auc_cairo",
+      "filename": "auc_cairo.png",
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:AUCEgypt",
+      "staged": false
     },
     {
       "id": "auntie_annes",
       "filename": "auntie_annes.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://res-academy.cache.wpscdn.com/images/seo_posts/20231213/474a6190fba50659a1cb2784ad7",
+      "staged": false
     },
     {
       "id": "awlad_ragab",
       "filename": "awlad_ragab.png",
       "ok": true,
-      "source": "gstatic-256:awladragab.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "azzam_watches",
       "filename": "azzam_watches.png",
       "ok": true,
-      "source": "gstatic-256:azzamwatches.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "baba_abdo",
       "filename": "baba_abdo.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:babaabdoegypt",
+      "staged": false
     },
     {
       "id": "babel",
       "filename": "babel.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://babelrestaurant.com/img/logo.png?asd",
+      "staged": false
     },
     {
       "id": "babyshop",
       "filename": "babyshop.png",
       "ok": true,
-      "source": "gstatic-256:babyshopstores.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "bahary_restaurant",
       "filename": "bahary_restaurant.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://d3aog8ssp5mt39.cloudfront.net/titles/cc562976/posters/poster_i-play-rocky_nzOxdnIc",
+      "staged": false
+    },
+    {
+      "id": "bahbah_kebda",
+      "filename": "bahbah_kebda.png",
       "ok": false,
-      "source": "not-found"
+      "tier": "missing",
+      "source": "not-found",
+      "staged": false
+    },
+    {
+      "id": "baheya_foundation",
+      "filename": "baheya_foundation.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://baheya.org/new-uploads/settings/167081748691788.webp",
+      "staged": false
     },
     {
       "id": "bakier",
       "filename": "bakier.png",
       "ok": true,
-      "source": "official-site:https://bakierstationery.com/_next/static/media/langIcon.84078014.svg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "banque_du_caire",
       "filename": "banque_du_caire.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://officewriting.com/images/png/monthly-budget-planner-form-download-free-template.pn",
+      "staged": false
     },
     {
       "id": "banque_misr",
       "filename": "banque_misr.png",
       "ok": true,
-      "source": "official-site:https://banquemisr.com/Assets/Images/bmp-logo.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "baraka_optics",
       "filename": "baraka_optics.png",
       "ok": true,
-      "source": "gstatic-256:barakaoptics.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "bashandy",
       "filename": "bashandy.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://papersowl.com/wp-content/uploads/2023/08/APA-Research-Paper-Outline-_-2_1664299085",
+      "staged": false
     },
     {
       "id": "baskin_robbins",
       "filename": "baskin_robbins.png",
       "ok": true,
-      "source": "official-site:https://www.baskinrobbins.com/etc/designs/br/images/header/br-logo-mobile-r.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "bath_and_body_works",
       "filename": "bath_and_body_works.png",
       "ok": true,
-      "source": "unavatar:bathandbodyworks.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "bazooka",
       "filename": "bazooka.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://imgv2-1-f.scribdassets.com/img/document/694360398/original/54acdab57a/1?v=1",
+      "staged": false
     },
     {
       "id": "beanos",
       "filename": "beanos.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://image.invaluable.com/housePhotos/ejsauction/12/790712/H8897-L401723732.jpg",
+      "staged": false
+    },
+    {
+      "id": "befit_360",
+      "filename": "befit_360.png",
+      "ok": true,
+      "tier": "domain",
+      "source": "gstatic-256:befit360.com",
+      "staged": false
     },
     {
       "id": "beit_el_gomla",
       "filename": "beit_el_gomla.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:beitelgomla",
+      "staged": false
     },
     {
       "id": "beit_el_mashweyat",
       "filename": "beit_el_mashweyat.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://imgv2-1-f.scribdassets.com/img/document/988544206/original/ee1155b35a/1?v=1",
+      "staged": false
     },
     {
       "id": "bershka",
       "filename": "bershka.png",
       "ok": true,
-      "source": "gstatic-256:bershka.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "billy_beez",
       "filename": "billy_beez.png",
       "ok": true,
-      "source": "official-site:https://billybeezus.com/apple-touch-icon-57x57.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "bim",
       "filename": "bim.png",
       "ok": true,
-      "source": "official-site:https://cdn3.bim.eg/uploads/eg/templates/page/bimtr/css/images/logo.fw.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "birkenstock",
       "filename": "birkenstock.png",
       "ok": true,
-      "source": "official-site:https://www.birkenstock.com/on/demandware.static/Sites-US-Site/-/default/dw5eac0f19/images/logo.svg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "bisco_misr",
+      "filename": "bisco_misr.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://pcfcdn.kommo.com/blog/images/4-reasons-to-use-instagram-for-business1@2x.png",
+      "staged": false
     },
     {
       "id": "bistro_restaurant",
       "filename": "bistro_restaurant.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://i.pinimg.com/736x/03/90/65/0390656978ca514d4e08eec075200a85.jpg",
+      "staged": false
     },
     {
       "id": "blaban",
       "filename": "blaban.png",
       "ok": true,
-      "source": "official-site:https://blaban.net/data/files/blabanlogo.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "blue_bus",
       "filename": "blue_bus.png",
       "ok": true,
-      "source": "gstatic-256:bluebus.com.eg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "bosporus",
       "filename": "bosporus.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://i5.walmartimages.com/seo/Purses-and-Handbags-for-Women-Tote-Shoulder-Bag-Satchel-B",
+      "staged": false
+    },
+    {
+      "id": "bosta",
+      "filename": "bosta.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://bosta.co/favicon.ico",
+      "staged": false
     },
     {
       "id": "bouchee",
       "filename": "bouchee.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:bouchee.eg",
+      "staged": false
     },
     {
       "id": "bounce",
       "filename": "bounce.png",
       "ok": true,
-      "source": "official-site:https://bounceinc.com.au/wp-content/uploads/2026/12/B-26-WEB-HH-NBL-Square-830x830-1-scaled.jpg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "breadfast",
       "filename": "breadfast.png",
       "ok": true,
-      "source": "gstatic-256:breadfast.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "brioche_doree",
       "filename": "brioche_doree.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:briochedoreeegypt",
+      "staged": false
+    },
+    {
+      "id": "british_council_eg",
+      "filename": "british_council_eg.png",
+      "ok": true,
+      "tier": "domain",
+      "source": "ddg-ico:britishcouncil.org.eg",
+      "staged": false
     },
     {
       "id": "brown_nose",
       "filename": "brown_nose.png",
       "ok": true,
-      "source": "official-site:https://brownnosecoffee.com/cdn/shop/files/Fav-Icon.png?crop=center&height=250&v=1740564681&width=250"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "brunch_and_cake",
       "filename": "brunch_and_cake.png",
       "ok": true,
-      "source": "gstatic-256:brunchandcake.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "btc_gold",
       "filename": "btc_gold.png",
       "ok": true,
-      "source": "official-site:https://bulliontradingcenter.com/wp-content/themes/btc/public/assets/images/image_popup.jpg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "btech",
       "filename": "btech.png",
       "ok": true,
-      "source": "official-site:https://btech.com/_next/static/media/logo-ar.1fy6577vzerx0.svg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "buffalo_burger",
       "filename": "buffalo_burger.png",
       "ok": true,
-      "source": "gstatic-256:buffaloburger.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "burger_king",
       "filename": "burger_king.png",
       "ok": true,
-      "source": "unavatar:bk.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "butchers_burger",
       "filename": "butchers_burger.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:butchersburgeregypt",
+      "staged": false
     },
     {
       "id": "cafeholic",
       "filename": "cafeholic.png",
       "ok": true,
-      "source": "official-site:https://cafeholicegypt.com/web/wp-content/uploads/2023/07/home-logo.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "cairo_festival_city_mall",
+      "filename": "cairo_festival_city_mall.png",
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:CairoFestivalCityMall",
+      "staged": false
+    },
+    {
+      "id": "cairo_metro",
+      "filename": "cairo_metro.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://www.cairometro.gov.eg/images/metrologo.png",
+      "staged": false
+    },
+    {
+      "id": "cairo_scan",
+      "filename": "cairo_scan.png",
+      "ok": false,
+      "tier": "missing",
+      "source": "not-found",
+      "staged": false
     },
     {
       "id": "cake_cafe",
       "filename": "cake_cafe.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://static.vecteezy.com/system/resources/previews/091/578/086/large_2x/white-orange-lu",
+      "staged": false
     },
     {
       "id": "call_it_spring",
       "filename": "call_it_spring.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:callitspring",
+      "staged": false
     },
     {
       "id": "calliope",
       "filename": "calliope.png",
       "ok": true,
-      "source": "official-site:https://www.calliope.style/cdn/shop/files/logo_afc7070f-1bb8-496c-9c14-17c963ec0bb7.svg?v=1743778607&width=300"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "calvin_klein",
       "filename": "calvin_klein.png",
       "ok": true,
-      "source": "gstatic-256:calvinklein.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "calzedonia",
       "filename": "calzedonia.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:calzedonia",
+      "staged": false
+    },
+    {
+      "id": "care_pharmacy",
+      "filename": "care_pharmacy.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://static.wixstatic.com/ficons/3c87df_400f2a5682634fdda814bfd8cb6c7bb1%7Emv2.ico",
+      "staged": false
     },
     {
       "id": "careem",
       "filename": "careem.png",
       "ok": true,
-      "source": "gstatic-256:careem.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "caribou",
       "filename": "caribou.png",
       "ok": true,
-      "source": "gstatic-256:cariboucoffee.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "carina",
       "filename": "carina.png",
       "ok": true,
-      "source": "gstatic-256:carinawear.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "carrefour",
       "filename": "carrefour.png",
       "ok": true,
-      "source": "unavatar:carrefouregypt.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "carters",
       "filename": "carters.png",
       "ok": true,
-      "source": "gstatic-256:carters.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "casio",
       "filename": "casio.png",
       "ok": true,
-      "source": "gstatic-256:casio.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "casper_and_gambinis",
       "filename": "casper_and_gambinis.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:casperandgambinisegypt",
+      "staged": false
     },
     {
       "id": "centrepoint",
       "filename": "centrepoint.png",
       "ok": true,
-      "source": "gstatic-256:centrepointstores.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "ceramica_cleopatra",
+      "filename": "ceramica_cleopatra.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://i.pinimg.com/originals/fb/3f/26/fb3f26579e0cf3fcbf7bfe05450164cb.jpg",
+      "staged": false
     },
     {
       "id": "charles_and_keith",
       "filename": "charles_and_keith.png",
       "ok": true,
-      "source": "official-site:https://charleskeith.com/on/demandware.static/Sites-ck-us-Site/-/default/dw2a479bc2/images/apple-touch-icon.png?v=12.0"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "chefaa",
+      "filename": "chefaa.png",
+      "ok": true,
+      "tier": "domain",
+      "source": "gstatic-256:chefaa.com",
+      "staged": false
     },
     {
       "id": "chilis",
       "filename": "chilis.png",
       "ok": true,
-      "source": "gstatic-256:chilis.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "chillout",
       "filename": "chillout.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://e00-marca.uecdn.es/imagenes/2021/11/02/portada/marca_papel/g0211.dff0270ad92feac9b",
+      "staged": false
     },
     {
       "id": "cib",
       "filename": "cib.png",
       "ok": true,
-      "source": "official-site:https://www.cibeg.com/-/media/feature/navigation/footer/logo-white.svg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "cilantro",
       "filename": "cilantro.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://www.vitalthrills.com/wp-content/uploads/2025/03/carters1.jpg",
+      "staged": false
     },
     {
       "id": "cinnabon",
       "filename": "cinnabon.png",
       "ok": true,
-      "source": "official-site:https://images.ctfassets.net/zqt8tllj2cy0/7B4mEVj2nqJZRGFHwk35Y9/d27c17c9b9d05a0ff1a22e7cc4a0a099/cinnabon.svg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "circle_k",
       "filename": "circle_k.png",
       "ok": true,
-      "source": "official-site:https://circlekegypt.com/favicon.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "city_centre_almaza",
+      "filename": "city_centre_almaza.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://citycentrealmaza.com/assets/CC_AlMaza-logo.png",
+      "staged": false
+    },
+    {
+      "id": "citystars_mall",
+      "filename": "citystars_mall.png",
+      "ok": false,
+      "tier": "missing",
+      "source": "not-found",
+      "staged": false
     },
     {
       "id": "claires",
       "filename": "claires.png",
       "ok": true,
-      "source": "official-site:https://www.claires.com/cdn/shop/files/favicon.png?v=1773163244&width=180"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "clarks",
       "filename": "clarks.png",
       "ok": true,
-      "source": "official-site:https://clarks.com/favicon_light/apple-touch-icon.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "cleopatra_hospitals",
+      "filename": "cleopatra_hospitals.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://cleopatrahospitals.com/themekit/media/logos/logo_ar.webp",
+      "staged": false
     },
     {
       "id": "coffee_bean",
       "filename": "coffee_bean.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:http://www.ceytopia.com/images/blog/definite-article-the-with-examples.jpg",
+      "staged": false
     },
     {
       "id": "coffee_shop_company",
       "filename": "coffee_shop_company.png",
       "ok": true,
-      "source": "gstatic-256:coffeeshopcompany.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "cold_stone",
       "filename": "cold_stone.png",
       "ok": true,
-      "source": "official-site:https://coldstonecreamery.com/assets/img/nav/logo.svg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "colins",
       "filename": "colins.png",
       "ok": true,
-      "source": "official-site:https://static-colinstr.mncdn.com/Themes/Branch/Content/images/logo.png?v=1.0.1.168"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "columbia",
       "filename": "columbia.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:columbia",
+      "staged": false
     },
     {
       "id": "concrete",
       "filename": "concrete.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:concreteegypt",
+      "staged": false
     },
     {
       "id": "contact_now",
       "filename": "contact_now.png",
       "ok": true,
-      "source": "official-site:https://contact-app-prod.s3.us-east-2.amazonaws.com/contact.eg/logo-ar.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "converse",
       "filename": "converse.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:converse",
+      "staged": false
     },
     {
       "id": "cook_door",
       "filename": "cook_door.png",
       "ok": true,
-      "source": "gstatic-256:cookdoor.com.eg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "copper_melt",
       "filename": "copper_melt.png",
       "ok": true,
-      "source": "gstatic-256:coppermelt.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "costa",
       "filename": "costa.png",
       "ok": true,
-      "source": "official-site:https://www.costa.co.uk/favicon.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "cottonil",
       "filename": "cottonil.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://www.galeriaplakatu.com/img/imagecache/48001-49000/product-media/Rocky-Balboa-Rocky",
+      "staged": false
     },
     {
       "id": "crave",
       "filename": "crave.png",
       "ok": true,
-      "source": "gstatic-256:craveegypt.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "credit_agricole_eg",
+      "filename": "credit_agricole_eg.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://www.ca-egypt.com/app/themes/credit-agricole/main-assets/images/CA_Logo_seul-1.svg",
+      "staged": false
     },
     {
       "id": "crocs",
       "filename": "crocs.png",
       "ok": true,
-      "source": "official-site:https://crocs.com/favicon.ico?favicon.22nj16g_sml_u.ico"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "curves",
       "filename": "curves.png",
       "ok": true,
-      "source": "official-site:https://www.curves.com/wp-content/themes/curves/assets/img/apple-touch-icon-precomposed.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "daly_dress",
       "filename": "daly_dress.png",
       "ok": true,
-      "source": "official-site:http://dalydress.com/cdn/shop/files/Dd_Logo-02_216d011d-052a-437b-9318-7d4affec8f50.png?v=1634137589"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "damas",
       "filename": "damas.png",
       "ok": true,
-      "source": "official-site:https://1420f7-damas.akinoncloudcdn.com/cms/2026/12/07/d1fa1fd8-9ad2-47fb-9e6f-e57b917be49d_size256_cropCenter.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "dar_al_fouad",
+      "filename": "dar_al_fouad.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://alameda-hc.com/wp-content/uploads/2024/02/cropped-logo-sidebar-180x180.png",
+      "staged": false
     },
     {
       "id": "daras_ice_cream",
       "filename": "daras_ice_cream.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://mario.wiki.gallery/images/thumb/7/78/MKWorld_Lakitu.png/200px-MKWorld_Lakitu.png",
+      "staged": false
     },
     {
       "id": "decathlon",
       "filename": "decathlon.png",
       "ok": true,
-      "source": "gstatic-256:decathlon.eg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "defacto",
       "filename": "defacto.png",
       "ok": true,
-      "source": "gstatic-256:defacto.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "deichmann",
       "filename": "deichmann.png",
       "ok": true,
-      "source": "official-site:https://www.deichmann.com/assets/concepts/DSE/icons/apple-touch-icon-57x57.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "delmar_attalla",
       "filename": "delmar_attalla.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://i.ytimg.com/vi/QGN932MTPQs/maxresdefault.jpg",
+      "staged": false
     },
     {
       "id": "desoky_and_soda",
       "filename": "desoky_and_soda.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:desokyandsoda",
+      "staged": false
     },
     {
       "id": "despacito",
       "filename": "despacito.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://http2.mlstatic.com/D_NQ_NP_846509-MPY107299967392_032026-O.webp",
+      "staged": false
+    },
+    {
+      "id": "dhl_eg",
+      "filename": "dhl_eg.png",
+      "ok": true,
+      "tier": "official",
+      "source": "wikidata:Q489815",
+      "staged": false
     },
     {
       "id": "dice",
       "filename": "dice.png",
       "ok": true,
-      "source": "official-site:https://dice.eg/wp-content/themes/dice/img/logo.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "didi",
       "filename": "didi.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:didiglobal",
+      "staged": false
     },
     {
       "id": "diesel",
       "filename": "diesel.png",
       "ok": true,
-      "source": "gstatic-256:diesel.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "digital_egypt",
+      "filename": "digital_egypt.png",
+      "ok": true,
+      "tier": "domain",
+      "source": "gstatic-256:digital.gov.eg",
+      "staged": false
+    },
+    {
+      "id": "dina_farms",
+      "filename": "dina_farms.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/341cea7f-8a6b-4263-8246-6a7425e4",
+      "staged": false
     },
     {
       "id": "dip_n_dip",
       "filename": "dip_n_dip.png",
       "ok": true,
-      "source": "official-site:https://dipndip.com/svgs/public/footer-wordmark-mobile.svg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "diwan",
       "filename": "diwan.png",
       "ok": true,
-      "source": "gstatic-256:diwanegypt.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "dolato",
       "filename": "dolato.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://www.codingal.com/resources/wp-content/uploads/2023/04/Best-Roblox-games-to-play-in",
+      "staged": false
     },
     {
       "id": "dominos",
       "filename": "dominos.png",
       "ok": true,
-      "source": "official-site:https://dominos.com.eg/assets/2026.1207.3/assets/build/images/img/favicon.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "dream_2000",
       "filename": "dream_2000.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:dream2000.eg",
+      "staged": false
     },
     {
       "id": "dubai_phone",
       "filename": "dubai_phone.png",
       "ok": true,
-      "source": "gstatic-256:dubaiphone.net"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "dukes",
       "filename": "dukes.png",
       "ok": true,
-      "source": "gstatic-256:dukesegypt.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "dunkin",
       "filename": "dunkin.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "official",
+      "source": "wikidata:Q847743",
+      "staged": false
     },
     {
       "id": "e_and_etisalat",
       "filename": "e_and_etisalat.png",
       "ok": true,
-      "source": "official-site:https://www.eand.com/content/dam/eand/logo/etisalat-logo-ver-red-en-1912x536.svg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "eatery",
       "filename": "eatery.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:eateryegypt",
+      "staged": false
     },
     {
       "id": "ecco",
       "filename": "ecco.png",
       "ok": true,
-      "source": "official-site:https://global.ecco.com/gfx/Ecco/favicons/apple-touch-icon-144x144-precomposed.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "eehc_electricity",
+      "filename": "eehc_electricity.png",
+      "ok": true,
+      "tier": "domain",
+      "source": "gstatic-256:eehc.gov.eg",
+      "staged": false
+    },
+    {
+      "id": "egypt_gas",
+      "filename": "egypt_gas.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://egyptgas.com.eg/images/Header.png",
+      "staged": false
+    },
+    {
+      "id": "egypt_post",
+      "filename": "egypt_post.png",
+      "ok": false,
+      "tier": "missing",
+      "source": "not-found",
+      "staged": false
+    },
+    {
+      "id": "egypt_tax",
+      "filename": "egypt_tax.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://eta.gov.eg/themes/custom/etax/new-logo.png",
+      "staged": false
+    },
+    {
+      "id": "egypt_traffic",
+      "filename": "egypt_traffic.png",
+      "ok": true,
+      "tier": "domain",
+      "source": "gstatic-256:moi.gov.eg",
+      "staged": false
     },
     {
       "id": "egyptair",
       "filename": "egyptair.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:egyptair",
+      "staged": false
+    },
+    {
+      "id": "egyptian_railways",
+      "filename": "egyptian_railways.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://enr.gov.eg/bpc/img/logo-w.svg",
+      "staged": false
     },
     {
       "id": "el_abd",
       "filename": "el_abd.png",
       "ok": true,
-      "source": "gstatic-256:elabdpatisserie.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "el_araby",
       "filename": "el_araby.png",
       "ok": true,
-      "source": "gstatic-256:elarabygroup.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "el_baghl_foul",
+      "filename": "el_baghl_foul.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://iscale.iheart.com/catalog/artist/54182",
+      "staged": false
     },
     {
       "id": "el_dahan",
       "filename": "el_dahan.png",
       "ok": true,
-      "source": "official-site:https://www.eldahan.com/website/images/logo.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "el_ezaby",
       "filename": "el_ezaby.png",
       "ok": true,
-      "source": "gstatic-256:elezabypharmacy.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "el_fergany",
       "filename": "el_fergany.png",
       "ok": true,
-      "source": "official-site:https://elfergany.com/_next/static/media/logo.3144a4ce.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "el_fishawy_cafe",
+      "filename": "el_fishawy_cafe.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://upload.wikimedia.org/wikipedia/commons/5/50/McDonald's_SVG_logo.svg",
+      "staged": false
     },
     {
       "id": "el_khabaz",
       "filename": "el_khabaz.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://www.beyondpolish.com/cdn/shop/files/OPI-GelColor-Intelli-Gel-Complimentary-Wine-0_",
+      "staged": false
     },
     {
       "id": "el_mahlawy",
       "filename": "el_mahlawy.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://www.tvguide.com/a/img/hub/2025/04/30/3707fdba-6738-40ad-9e77-9e995ee294da/2048px-a",
+      "staged": false
     },
     {
       "id": "el_menoufy_kababgy",
       "filename": "el_menoufy_kababgy.png",
       "ok": true,
-      "source": "ddg-ico:elmenoufy.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "el_mohamady",
       "filename": "el_mohamady.png",
       "ok": true,
-      "source": "official-site:https://elmohamady.com/public/uploads/all/ErIRQk9fzAqbqq6k2kGw5QBAGtgYN8SzgmC3qj8i.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "el_morshedy_markets",
+      "filename": "el_morshedy_markets.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://images.hdqwalls.com/download/eve-in-stellar-blade-game-o4-3840x2400.jpg",
+      "staged": false
     },
     {
       "id": "el_prince",
       "filename": "el_prince.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://di2ponv0v5otw.cloudfront.net/posts/2025/06/02/683db93be8638023e5b621bf/m_wp_683dba",
+      "staged": false
     },
     {
       "id": "el_qazzaz",
       "filename": "el_qazzaz.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:elqazzaz",
+      "staged": false
     },
     {
       "id": "el_raya_market",
       "filename": "el_raya_market.png",
       "ok": true,
-      "source": "gstatic-256:rayamarket.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "el_reda_patisserie",
+      "filename": "el_reda_patisserie.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://img.freepik.com/premium-photo/world-rivers-day-poster-world-river-day-with-picture",
+      "staged": false
+    },
+    {
+      "id": "el_saeedy_pastry",
+      "filename": "el_saeedy_pastry.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://blankcalendarpages.com/printable_calendar/blank5/January-2027-calendar-b5.jpg",
+      "staged": false
+    },
+    {
+      "id": "el_sallab",
+      "filename": "el_sallab.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://doanhnghiepkinhtexanh.vn/uploads/images/2026/12/23/xsmb-22-12-1798009944.png",
+      "staged": false
     },
     {
       "id": "el_shabrawy",
       "filename": "el_shabrawy.png",
       "ok": false,
-      "source": "not-found"
+      "tier": "missing",
+      "source": "not-found",
+      "staged": false
+    },
+    {
+      "id": "el_shams_club",
+      "filename": "el_shams_club.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://scx2.b-cdn.net/gfx/news/hires/2024/physics-experiment-pro-1.jpg",
+      "staged": false
+    },
+    {
+      "id": "el_tabei_el_domiaty",
+      "filename": "el_tabei_el_domiaty.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://www.galeriaplakatu.com/img/imagecache/48001-49000/product-media/Rocky-Balboa-Rocky",
+      "staged": false
     },
     {
       "id": "el_tarshouby",
       "filename": "el_tarshouby.png",
       "ok": false,
-      "source": "not-found"
+      "tier": "missing",
+      "source": "not-found",
+      "staged": false
     },
     {
       "id": "el_tawheed_el_nour",
       "filename": "el_tawheed_el_nour.png",
       "ok": false,
-      "source": "not-found"
+      "tier": "missing",
+      "source": "not-found",
+      "staged": false
+    },
+    {
+      "id": "el_teby_pharmacy",
+      "filename": "el_teby_pharmacy.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://carboncostume.com/wordpress/wp-content/uploads/2023/02/austin-moon-from-austin-all",
+      "staged": false
     },
     {
       "id": "elmenus",
       "filename": "elmenus.png",
       "ok": true,
-      "source": "official-site:http://www.elmenus.com/public/img/newLogo.svg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "em_sherif",
       "filename": "em_sherif.png",
       "ok": true,
-      "source": "official-site:https://emsherif.com/wp-content/uploads/2024/06/emsherif-logo.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "emirates_nbd_eg",
+      "filename": "emirates_nbd_eg.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://www.emiratesnbd.com.eg/-/media/enbd/images/logos/favicon.png",
+      "staged": false
     },
     {
       "id": "enab_beirut",
       "filename": "enab_beirut.png",
       "ok": true,
-      "source": "official-site:http://www.enabbeirut.com/wp-content/uploads/2016/03/enab-beirut-logo-1.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "espresso_lab",
       "filename": "espresso_lab.png",
       "ok": true,
-      "source": "official-site:https://espressolab.com/images/mobile/EspressolabMobileLogo.svg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "etoile",
       "filename": "etoile.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:etoileegypt",
+      "staged": false
     },
     {
       "id": "exception_market",
       "filename": "exception_market.png",
       "ok": true,
-      "source": "official-site:https://exception-group.com/logo.svg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "exception_sweets",
       "filename": "exception_sweets.png",
       "ok": true,
-      "source": "official-site:https://exception-group.com/logo.svg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "ezz_eldin_pharmacy",
+      "filename": "ezz_eldin_pharmacy.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://hobbylinecards.shop/wp-content/uploads/2026/10/pokemon_tcg_mega_evolution_ascended",
+      "staged": false
     },
     {
       "id": "fabmisr",
       "filename": "fabmisr.png",
       "ok": true,
-      "source": "official-site:https://www.fabmisr.com.eg/-/jssmedia/Project/FAB2/Fab2/data/media/img/fab-logo/FABMISR-ICON.svg?iar=0&hash=925AA53982F7D882CF4E597AFE0E6990"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "faces",
       "filename": "faces.png",
       "ok": true,
-      "source": "official-site:https://faces.eg/on/demandware.static/Sites-Faces_EG-Site/-/default/dwe00a2ba8/images/logo-green.svg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "faisal_islamic",
       "filename": "faisal_islamic.png",
       "ok": false,
-      "source": "not-found"
+      "tier": "missing",
+      "source": "not-found",
+      "staged": false
+    },
+    {
+      "id": "farghaly_fruits",
+      "filename": "farghaly_fruits.png",
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:FarghalyFruits",
+      "staged": false
     },
     {
       "id": "farhat",
       "filename": "farhat.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://static.episodate.com/images/tv-show/full/37029.gif",
+      "staged": false
     },
     {
       "id": "fathalla",
       "filename": "fathalla.png",
       "ok": true,
-      "source": "official-site:https://fathallamarket.com.eg/assets/image-CsfY1WIA.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "fawry",
       "filename": "fawry.png",
       "ok": true,
-      "source": "gstatic-256:fawry.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "fedex_eg",
+      "filename": "fedex_eg.png",
+      "ok": true,
+      "tier": "official",
+      "source": "wikidata:Q459477",
+      "staged": false
     },
     {
       "id": "flormar",
       "filename": "flormar.png",
       "ok": true,
-      "source": "official-site:https://www.flormar.com/wp-content/uploads/2023/04/logo.svg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "fluckiger_pastry",
+      "filename": "fluckiger_pastry.png",
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:FluckigerEgypt",
+      "staged": false
     },
     {
       "id": "foot_locker",
       "filename": "foot_locker.png",
       "ok": true,
-      "source": "official-site:https://footlocker.com/images/FL/logo-holiday-1x.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "fortune_stores",
       "filename": "fortune_stores.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:fortunestoresegypt",
+      "staged": false
     },
     {
       "id": "fouda_pharmacy",
       "filename": "fouda_pharmacy.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:fouda.eg",
+      "staged": false
     },
     {
       "id": "fresh_appliances",
       "filename": "fresh_appliances.png",
       "ok": true,
-      "source": "official-site:https://fresh.com.eg/img/logo.svg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "fresh_food_market",
       "filename": "fresh_food_market.png",
       "ok": true,
-      "source": "gstatic-256:freshfood-market.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "gad",
       "filename": "gad.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:gadrestaurantsegypt",
+      "staged": false
+    },
+    {
+      "id": "gahsh_foul",
+      "filename": "gahsh_foul.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://static.vecteezy.com/system/resources/previews/091/680/427/large_2x/country-flags-i",
+      "staged": false
     },
     {
       "id": "galaxy_cinema",
       "filename": "galaxy_cinema.png",
       "ok": true,
-      "source": "gstatic-256:galaxycinemas.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "gap",
       "filename": "gap.png",
       "ok": true,
-      "source": "official-site:https://www.gap.com/Asset_Archive/search/logos/GAP_Logo_SMALL.jpg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "garnell_sushi",
       "filename": "garnell_sushi.png",
       "ok": false,
-      "source": "not-found"
+      "tier": "missing",
+      "source": "not-found",
+      "staged": false
     },
     {
       "id": "gelato_mio",
       "filename": "gelato_mio.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:gelatomio",
+      "staged": false
+    },
+    {
+      "id": "gezira_club",
+      "filename": "gezira_club.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://images.sftcdn.net/images/t_app-cover-l,f_auto/p/2a44448c-a4ca-11e6-89ac-00163ec9f5",
+      "staged": false
     },
     {
       "id": "gloria_jeans",
       "filename": "gloria_jeans.png",
       "ok": true,
-      "source": "gstatic-256:gloriajeanscoffees.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "go_bus",
       "filename": "go_bus.png",
       "ok": true,
-      "source": "gstatic-256:go-bus.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "godiva",
       "filename": "godiva.png",
       "ok": false,
-      "source": "not-found"
+      "tier": "missing",
+      "source": "not-found",
+      "staged": false
     },
     {
       "id": "golds_gym",
       "filename": "golds_gym.png",
       "ok": true,
-      "source": "official-site:https://res.cloudinary.com/ggus-dev/image/private/s---TLlF_6f--/c_auto,g_auto,w_1024,h_1024/v1/25fcf1e9/sixty-years-of-serious-training.webp"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "gomla_market",
       "filename": "gomla_market.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://about.fb.com/wp-content/uploads/2022/09/02_Logging-in.jpg?resize=890%2C775",
+      "staged": false
     },
     {
       "id": "gourmet",
       "filename": "gourmet.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:gourmetegypt",
+      "staged": false
     },
     {
       "id": "gravity_code",
       "filename": "gravity_code.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://i.etsystatic.com/63562955/r/il/e972de/9069238216/il_794xN.9069238216_2xy1.jpg",
+      "staged": false
     },
     {
       "id": "greco",
       "filename": "greco.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Google_Translate_logo.svg/1280px",
+      "staged": false
+    },
+    {
+      "id": "guc_cairo",
+      "filename": "guc_cairo.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://guc.edu.eg/img/guc_logo.png",
+      "staged": false
     },
     {
       "id": "guess",
       "filename": "guess.png",
       "ok": true,
-      "source": "gstatic-256:guess.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "haagen_dazs",
       "filename": "haagen_dazs.png",
       "ok": true,
-      "source": "official-site:https://www.icecream.com/content/dam/dreyersgrandicecreaminc/us/en/icecream-com/_archive/brands/Brands-Haagen-Dazs-380x380.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "hadramout_antar",
       "filename": "hadramout_antar.png",
       "ok": false,
-      "source": "not-found"
+      "tier": "missing",
+      "source": "not-found",
+      "staged": false
     },
     {
       "id": "halan",
       "filename": "halan.png",
       "ok": true,
-      "source": "official-site:https://halan.com/wp-content/uploads/2022/07/favicon.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "hamam_abdo",
       "filename": "hamam_abdo.png",
       "ok": false,
-      "source": "not-found"
+      "tier": "missing",
+      "source": "not-found",
+      "staged": false
     },
     {
       "id": "hamleys",
       "filename": "hamleys.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://i.pinimg.com/736x/03/88/2d/03882d07731fef9c574311b5001b3a2d.jpg",
+      "staged": false
     },
     {
       "id": "hardees",
       "filename": "hardees.png",
       "ok": true,
-      "source": "official-site:https://hardees.com/getContentAsset/ada9e385-b2aa-4cfe-b9de-7cb2eb716344/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/hardees_logo.svg?language=en-US"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "harraz_spices",
+      "filename": "harraz_spices.png",
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:HarrazEgypt",
+      "staged": false
     },
     {
       "id": "harris_cafe",
       "filename": "harris_cafe.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:harriscafeegypt",
+      "staged": false
+    },
+    {
+      "id": "hawawshi_el_rabie",
+      "filename": "hawawshi_el_rabie.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://i.pinimg.com/originals/dd/57/b3/dd57b34ccd088cd0b88202169e3ef1be.png",
+      "staged": false
+    },
+    {
+      "id": "hawawshi_el_refai",
+      "filename": "hawawshi_el_refai.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://assets.stickpng.com/images/580b585b2edbce24c47b2cf2.png",
+      "staged": false
+    },
+    {
+      "id": "hcww_water",
+      "filename": "hcww_water.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://talkao.com/wp-content/uploads/2023/03/multi-translator-app-1024x813.png",
+      "staged": false
     },
     {
       "id": "heart_attack",
       "filename": "heart_attack.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://i5.walmartimages.com/seo/Kneadable-Art-Eraser-with-Storage-Case-Absorbent-Kneaded-",
+      "staged": false
+    },
+    {
+      "id": "heliopolis_club",
+      "filename": "heliopolis_club.png",
       "ok": false,
-      "source": "not-found"
+      "tier": "missing",
+      "source": "not-found",
+      "staged": false
+    },
+    {
+      "id": "heroes_gym",
+      "filename": "heroes_gym.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://mobileimages.lowes.com/productimages/d89360fd-2b91-4068-9da3-4ec3fa22b874/67908189",
+      "staged": false
     },
     {
       "id": "hm",
       "filename": "hm.png",
       "ok": true,
-      "source": "unavatar:hm.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "holmes_burger",
       "filename": "holmes_burger.png",
       "ok": false,
-      "source": "not-found"
+      "tier": "missing",
+      "source": "not-found",
+      "staged": false
     },
     {
       "id": "home_box",
       "filename": "home_box.png",
       "ok": true,
-      "source": "gstatic-256:homeboxstores.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "home_centre",
       "filename": "home_centre.png",
       "ok": true,
-      "source": "gstatic-256:homecentre.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "homzmart",
+      "filename": "homzmart.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://homzmart.com/_next/static/media/BrandLogoAr.ed1ce8d1.svg",
+      "staged": false
+    },
+    {
+      "id": "hospital_57357",
+      "filename": "hospital_57357.png",
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:57357Egypt",
+      "staged": false
+    },
+    {
+      "id": "housing_dev_bank",
+      "filename": "housing_dev_bank.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://dailyjugarr.com/wp-content/uploads/2023/10/Female-Body-Hair20.jpg",
+      "staged": false
     },
     {
       "id": "hsbc",
       "filename": "hsbc.png",
       "ok": true,
-      "source": "official-site:https://hsbc.com.eg/content/dam/hsbc/hbeg/images/logos/hsbc-logo.svg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "huawei",
       "filename": "huawei.png",
       "ok": true,
-      "source": "official-site:https://www-file.huawei.com/dam/asset/view/1925d2d933444b1d9a2649e4998948cc.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "hub_furniture",
       "filename": "hub_furniture.png",
       "ok": true,
-      "source": "official-site:https://hubfurniture.com.eg/static/version1738755991/frontend/Mgs/claue_child/en_US/images/hamburger-black.svg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "hyperone",
       "filename": "hyperone.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:hyperone.eg",
+      "staged": false
     },
     {
       "id": "ibn_el_sham",
       "filename": "ibn_el_sham.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://healthjade.com/wp-content/uploads/2017/10/pancreas-location.jpg",
+      "staged": false
     },
     {
       "id": "ibn_hamido",
       "filename": "ibn_hamido.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://play-lh.googleusercontent.com/Oc-GHjHeHj5qC0fp7jaqC5CkZnWb99hT9gBqYA37OIFnachbIhlt",
+      "staged": false
     },
     {
       "id": "ibrahim_al_qurashi",
       "filename": "ibrahim_al_qurashi.png",
       "ok": true,
-      "source": "official-site:https://cdn.salla.sa/rAoegy/ejN8qJ8qoEZMCLwISpnQDPGnVZcS0DgkyfIOwvYo.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "ignite_egypt",
       "filename": "ignite_egypt.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://d2q7r0rjkm1t8k.cloudfront.net/uplister/images/9d45ddc9383120ad28c32fca590ec4e1.png",
+      "staged": false
     },
     {
       "id": "ikea",
       "filename": "ikea.png",
       "ok": true,
-      "source": "official-site:https://www.ikea.com/global/assets/logos/brand/ikea.svg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "in_and_out_furniture",
       "filename": "in_and_out_furniture.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://materialsenglish.com/wp-content/uploads/2018/12/prepositional-phrases-with-in-on-a",
+      "staged": false
     },
     {
       "id": "indrive",
       "filename": "indrive.png",
       "ok": true,
-      "source": "official-site:https://indrive.com/_next/image?url=https%3A%2F%2Findrive.com%2Fcms-images%2Fphoto-global-driver-passengers-mother-girl-unicorn-desktop.jpg&w=3840&q=75"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "inglot",
       "filename": "inglot.png",
       "ok": true,
-      "source": "official-site:https://inglotcosmetics.com/img/favicon.ico?1783062967"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "instapay",
       "filename": "instapay.png",
       "ok": true,
-      "source": "official-site:https://www.instapay.eg/wp-content/uploads/2022/03/logo.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "instashop",
       "filename": "instashop.png",
       "ok": true,
-      "source": "gstatic-256:instashop.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "intersport",
       "filename": "intersport.png",
       "ok": true,
-      "source": "official-site:https://www.intersport.com.eg/cdn/shop/files/favicon.png?v=1704029466&width=180"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "intimissimi",
       "filename": "intimissimi.png",
       "ok": true,
-      "source": "official-site:https://www.intimissimi.com/on/demandware.static/-/Library-Sites-IntimissimiContentLibrary/default/dw69511bf1/images/hp/splash/intimissimi-logo.svg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "iram_jewelry",
       "filename": "iram_jewelry.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:http://iramjewelry.com/cdn/shop/files/10426215_994582390568017_6319878909555128921_n.jpg?v=1691577512",
+      "staged": false
     },
     {
       "id": "jo_malone",
       "filename": "jo_malone.png",
       "ok": true,
-      "source": "gstatic-256:jomalone.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "johnny_rockets",
       "filename": "johnny_rockets.png",
       "ok": true,
-      "source": "official-site:https://www.johnnyrockets.com/wp-content/uploads/sites/3/2023/09/JohnnyRockets2020.svg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "jolly_optics",
       "filename": "jolly_optics.png",
       "ok": false,
-      "source": "not-found"
+      "tier": "missing",
+      "source": "not-found",
+      "staged": false
     },
     {
       "id": "jumia",
       "filename": "jumia.png",
       "ok": true,
-      "source": "gstatic-256:jumia.com.eg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "jysk",
       "filename": "jysk.png",
       "ok": true,
-      "source": "gstatic-256:jysk.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "kabbani",
       "filename": "kabbani.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://blackscreenrecords.com/cdn/shop/products/Marvels-Avengers_vinyl_black.jpg?v=168069",
+      "staged": false
+    },
+    {
+      "id": "kadoura_seafood",
+      "filename": "kadoura_seafood.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://tickets.duke.edu/content/Images/2425/Other/KatebowlerCoachK.png",
+      "staged": false
     },
     {
       "id": "kansas",
       "filename": "kansas.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:kansasegypt",
+      "staged": false
     },
     {
       "id": "karam_el_sham",
       "filename": "karam_el_sham.png",
       "ok": true,
-      "source": "official-site:https://karamelsham.com/airo-assets/images/logo/horizontal/light"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "kashier",
+      "filename": "kashier.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://www.kashier.io/assets/images/logo.png",
+      "staged": false
     },
     {
       "id": "katsu",
       "filename": "katsu.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://www.goldpriceoz.com/silverpricegraph/usd-silver-price-per-gram-1-years-history.svg",
+      "staged": false
     },
     {
       "id": "kazoku",
       "filename": "kazoku.png",
       "ok": true,
-      "source": "official-site:https://static.wixstatic.com/media/e8441e_dad2cc5813ac4b07b37355fe2d09b06f%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/e8441e_dad2cc5813ac4b07b37355fe2d09b06f%7Emv2.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "kazyon",
       "filename": "kazyon.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:kazyonegypt",
+      "staged": false
+    },
+    {
+      "id": "kebda_el_fallah",
+      "filename": "kebda_el_fallah.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://1.bp.blogspot.com/-nyXacomw2h0/XO26QLKaZFI/AAAAAAAAHTk/M31QdS9chz8GQ3M9-IHkvrJeNIB",
+      "staged": false
     },
     {
       "id": "kfc",
       "filename": "kfc.png",
       "ok": true,
-      "source": "unavatar:egypt.kfc.me"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "khadr_el_attar",
+      "filename": "khadr_el_attar.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:http://www.wpc.ncep.noaa.gov/sfc/satsfc.gif",
+      "staged": false
+    },
+    {
+      "id": "khales_payments",
+      "filename": "khales_payments.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://www.efinance.com.eg/wp-content/uploads/2023/11/E.png",
+      "staged": false
+    },
+    {
+      "id": "khalil_pharmacy",
+      "filename": "khalil_pharmacy.png",
+      "ok": false,
+      "tier": "missing",
+      "source": "not-found",
+      "staged": false
     },
     {
       "id": "kheir_zaman",
       "filename": "kheir_zaman.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:kheirzamanegypt",
+      "staged": false
     },
     {
       "id": "kiabi",
       "filename": "kiabi.png",
       "ok": true,
-      "source": "gstatic-256:kiabi.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "kidzania",
       "filename": "kidzania.png",
       "ok": true,
-      "source": "official-site:https://d1eilicilqktnj.cloudfront.net/system_configs/white_logos/10/original/kz-logo-2-white.svg?1515494362"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "kiko_milano",
       "filename": "kiko_milano.png",
       "ok": true,
-      "source": "gstatic-256:kikocosmetics.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "kipling",
       "filename": "kipling.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:kipling",
+      "staged": false
     },
     {
       "id": "klivvr",
       "filename": "klivvr.png",
       "ok": true,
-      "source": "official-site:https://klivvr.com/_next/static/media/klivvrText.428a31b4.svg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "kofta_restaurant",
+      "filename": "kofta_restaurant.png",
+      "ok": false,
+      "tier": "missing",
+      "source": "not-found",
+      "staged": false
     },
     {
       "id": "koko_and_s",
       "filename": "koko_and_s.png",
       "ok": true,
-      "source": "official-site:https://kokoands.com/media/sites/a34834c2-4e52-49d6-b246-8cab3d3403b0/media/2026/07/26/971c47a8-4bd2-48b2-8f2d-6482f8f83194.jpg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "koshary_abou_tarek",
       "filename": "koshary_abou_tarek.png",
       "ok": true,
-      "source": "official-site:https://elescritoriodealejandra.com/img/logo.webp"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "koshary_el_khedive",
+      "filename": "koshary_el_khedive.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://soundcy.com/images/resources/does-melissa-rauch-sound-like-that-in-real-life_20251",
+      "staged": false
+    },
+    {
+      "id": "koshary_hend",
+      "filename": "koshary_hend.png",
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:KosharyHend",
+      "staged": false
     },
     {
       "id": "koshary_tahrir",
       "filename": "koshary_tahrir.png",
       "ok": false,
-      "source": "not-found"
+      "tier": "missing",
+      "source": "not-found",
+      "staged": false
     },
     {
       "id": "koton",
       "filename": "koton.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:koton",
+      "staged": false
     },
     {
       "id": "koueider",
       "filename": "koueider.png",
       "ok": true,
-      "source": "official-site:https://www.mandarinekoueider.com/logo.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "krispy_kreme",
       "filename": "krispy_kreme.png",
       "ok": true,
-      "source": "official-site:https://cdn.sanity.io/images/9tlw6prn/production/f46105b8143448db799e96bda8fc1c5fba8c68c5-366x126.svg?auto=format"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "l_aroma",
       "filename": "l_aroma.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://png.pngtree.com/png-clipart/20241001/original/pngtree-l-cartoon-alphabet-letter-wi",
+      "staged": false
     },
     {
       "id": "la7_gym",
       "filename": "la7_gym.png",
       "ok": true,
-      "source": "official-site:https://la7gym.com/images/uploads/la7logo.webp"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "la_poire",
       "filename": "la_poire.png",
       "ok": true,
-      "source": "official-site:https://xrsm102202001015SS3.lapoire.online/assets/images/logo/aboutUs.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "la_reine_pastry",
+      "filename": "la_reine_pastry.png",
+      "ok": false,
+      "tier": "missing",
+      "source": "not-found",
+      "staged": false
     },
     {
       "id": "la_senza",
       "filename": "la_senza.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:lasenza",
+      "staged": false
     },
     {
       "id": "lacoste",
       "filename": "lacoste.png",
       "ok": true,
-      "source": "official-site:https://www.lacoste.com.eg/on/demandware.static/-/Library-Sites-LacosteSharedLibrary/default/dwfb42e371/images/favicons/favicon-180x180-light.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "laduree",
       "filename": "laduree.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:laduree",
+      "staged": false
     },
     {
       "id": "lazurde",
       "filename": "lazurde.png",
       "ok": true,
-      "source": "gstatic-256:lazurde.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "lc_waikiki",
       "filename": "lc_waikiki.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:lcwaikiki",
+      "staged": false
     },
     {
       "id": "leclair_paris",
       "filename": "leclair_paris.png",
       "ok": true,
-      "source": "official-site:https://leclairparis.com/favicon.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "lefties",
       "filename": "lefties.png",
       "ok": true,
-      "source": "gstatic-256:lefties.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "levis",
       "filename": "levis.png",
       "ok": true,
-      "source": "unavatar:levi.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "lg_egypt",
+      "filename": "lg_egypt.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://media.us.lg.com/asset/6c7ea0f8-5f94-4fc3-a8fe-18ad05ac2205/lg_logo.svg",
+      "staged": false
     },
     {
       "id": "little_caesars",
       "filename": "little_caesars.png",
       "ok": true,
-      "source": "unavatar:littlecaesars.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "loccitane",
       "filename": "loccitane.png",
       "ok": true,
-      "source": "official-site:https://www.loccitane.com/on/demandware.static/Sites-OCC-Site/-/default/dw3c5c86a6/img/favicon/apple-touch-icon.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "lucilles",
       "filename": "lucilles.png",
       "ok": false,
-      "source": "not-found"
+      "tier": "missing",
+      "source": "not-found",
+      "staged": false
     },
     {
       "id": "lulu_hypermarket",
       "filename": "lulu_hypermarket.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:luluhypermarket",
+      "staged": false
     },
     {
       "id": "ma_el_zahab",
       "filename": "ma_el_zahab.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://media1.tenor.com/m/rl-oxhiatJUAAAAC/silent-hill-pyramid-head.gif",
+      "staged": false
+    },
+    {
+      "id": "maadi_club",
+      "filename": "maadi_club.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://m.media-amazon.com/images/I/71ZY91RGb6L._AC_UY1000_.jpg",
+      "staged": false
     },
     {
       "id": "mac_cosmetics",
       "filename": "mac_cosmetics.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:maccosmetics",
+      "staged": false
     },
     {
       "id": "madinaty_club",
       "filename": "madinaty_club.png",
       "ok": true,
-      "source": "gstatic-256:madinaty.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "mado",
       "filename": "mado.png",
       "ok": true,
-      "source": "official-site:https://mado.com.tr/wp-content/uploads/2022/08/Mado-Logo.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "magdi_yacoub_heart",
+      "filename": "magdi_yacoub_heart.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://myf-egypt.org/img/logo-ar.png",
+      "staged": false
     },
     {
       "id": "magic_planet",
       "filename": "magic_planet.png",
       "ok": true,
-      "source": "gstatic-256:magicplanetmena.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "magrabi",
       "filename": "magrabi.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://cdn.britannica.com/89/106789-004-21CB0AE7/variables-climate-models-Earth-forces-be",
+      "staged": false
     },
     {
       "id": "maharaja",
       "filename": "maharaja.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://media.geeksforgeeks.org/wp-content/uploads/20240319182540/image2.webp",
+      "staged": false
     },
     {
       "id": "maison_kayser",
       "filename": "maison_kayser.png",
       "ok": true,
-      "source": "official-site:https://maison-kayser.com/wp-content/themes/kayser/images/logo_mobile.svg?x57933"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "maison_thomas",
       "filename": "maison_thomas.png",
       "ok": false,
-      "source": "not-found"
+      "tier": "missing",
+      "source": "not-found",
+      "staged": false
+    },
+    {
+      "id": "mall_of_arabia_eg",
+      "filename": "mall_of_arabia_eg.png",
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:MallOfArabia",
+      "staged": false
+    },
+    {
+      "id": "mall_of_egypt",
+      "filename": "mall_of_egypt.png",
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:MallOfEgypt",
+      "staged": false
     },
     {
       "id": "mango",
       "filename": "mango.png",
       "ok": true,
-      "source": "gstatic-256:shop.mango.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "marks_and_spencer",
       "filename": "marks_and_spencer.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:marksandspencer",
+      "staged": false
     },
     {
       "id": "mashhoor",
       "filename": "mashhoor.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://m.media-amazon.com/images/M/MV5BNWU4YzAyOTQtNTRjMi00YzYwLTk2MzYtNmYyOTQ5ODk4MDA3Xk",
+      "staged": false
+    },
+    {
+      "id": "mashreq_eg",
+      "filename": "mashreq_eg.png",
+      "ok": true,
+      "tier": "domain",
+      "source": "gstatic-256:mashreq.com",
+      "staged": false
     },
     {
       "id": "massimo_dutti",
       "filename": "massimo_dutti.png",
       "ok": true,
-      "source": "unavatar:massimodutti.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "master_gas",
       "filename": "master_gas.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:mastergas-eg",
+      "staged": false
     },
     {
       "id": "mavi",
       "filename": "mavi.png",
       "ok": true,
-      "source": "gstatic-256:mavi.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "max_fashion",
       "filename": "max_fashion.png",
       "ok": true,
-      "source": "official-site:https://lmg.a.bigcontent.io/v1/static/website_images_ae_logos_header_logo-max?fmt=svg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "mazagangy",
       "filename": "mazagangy.png",
       "ok": true,
-      "source": "official-site:https://mazagangy.com/images/logo.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "mazaya",
       "filename": "mazaya.png",
       "ok": true,
-      "source": "gstatic-256:mazayastores.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "mazloum_home",
+      "filename": "mazloum_home.png",
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:MazloumHome",
+      "staged": false
     },
     {
       "id": "mcdonalds",
       "filename": "mcdonalds.png",
       "ok": true,
-      "source": "official-site:https://mcdonalds.eg/Cms_Data/Contents/En/Media/images/logo20.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "meeza",
       "filename": "meeza.png",
       "ok": true,
-      "source": "official-site:https://meezaprod-gmh3hjdscxfsekd6.northeurope-01.azurewebsites.net/wp-content/uploads/2019/10/logo-01-1.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "mekka_juice",
+      "filename": "mekka_juice.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/1128278a-18b4-4f54-ac73-c7712496",
+      "staged": false
     },
     {
       "id": "metro_market",
       "filename": "metro_market.png",
       "ok": true,
-      "source": "official-site:https://metro-website-images.s3.eu-west-1.amazonaws.com/plugins/user/images/Logo.svg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "mince_burgers",
       "filename": "mince_burgers.png",
       "ok": true,
-      "source": "gstatic-256:minceburgers.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "miniso",
       "filename": "miniso.png",
       "ok": true,
-      "source": "official-site:https://miniso.com/vancheerfile/images/2024/3/20240306121923689.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "misr_petroleum",
       "filename": "misr_petroleum.png",
       "ok": true,
-      "source": "official-site:https://www.misrpetroleum.com.eg/img/logo.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "misr_pharmacy",
       "filename": "misr_pharmacy.png",
       "ok": true,
-      "source": "official-site:https://misr-online.com/media/logo/stores/1/Logo_Image.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "miss_l",
       "filename": "miss_l.png",
       "ok": true,
-      "source": "gstatic-256:lazurde.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "mobaco",
       "filename": "mobaco.png",
       "ok": true,
-      "source": "gstatic-256:mobaco.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "mobil",
       "filename": "mobil.png",
       "ok": true,
-      "source": "gstatic-256:mobil.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "mobile_shop",
       "filename": "mobile_shop.png",
       "ok": true,
-      "source": "official-site:https://mobileshop.com.eg/assets/images/favicon.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "momen",
       "filename": "momen.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://as1.ftcdn.net/v2/jpg/05/04/62/20/1000_F_504622061_Wi5i0owiSCi2R5aL0tB9B87ezU9LSC3w",
+      "staged": false
+    },
+    {
+      "id": "moneyfellows",
+      "filename": "moneyfellows.png",
+      "ok": true,
+      "tier": "domain",
+      "source": "gstatic-256:moneyfellows.com",
+      "staged": false
     },
     {
       "id": "monginis",
       "filename": "monginis.png",
       "ok": true,
-      "source": "official-site:https://www.monginis.net/wp-content/uploads/2022/06/cropped-cropped-NEW-LOGO.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "mori_sushi",
       "filename": "mori_sushi.png",
       "ok": true,
-      "source": "unavatar:morisushi.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "mothercare",
       "filename": "mothercare.png",
       "ok": true,
-      "source": "official-site:https://framerusercontent.com/images/pLssDhUqbpkLxg8UcXJIY2dPZDI.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "mrsool",
       "filename": "mrsool.png",
       "ok": true,
-      "source": "official-site:https://mrsool.co/wp-content/uploads/2024/09/Default-logo.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "mumuso",
       "filename": "mumuso.png",
       "ok": true,
-      "source": "official-site:https://www.mumuso.com/templates/main/images/logo.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "mylerz",
+      "filename": "mylerz.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://www.mylerz.com/assets/logo/mylerz-mark.svg",
+      "staged": false
+    },
+    {
+      "id": "natgas_eg",
+      "filename": "natgas_eg.png",
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:NatgasEgypt",
+      "staged": false
     },
     {
       "id": "nbe",
       "filename": "nbe.png",
       "ok": true,
-      "source": "gstatic-256:nbe.com.eg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "nbk",
       "filename": "nbk.png",
       "ok": true,
-      "source": "official-site:https://nbk.com/dam/jcr:281bc4f7-7256-48c6-a05e-761bacea00a3/nbk-logo.svg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "neama_restaurant",
+      "filename": "neama_restaurant.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://d3aog8ssp5mt39.cloudfront.net/titles/cc562976/posters/poster_i-play-rocky_nzOxdnIc",
+      "staged": false
     },
     {
       "id": "negmet_heliopolis",
       "filename": "negmet_heliopolis.png",
       "ok": true,
-      "source": "official-site:https://www.negmetheliopolis.com/icons/apple-touch-icon.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "new_balance",
       "filename": "new_balance.png",
       "ok": true,
-      "source": "unavatar:newbalance.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "nike",
       "filename": "nike.png",
       "ok": true,
-      "source": "official-site:https://static.nike.com/a/images/f_jpg,q_auto:eco/61b4738b-e1e1-4786-8f6c-26aa0008e80b/swoosh-logo-black.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "nine_west",
       "filename": "nine_west.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:ninewest",
+      "staged": false
     },
     {
       "id": "nisantasi",
       "filename": "nisantasi.png",
       "ok": true,
-      "source": "official-site:https://static.wixstatic.com/media/b62af1_1d1b0df6e7854be59bc598560168cc85%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/b62af1_1d1b0df6e7854be59bc598560168cc85%7Emv2.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "nola",
       "filename": "nola.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://images.wook.pt/getresourcesservlet/GetResource?IGmgVSJlLtKpKPXc3z/hKMz6iQfdzzsUipi",
+      "staged": false
     },
     {
       "id": "noon",
       "filename": "noon.png",
       "ok": true,
-      "source": "gstatic-256:noon.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "nuca_gov",
+      "filename": "nuca_gov.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://img.freepik.com/premium-photo/jungle-jamboree-lively-jungle-animal-stickers_116135",
+      "staged": false
     },
     {
       "id": "nyx",
       "filename": "nyx.png",
       "ok": true,
-      "source": "gstatic-256:nyxcosmetics.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "obour_market",
+      "filename": "obour_market.png",
+      "ok": false,
+      "tier": "missing",
+      "source": "not-found",
+      "staged": false
     },
     {
       "id": "ola_energy",
       "filename": "ola_energy.png",
       "ok": true,
-      "source": "official-site:https://framerusercontent.com/images/U2OBBDqG6s0pqg8EkhXbzM2vWk.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "omar_effendi",
+      "filename": "omar_effendi.png",
+      "ok": true,
+      "tier": "domain",
+      "source": "gstatic-256:omareffendi.com",
+      "staged": false
     },
     {
       "id": "on_the_run",
       "filename": "on_the_run.png",
       "ok": true,
-      "source": "unavatar:ontherun.ca"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "oppo",
       "filename": "oppo.png",
       "ok": true,
-      "source": "official-site:https://www.oppo.com/content/dam/oppo/common/file/image/logo.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "orange",
       "filename": "orange.png",
       "ok": true,
-      "source": "official-site:https://www.orange.eg/en/PublishingImages/orange-cash-fb-ar.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "oriental_weavers",
       "filename": "oriental_weavers.png",
       "ok": true,
-      "source": "official-site:https://orientalweavers.com/icons/logo-white.svg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "oscar",
       "filename": "oscar.png",
       "ok": true,
-      "source": "unavatar:oscarstores.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "othaim_markets_eg",
+      "filename": "othaim_markets_eg.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://othaimmarkets.com/api/svgurl/l7jj78cw6vpe/5rvw3PGe0yeQuH85lj0yN9/2fe5bacdedc98cdade9acbea0b3b144c/othaim-logo.svg",
+      "staged": false
     },
     {
       "id": "ovio",
       "filename": "ovio.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:ovioeu",
+      "staged": false
     },
     {
       "id": "oysho",
       "filename": "oysho.png",
       "ok": true,
-      "source": "gstatic-256:oysho.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "panda_egypt",
+      "filename": "panda_egypt.png",
+      "ok": true,
+      "tier": "domain",
+      "source": "ddg-ico:panda.com.eg",
+      "staged": false
     },
     {
       "id": "pandora",
       "filename": "pandora.png",
       "ok": true,
-      "source": "gstatic-256:pandora.net"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "papa_johns",
       "filename": "papa_johns.png",
       "ok": true,
-      "source": "official-site:https://papajohnsegypt.com/images/papalogo.png?id=5435yu"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "patchi",
       "filename": "patchi.png",
       "ok": true,
-      "source": "official-site:https://patchi.com/assets/images/logo.jpg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "paul",
       "filename": "paul.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "official",
+      "source": "wikipedia:Paul (bakery)",
+      "staged": false
+    },
+    {
+      "id": "paymob",
+      "filename": "paymob.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://paymob-website-backend.paymob.com/media/sections/0a334acf-6632-4de9-a6c8-969a8a1cb828.jpg",
+      "staged": false
     },
     {
       "id": "peking",
       "filename": "peking.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:pekingegypt",
+      "staged": false
+    },
+    {
+      "id": "petrotrade_gas",
+      "filename": "petrotrade_gas.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://webtooltrix.com/wp-content/uploads/2026/05/standard-deviation-formula-sample-popul",
+      "staged": false
     },
     {
       "id": "pf_changs",
       "filename": "pf_changs.png",
       "ok": true,
-      "source": "official-site:https://pfchangs.com/assets/icons/apple-touch-icon.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "pharmacy_19011",
       "filename": "pharmacy_19011.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://pbs.twimg.com/media/HIOgcL2XEAARUpN.jpg",
+      "staged": false
     },
     {
       "id": "pinkberry",
       "filename": "pinkberry.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:pinkberry",
+      "staged": false
     },
     {
       "id": "pizza_hut",
       "filename": "pizza_hut.png",
       "ok": true,
-      "source": "unavatar:pizzahut.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "point_90_cinema",
       "filename": "point_90_cinema.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://www.i2clipart.com/cliparts/9/0/6/5/clipart-yellow-shades-9065.png",
+      "staged": false
     },
     {
       "id": "pottery_cafe",
       "filename": "pottery_cafe.png",
       "ok": false,
-      "source": "not-found"
+      "tier": "missing",
+      "source": "not-found",
+      "staged": false
     },
     {
       "id": "power_house_gym",
       "filename": "power_house_gym.png",
       "ok": true,
-      "source": "official-site:https://powerhousegym.com/wp-content/themes/basic-hunchfree/img/logo.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "primos_pizza",
       "filename": "primos_pizza.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://i.pinimg.com/originals/60/dd/1d/60dd1da0a6c509f6d05b145da4ddee57.jpg",
+      "staged": false
     },
     {
       "id": "pull_and_bear",
       "filename": "pull_and_bear.png",
       "ok": true,
-      "source": "gstatic-256:pullandbear.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "puma",
       "filename": "puma.png",
       "ok": true,
-      "source": "official-site:https://us.puma.com/assets/logo-puma-black.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "qahwa",
       "filename": "qahwa.png",
       "ok": true,
-      "source": "gstatic-256:qahwacafe.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "qasr_el_kababgy",
       "filename": "qasr_el_kababgy.png",
       "ok": false,
-      "source": "not-found"
+      "tier": "missing",
+      "source": "not-found",
+      "staged": false
     },
     {
       "id": "qnb",
       "filename": "qnb.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://www.huntercardtcg.com/wp-content/uploads/2024/07/nami-768x768.jpg",
+      "staged": false
     },
     {
       "id": "rabbit",
       "filename": "rabbit.png",
       "ok": true,
-      "source": "official-site:https://www.rabbitmart.com/wp-content/uploads/2026/06/logo-en.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "radioshack",
       "filename": "radioshack.png",
       "ok": true,
-      "source": "official-site:https://www.radioshack.com.eg/image/rs_logonl_ar.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "ragab_el_attar",
+      "filename": "ragab_el_attar.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://ragabelattar.com/wp-content/uploads/2022/07/cropped-Ragab.png",
+      "staged": false
     },
     {
       "id": "raneen",
       "filename": "raneen.png",
       "ok": true,
-      "source": "gstatic-256:raneen.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "ravin",
       "filename": "ravin.png",
       "ok": true,
-      "source": "official-site:https://cdn.shopify.com/s/files/1/0013/7743/5701/files/1760165606312-ravin-logo-black.png?v=1760165607"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "raya",
       "filename": "raya.png",
       "ok": true,
-      "source": "official-site:https://www.rayashop.com/img/logo.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "reebok",
       "filename": "reebok.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:reebok",
+      "staged": false
     },
     {
       "id": "rehab_club",
       "filename": "rehab_club.png",
       "ok": true,
-      "source": "official-site:https://talaatmoustafa.com/wp-content/uploads/2023/10/Al-Rehab-city-scaled.jpg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "renaissance_cinemas",
       "filename": "renaissance_cinemas.png",
       "ok": true,
-      "source": "official-site:https://rnscinemas.com/public/ui/images/logo.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "rituals",
       "filename": "rituals.png",
       "ok": true,
-      "source": "official-site:https://rituals.scene7.com/is/image/rituals/rituals-namaste-ingredients-purify-moringa-holy-lotus:Portrait?fmt=webp-alpha&hei=900&resMode=sharp2&wid=720"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "roshdy_pharmacy",
       "filename": "roshdy_pharmacy.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:roshdypharmacies",
+      "staged": false
     },
     {
       "id": "royal_house",
       "filename": "royal_house.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://c8.alamy.com/comp/HNF46Y/vector-road-map-of-canary-island-la-gomera-HNF46Y.jpg",
+      "staged": false
+    },
+    {
+      "id": "royal_lab",
+      "filename": "royal_lab.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://svgdogs.com/wp-content/uploads/2024/10/San-Francisco-49ers-Game-Day-Coquette-PNG-C",
+      "staged": false
     },
     {
       "id": "sachi",
       "filename": "sachi.png",
       "ok": true,
-      "source": "official-site:https://static.wixstatic.com/media/e8441e_959024365170457cbbc2206460702bcf%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/e8441e_959024365170457cbbc2206460702bcf%7Emv2.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "saib_bank",
+      "filename": "saib_bank.png",
+      "ok": true,
+      "tier": "domain",
+      "source": "gstatic-256:saib.com.eg",
+      "staged": false
     },
     {
       "id": "salah_el_din_roastery",
       "filename": "salah_el_din_roastery.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://i.ytimg.com/vi/KOlS6TnidiA/hqdefault.jpg",
+      "staged": false
     },
     {
       "id": "sale_sucre",
       "filename": "sale_sucre.png",
       "ok": true,
-      "source": "official-site:https://salesucre.com/images/logos/NewLogodark.svg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "sally_pharmacy",
       "filename": "sally_pharmacy.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:sallypharmacy",
+      "staged": false
     },
     {
       "id": "sami_salama",
       "filename": "sami_salama.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://i.ytimg.com/vi/C-nYZ37tchA/maxresdefault.jpg",
+      "staged": false
     },
     {
       "id": "samir_aly",
       "filename": "samir_aly.png",
       "ok": true,
-      "source": "official-site:https://samir-and-aly-stationaries.fra1.cdn.digitaloceanspaces.com/media/logo/stores/1/Logo_S_A_AR.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "samsonite",
       "filename": "samsonite.png",
       "ok": true,
-      "source": "gstatic-256:samsonite.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "samsung",
       "filename": "samsung.png",
       "ok": true,
-      "source": "official-site:https://samsung.com/etc.clientlibs/samsung/clientlibs/consumer/global/clientlib-common/resources/pwa/icon/pwa_icon_192x192.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "saudi_german_hospital",
+      "filename": "saudi_german_hospital.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://saudigermanhealth.com/apple-touch-icon.png",
+      "staged": false
     },
     {
       "id": "sayed_hanafy",
       "filename": "sayed_hanafy.png",
       "ok": true,
-      "source": "google-128:sayedhanafy.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "sbarro",
       "filename": "sbarro.png",
       "ok": true,
-      "source": "official-site:https://sbarro.com/wp-content/uploads/2024/06/Sbarro_US_English_2024_Certification_Badge-scaled.webp"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "second_cup",
       "filename": "second_cup.png",
       "ok": true,
-      "source": "official-site:https://secondcup.com/wp-content/uploads/2025/04/Second-Cup-Large-Icon.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "sedra",
       "filename": "sedra.png",
       "ok": false,
-      "source": "not-found"
+      "tier": "missing",
+      "source": "not-found",
+      "staged": false
     },
     {
       "id": "seif_pharmacy",
       "filename": "seif_pharmacy.png",
       "ok": true,
-      "source": "official-site:https://cdn.supercommerce.io/seif-pharmacies/uploads/60-60-1797339598.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "semsema_restaurant",
+      "filename": "semsema_restaurant.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://i.ytimg.com/vi/LTFcspfFE3k/maxresdefault.jpg",
+      "staged": false
     },
     {
       "id": "seoudi",
       "filename": "seoudi.png",
       "ok": true,
-      "source": "unavatar:seoudisupermarket.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "seven_seasons",
       "filename": "seven_seasons.png",
       "ok": false,
-      "source": "not-found"
+      "tier": "missing",
+      "source": "not-found",
+      "staged": false
     },
     {
       "id": "shagaret_el_dor",
       "filename": "shagaret_el_dor.png",
       "ok": true,
-      "source": "official-site:https://img1.wsimg.com/isteam/ip/static/pwa-app/logo-default.png/:/rs=w:57,h:57,m"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "shahd_poultry",
+      "filename": "shahd_poultry.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://eternalbible.org/wp-content/uploads/bible-verses-every-christian-should-know-1024x",
+      "staged": false
+    },
+    {
+      "id": "shaheen_coffee",
+      "filename": "shaheen_coffee.png",
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:ShaheenCoffee",
+      "staged": false
+    },
+    {
+      "id": "shaher_aqary",
+      "filename": "shaher_aqary.png",
+      "ok": true,
+      "tier": "domain",
+      "source": "gstatic-256:moj.gov.eg",
+      "staged": false
     },
     {
       "id": "shata_home",
       "filename": "shata_home.png",
       "ok": false,
-      "source": "not-found"
+      "tier": "missing",
+      "source": "not-found",
+      "staged": false
+    },
+    {
+      "id": "shawarma_abou_haidar",
+      "filename": "shawarma_abou_haidar.png",
+      "ok": false,
+      "tier": "missing",
+      "source": "not-found",
+      "staged": false
     },
     {
       "id": "shawarma_el_reem",
       "filename": "shawarma_el_reem.png",
       "ok": false,
-      "source": "not-found"
+      "tier": "missing",
+      "source": "not-found",
+      "staged": false
     },
     {
       "id": "sheikh_el_mandi",
       "filename": "sheikh_el_mandi.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://img.magnific.com/premium-vector/set-beautiful-watercolor-sky-mountain-wedding-invi",
+      "staged": false
     },
     {
       "id": "shein",
       "filename": "shein.png",
       "ok": true,
-      "source": "official-site:https://sc.ltwebstatic.com/she_dist/images/lazy_logo-ee79904d61.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "shell",
       "filename": "shell.png",
       "ok": true,
-      "source": "official-site:https://shell.com/etc.clientlibs/amidala/clientlibs/theme-base/resources/favicon/apple-touch-icon.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "shoexpress",
       "filename": "shoexpress.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://commschool.ge/wp-content/uploads/2024/08/11-kvelaze-motxovnadi-prgramirebis-ena-1-",
+      "staged": false
+    },
+    {
+      "id": "shooting_club",
+      "filename": "shooting_club.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://egyptianshootingclub.com/assets/images/branding/club-crest.png?v=7edb83e49f",
+      "staged": false
     },
     {
       "id": "shorouk_bookstore",
       "filename": "shorouk_bookstore.png",
       "ok": true,
-      "source": "official-site:https://shoroukbookstores.com/_responsive/logo.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "sigma_computer",
       "filename": "sigma_computer.png",
       "ok": true,
-      "source": "gstatic-256:sigma-computer.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "simonds",
       "filename": "simonds.png",
       "ok": true,
-      "source": "gstatic-256:simondsbakery.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "sizzler",
       "filename": "sizzler.png",
       "ok": true,
-      "source": "official-site:https://sizzler.com/wp-content/uploads/2024/06/logo-300x145.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "skechers",
       "filename": "skechers.png",
       "ok": true,
-      "source": "official-site:https://www.skechers.com/on/demandware.static/Sites-USSkechers-Site/-/default/images/logo.svg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "smart_gym",
       "filename": "smart_gym.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:smartgymegypt",
+      "staged": false
+    },
+    {
+      "id": "smouha_club",
+      "filename": "smouha_club.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://smouhaclub.com/older-iPhone.png",
+      "staged": false
+    },
+    {
+      "id": "smsa_express",
+      "filename": "smsa_express.png",
+      "ok": true,
+      "tier": "official",
+      "source": "wikidata-verified:Q97813574",
+      "staged": false
     },
     {
       "id": "sobhy_kaber",
       "filename": "sobhy_kaber.png",
       "ok": true,
-      "source": "gstatic-256:sobhykaber.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "sobia_el_rahmani",
       "filename": "sobia_el_rahmani.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://www.pngall.com/wp-content/uploads/13/Sonic-PNG-Photos.png",
+      "staged": false
+    },
+    {
+      "id": "social_insurance_eg",
+      "filename": "social_insurance_eg.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://www.nosi.gov.eg/_layouts/15/NOSI.Portal.Branding/images/logo.png?rev=40",
+      "staged": false
     },
     {
       "id": "soubiko",
       "filename": "soubiko.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://businessmodelanalyst.com/wp-content/uploads/2023/04/Figma-Business-Model-Canvas.we",
+      "staged": false
     },
     {
       "id": "souhoola",
       "filename": "souhoola.png",
       "ok": true,
-      "source": "official-site:https://souhoola.com/assets/img/Souhoola/Favicon.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "source_beauty",
       "filename": "source_beauty.png",
       "ok": true,
-      "source": "gstatic-256:sourcebeauty.me"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "spectra",
       "filename": "spectra.png",
       "ok": true,
-      "source": "official-site:https://spectrarestaurant.com/wp-content/uploads/2022/04/Spectra-logo-white.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "spinneys",
       "filename": "spinneys.png",
       "ok": true,
-      "source": "official-site:https://prod-spinneys-cdn-new.azureedge.net/static/img/country_selection_header.61f7bec1cbee.svg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "splash",
       "filename": "splash.png",
       "ok": true,
-      "source": "gstatic-256:splashfashions.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "star_cafe",
       "filename": "star_cafe.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://i.pinimg.com/originals/dd/57/b3/dd57b34ccd088cd0b88202169e3ef1be.png",
+      "staged": false
     },
     {
       "id": "starbucks",
       "filename": "starbucks.png",
       "ok": true,
-      "source": "official-site:https://cloudassets.starbucks.com/is/image/sbuxcorp/HolidayLaunch_Homepage_US-2"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "stavolta",
       "filename": "stavolta.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://media.sketchfab.com/models/be27616f58024926b1b3f55dc00afd43/thumbnails/96dff4f375f",
+      "staged": false
     },
     {
       "id": "stereo",
       "filename": "stereo.png",
       "ok": true,
-      "source": "official-site:https://img1.wsimg.com/isteam/ip/c31f90be-b4f8-4010-8bae-61f686a81016/Untitled-1-1b3bd79.png/:/rs=w:57,h:57,m"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "steve_madden",
       "filename": "steve_madden.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://blogthumb.pstatic.net/20140815_172/since201109_1408090061749qm0iL_JPEG/tidtory.png",
+      "staged": false
     },
     {
       "id": "stradivarius",
       "filename": "stradivarius.png",
       "ok": true,
-      "source": "unavatar:stradivarius.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "studio_masr",
       "filename": "studio_masr.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://i.pinimg.com/736x/6c/37/08/6c3708e1e194e4878df963d243e8d52c.jpg?nii=t",
+      "staged": false
     },
     {
       "id": "subway",
       "filename": "subway.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:subway",
+      "staged": false
     },
     {
       "id": "sun_and_sand_sports",
       "filename": "sun_and_sand_sports.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:sssportsegypt",
+      "staged": false
     },
     {
       "id": "sushimi_by_k",
       "filename": "sushimi_by_k.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:sushimibyk",
+      "staged": false
     },
     {
       "id": "sutra",
       "filename": "sutra.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:sutrastores",
+      "staged": false
     },
     {
       "id": "swarovski",
       "filename": "swarovski.png",
       "ok": true,
-      "source": "gstatic-256:swarovski.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "swatch",
       "filename": "swatch.png",
       "ok": true,
-      "source": "gstatic-256:swatch.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "switch_plus",
       "filename": "switch_plus.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:switchplus.eg",
+      "staged": false
     },
     {
       "id": "swvl",
       "filename": "swvl.png",
       "ok": true,
-      "source": "official-site:https://cdn.prod.website-files.com/6a7cba57a8c14ed75b853cb0/6a9f0d123504cf35d06677b0_check-favicon.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "sympl",
       "filename": "sympl.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://logos-world.net/wp-content/uploads/2023/04/Bild-Logo.jpg",
+      "staged": false
     },
     {
       "id": "tabali",
       "filename": "tabali.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:tabalibistro",
+      "staged": false
     },
     {
       "id": "talabat",
       "filename": "talabat.png",
       "ok": true,
-      "source": "official-site:https://talabat.com/favicon.ico"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "tamara_bistro",
       "filename": "tamara_bistro.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:tamarabistro",
+      "staged": false
     },
     {
       "id": "taqa",
       "filename": "taqa.png",
       "ok": true,
-      "source": "official-site:https://taqa.com.eg/data/uploads/taqa_logo/brk-logo-trandy.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "tazkarti",
+      "filename": "tazkarti.png",
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:Tazkarti",
+      "staged": false
     },
     {
       "id": "tbs",
       "filename": "tbs.png",
       "ok": true,
-      "source": "official-site:https://cdn.imgchest.com/files/6b2949bc0de1.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "teds",
       "filename": "teds.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:tedsegypt",
+      "staged": false
     },
     {
       "id": "telda",
       "filename": "telda.png",
       "ok": true,
-      "source": "official-site:https://telda.app/_next/static/media/telda-logo.25c7955c.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "terranova",
       "filename": "terranova.png",
       "ok": true,
-      "source": "official-site:https://www.terranovastyle.com/cdn/shop/files/Logo_trnnero.png?v=1754311651&width=300"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "texas_chicken",
       "filename": "texas_chicken.png",
       "ok": true,
-      "source": "official-site:https://texaschicken.com/Content/images/logoW.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "tgi_fridays",
       "filename": "tgi_fridays.png",
       "ok": true,
-      "source": "gstatic-256:tgifridays.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "the_body_shop",
       "filename": "the_body_shop.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:thebodyshop",
+      "staged": false
     },
     {
       "id": "the_lemon_tree",
       "filename": "the_lemon_tree.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://cdn.prod.www.spiegel.de/images/da9398fd-0002-0004-0000-0000846984d7_w1074_r1.778_f",
+      "staged": false
     },
     {
       "id": "the_smokery",
       "filename": "the_smokery.png",
       "ok": true,
-      "source": "official-site:https://static.wixstatic.com/media/c8fcaa_4ff5cc7a305a45d8a1dac3f1414a9ff7%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/c8fcaa_4ff5cc7a305a45d8a1dac3f1414a9ff7%7Emv2.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "thirty_north",
       "filename": "thirty_north.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://img.freepik.com/premium-vector/number-30-birthday-candles-with-colorful-polka-dots",
+      "staged": false
+    },
+    {
+      "id": "thndr_invest",
+      "filename": "thndr_invest.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://thndr.app/wp-content/uploads/2024/02/thndr-coin1-min.png",
+      "staged": false
     },
     {
       "id": "thomas_bakery",
       "filename": "thomas_bakery.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/34250013-53f3-4764-aa7d-e0054531",
+      "staged": false
     },
     {
       "id": "tie_house",
       "filename": "tie_house.png",
       "ok": false,
-      "source": "not-found"
+      "tier": "missing",
+      "source": "not-found",
+      "staged": false
     },
     {
       "id": "timberland",
       "filename": "timberland.png",
       "ok": true,
-      "source": "gstatic-256:timberland.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "titanium_gym",
+      "filename": "titanium_gym.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://cdn.platform.next/common/items/default/default/itemimages/3_4Ratio/product/lge/H37",
+      "staged": false
+    },
+    {
+      "id": "tom_and_basal",
+      "filename": "tom_and_basal.png",
+      "ok": true,
+      "tier": "domain",
+      "source": "google-128:tomandbasal.com",
+      "staged": false
     },
     {
       "id": "tommy_hilfiger",
       "filename": "tommy_hilfiger.png",
       "ok": true,
-      "source": "gstatic-256:tommy.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "tortina",
       "filename": "tortina.png",
       "ok": false,
-      "source": "not-found"
+      "tier": "missing",
+      "source": "not-found",
+      "staged": false
     },
     {
       "id": "total_energies",
       "filename": "total_energies.png",
       "ok": true,
-      "source": "official-site:https://totalenergies.eg/themes/custom/butterfly_theme/logo.svg?v=1.2"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "town_team",
       "filename": "town_team.png",
       "ok": true,
-      "source": "official-site:https://townteam.com/cdn/shop/t/31/assets/tt-apple-touch.png?v=170039966280999683861797928214"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "tradeline",
       "filename": "tradeline.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://www.technologynewsclub.com/wp-content/uploads/2022/07/HDHub4u.jpg",
+      "staged": false
     },
     {
       "id": "tseppas",
       "filename": "tseppas.png",
       "ok": true,
-      "source": "gstatic-256:tseppas.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "twinky_sweets",
+      "filename": "twinky_sweets.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://www.popcultcha.com.au/media/catalog/product/cache/207e23213cf636ccdef205098cf3c8a3",
+      "staged": false
     },
     {
       "id": "two_b",
       "filename": "two_b.png",
       "ok": true,
-      "source": "gstatic-256:2b.com.eg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "two_spoons",
       "filename": "two_spoons.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:twospoonsegypt",
+      "staged": false
     },
     {
       "id": "uber",
       "filename": "uber.png",
       "ok": true,
-      "source": "unavatar:uber.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "ufc_gym_eg",
+      "filename": "ufc_gym_eg.png",
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:UFCGYMEgypt",
+      "staged": false
     },
     {
       "id": "under_armour",
       "filename": "under_armour.png",
       "ok": true,
-      "source": "official-site:https://www.underarmour.com/images/seo/logo.svg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "unionaire",
+      "filename": "unionaire.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://unionaire.com/wp-content/uploads/2023/05/logo-5.png",
+      "staged": false
     },
     {
       "id": "us_polo_assn",
       "filename": "us_polo_assn.png",
       "ok": true,
-      "source": "official-site:https://uspoloassn.com/cdn/shop/files/uspa_logo_header_400px_9ac9393e-cd07-44ec-97d5-5aae697bab15.png?v=1676330602"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "valu",
       "filename": "valu.png",
       "ok": true,
-      "source": "official-site:https://valu.com.eg/_next/static/media/valu-cards-logo.05224mor0nes-.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "vans",
       "filename": "vans.png",
       "ok": true,
-      "source": "gstatic-256:vans.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "vapiano",
       "filename": "vapiano.png",
       "ok": true,
-      "source": "official-site:https://vapiano.com/wp-content/themes/loonar-wp-2025/dist/assets/images/logo.svg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "veranda_cafe",
       "filename": "veranda_cafe.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://i.pinimg.com/originals/da/f0/15/daf0151870fdb9afd67e7b64fc45b624.jpg",
+      "staged": false
+    },
+    {
+      "id": "vezeeta",
+      "filename": "vezeeta.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://cdn-react.vezeeta.com/vezeeta-web-reactjs/jenkins-122/images/apple-icon-57x57.png",
+      "staged": false
     },
     {
       "id": "victorias_secret",
       "filename": "victorias_secret.png",
       "ok": true,
-      "source": "official-site:https://www.victoriassecret.com/images/vsweb/8f9bb269-388b-4037-9391-e4e079576c6e/122626_VS_SITE_HP_XCAT_MastheadSMO_MSTHD_ref685199_WF_2026-12-15-17-59-50.svg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "virgin_megastore",
       "filename": "virgin_megastore.png",
       "ok": true,
-      "source": "gstatic-256:virginmegastore.ae"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "vodafone",
       "filename": "vodafone.png",
       "ok": true,
-      "source": "official-site:https://vodafone.com/~/media/Images/V/vodafone/Universal/sites-logo/egypt.svg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "vox_cinemas",
       "filename": "vox_cinemas.png",
       "ok": true,
-      "source": "gstatic-256:egy.voxcinemas.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "wadi_degla",
       "filename": "wadi_degla.png",
       "ok": true,
-      "source": "official-site:https://wadidegla.com/Images/HoldingLogo.svg"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "wadi_el_neel_hospital",
+      "filename": "wadi_el_neel_hospital.png",
+      "ok": true,
+      "tier": "domain",
+      "source": "gstatic-256:wadielneelhospital.com",
+      "staged": false
+    },
+    {
+      "id": "wahet_omar",
+      "filename": "wahet_omar.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://www.sportsgamblingpodcast.com/wp-content/uploads/2025/07/Oregon-State-PREVIEW-2025",
+      "staged": false
     },
     {
       "id": "wahmy_burger",
       "filename": "wahmy_burger.png",
       "ok": true,
-      "source": "unavatar:wahmyburger.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "wataniya",
       "filename": "wataniya.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://corestreamgrc.com/wp-content/uploads/2025/02/Google-Translate-Logo-2048x1152.png",
+      "staged": false
     },
     {
       "id": "we_telecom",
       "filename": "we_telecom.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://charlestonpc.org/wp-content/uploads/2015/05/Jesus-Praying-in-the-Garden.jpg",
+      "staged": false
+    },
+    {
+      "id": "wesh_el_kheir",
+      "filename": "wesh_el_kheir.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://a.1stdibscdn.com/art-deco-set-of-6-chairs-france-1940-for-sale/f_42451/f_457461321",
+      "staged": false
+    },
+    {
+      "id": "wesh_el_saad",
+      "filename": "wesh_el_saad.png",
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://i.pinimg.com/736x/aa/4c/8b/aa4c8b5f4df56aee19b043f53901f2c1.jpg",
+      "staged": false
     },
     {
       "id": "what_the_crust",
       "filename": "what_the_crust.png",
       "ok": true,
-      "source": "official-site:https://whatthecrust.com/images/logo.webp"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "willys_kitchen",
       "filename": "willys_kitchen.png",
       "ok": true,
-      "source": "gstatic-256:willys-kitchen.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "women_secret",
       "filename": "women_secret.png",
       "ok": true,
-      "source": "official-site:https://womensecret.com/on/demandware.static/Sites-WS-Site/-/default/dw8e9e2eca/img/favicon/apple-icon.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "world_gym_eg",
+      "filename": "world_gym_eg.png",
+      "ok": true,
+      "tier": "domain",
+      "source": "gstatic-256:worldgym.com",
+      "staged": false
     },
     {
       "id": "xiaomi",
       "filename": "xiaomi.png",
       "ok": true,
-      "source": "official-site:https://i01.appmifile.com/webfile/globalimg/logo/pwa-mi/72x72.png"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
+    },
+    {
+      "id": "yalla_super_app",
+      "filename": "yalla_super_app.png",
+      "ok": true,
+      "tier": "official",
+      "source": "official-site:https://yalla.online/images/Home/yalla-icon.svg",
+      "staged": false
+    },
+    {
+      "id": "yodawy",
+      "filename": "yodawy.png",
+      "ok": true,
+      "tier": "domain",
+      "source": "gstatic-256:yodawy.com",
+      "staged": false
     },
     {
       "id": "yves_rocher",
       "filename": "yves_rocher.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:yves-rocher",
+      "staged": false
     },
     {
       "id": "zacks",
       "filename": "zacks.png",
-      "ok": false,
-      "source": "not-found"
+      "ok": true,
+      "tier": "search",
+      "source": "web-search-logo:https://m.media-amazon.com/images/M/MV5BNGFiZTU4YjYtOGU1ZS00MjQyLWI1NDktZTY1NDU0OTBiMGFlXk",
+      "staged": false
+    },
+    {
+      "id": "zahran_market",
+      "filename": "zahran_market.png",
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:ZahranMarket",
+      "staged": false
+    },
+    {
+      "id": "zamalek_club",
+      "filename": "zamalek_club.png",
+      "ok": true,
+      "tier": "social",
+      "source": "social-facebook:ZSCOfficial",
+      "staged": false
     },
     {
       "id": "zara",
       "filename": "zara.png",
       "ok": true,
-      "source": "unavatar:zara.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "zara_home",
       "filename": "zara_home.png",
       "ok": true,
-      "source": "gstatic-256:zarahome.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     },
     {
       "id": "zooba",
       "filename": "zooba.png",
       "ok": true,
-      "source": "gstatic-256:zoobaeats.com"
+      "tier": "cached",
+      "source": "cached-disk",
+      "staged": false
     }
   ]
 }
