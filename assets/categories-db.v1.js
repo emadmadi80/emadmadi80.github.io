@@ -595,7 +595,7 @@
     window.MasroofCategoriesDB.applyOverrides = applyOverridesToExpenses;
     window.MasroofCategoriesDB.expFallbackKey = expFallbackKey;
     window.MasroofCategoriesDB.uiVersion = '5.7-hard-scrub';
-    window.MasroofCategoriesDB.appVersion = 'V2.261228106';
+    window.MasroofCategoriesDB.appVersion = 'V2.261228112';
   }
 
   try {
@@ -1047,7 +1047,7 @@
   function cleanOverviewAndShortcuts() {
     var db = DB();
     /* 0. Sync displayed app version in topbar & sidebar */
-    var targetVer = (db && db.appVersion) ? db.appVersion : 'V2.261228106';
+    var targetVer = (db && db.appVersion) ? db.appVersion : 'V2.261228112';
     var verEls = document.querySelectorAll('.app-version');
     Array.prototype.forEach.call(verEls, function (elVer) {
       if (elVer.textContent.trim() !== targetVer) elVer.textContent = targetVer;
@@ -1230,6 +1230,11 @@
     return bestIdx >= 0 ? { list: list, index: bestIdx, item: list[bestIdx] } : null;
   }
 
+  window.MasroofEditExpense = function (id) {
+    var list = loadExpenses();
+    var i = list.findIndex(function (x) { return x && x.id === id; });
+    if (i >= 0) openEditExpenseModal({ list: list, index: i, item: list[i] });
+  };
   function openEditExpenseModal(match) {
     if (!match || !match.item) return;
     var item = match.item;
@@ -1331,7 +1336,7 @@
         var nextPay = paySel.value;
 
         var origPay = cur.paymentMethod || (methods[0] ? methods[0].id : 'cash');
-        needReload = (nextCat !== (cur.category || '')) || (nextPay !== origPay);
+        needReload = (nextCat !== (cur.category || '')) || (nextPay !== origPay) || (nextSub !== (cur.subcategory || ''));
 
         var updated = Object.assign({}, cur, {
           category: nextCat,
@@ -2303,7 +2308,7 @@
     Array.prototype.forEach.call(marks, function (m) {
       if (m.querySelector('img.masroof-custom-logo-img')) return;
       var img = document.createElement('img');
-      img.src = './masroof-icon-192.png?v=' + (window.MASROOF_BUILD_ID || 'v106-20261228');
+      img.src = './masroof-icon-192.png?v=' + (window.MASROOF_BUILD_ID || 'v112-20261228');
       img.alt = 'Masroof';
       img.className = 'masroof-custom-logo-img';
       img.onerror = function () {
