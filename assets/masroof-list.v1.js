@@ -14,6 +14,11 @@
     + '#mx .ac{display:flex;flex-direction:column;gap:4px}#mx .ac button{all:unset;cursor:pointer;width:28px;height:28px;text-align:center;font-size:14px}'
     + '#mx .f{display:flex;gap:8px;margin-top:8px}#mx .f>*{flex:1 1 0;min-width:0;height:40px;box-sizing:border-box;background:var(--surface,#fff);color:inherit;border:1px solid var(--line,#d9dee5);border-radius:12px;padding:0 10px;font:inherit;font-size:12px;display:flex;align-items:center;gap:4px}#mx .f input[type=date]{all:unset;flex:1;min-width:0;font-size:12px}';
   css.textContent += 'html body #mx .f label input[type=date]:not(#_):not(#__){height:30px!important;min-height:0!important;max-height:30px!important;border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;margin:0!important;width:100%!important;min-width:0!important;font-size:12px!important}';
+  css.textContent += 'html body .expenses-page-section.mx-on>:is(.toolbar,.table-panel,.masroof-exp-toggle-bar):not(#_):not(#__){display:none!important}'
+    + '#mx .am{flex:0 0 62px;text-align:center}#mx .rc{flex:0 0 42px;justify-content:center;align-items:center}#mx .rc img+img{display:none}'
+    + '#mx .av>b{left:-7px;bottom:-6px;width:22px;height:22px;border-radius:50%;background:#fff;border:1px solid #d9dee5;display:flex;align-items:center;justify-content:center;font-size:13px}'
+    + '#mx .f{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:6px}#mx .f>.gap{border:0;background:none;padding:0}'
+    + 'html body #mx .f>button.clr:not(#_):not(#__){all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#4169e1;line-height:1}#mx .clr b{font-size:19px}#mx .clr small{font-size:9px;font-weight:700;margin-top:2px}';
   document.head.appendChild(css);
   function isAr() { return !document.querySelector('.is-english'); }
   function T(a, e) { return isAr() ? a : e; }
@@ -33,6 +38,16 @@
   }
   function groups() { var d = window.MasroofCategoriesDB; return d ? d.getTree().expenses : []; }
   function num(n) { return (+n || 0).toLocaleString('en-US', { maximumFractionDigits: 2 }); }
+  function guessSub(x, g) {
+    var note = String(x.note || ''), subs = g.subcategories || [];
+    var hit = subs.filter(function (c) { return note.indexOf(c.ar) > -1 && c.ar; })[0];
+    if (hit) return hit;
+    try {
+      var r = window.MasroofCategoriesDB.classifyText((x.shopName || '') + ' ' + note, groups());
+      if (r && r.code === x.category) return subs.filter(function (c) { return c.id === r.subId; })[0] || {};
+    } catch (e) {}
+    return {};
+  }
   function row(x) {
     var g = groups().filter(function (c) { return c.code === x.category; })[0] || {};
     var s = (g.subcategories || []).filter(function (c) { return c.id === x.subcategory; })[0] || {};
@@ -44,6 +59,7 @@
       var logo = el('img'); logo.alt = x.shopName || ''; logo.onerror = function () { logo.replaceWith(main); }; logo.src = img.src;
       av.appendChild(logo);
     } else av.appendChild(main);
+    if (!s.icon) s = guessSub(x, g);
     if (s.icon) av.appendChild(el('b', '', s.icon));
     var mid = el('div', 'mid');
     mid.appendChild(el('div', 'nm', x.shopName || T(s.ar || g.ar || '', s.en || g.en || '')));
@@ -52,16 +68,16 @@
       mid.appendChild(nt);
     }
     r.appendChild(av); r.appendChild(mid);
+    var am = el('div', 'am'); am.appendChild(el('strong', '', num(x.amount))); am.appendChild(el('small', '', pay(x.paymentMethod))); r.appendChild(am);
     var pics = x.receiptImages || (x.receiptImage ? [x.receiptImage] : []);
+    var rc = el('div', 'rc');
     if (pics.length) {
-      var rc = el('div', 'rc');
       pics.slice(0, 2).forEach(function (src) {
         var p = el('img'); p.src = src; p.alt = T('صورة الفاتورة', 'Receipt'); p.onclick = function () { window.__mx.view(src); };
         rc.appendChild(p);
       });
-      r.appendChild(rc);
     }
-    var am = el('div', 'am'); am.appendChild(el('strong', '', num(x.amount))); am.appendChild(el('small', '', pay(x.paymentMethod))); r.appendChild(am);
+    r.appendChild(rc);
     var ac = el('div', 'ac');
     var ed = el('button', '', '✏️', function () { window.MasroofEditExpense(x.id); }); ed.setAttribute('aria-label', T('تعديل', 'Edit'));
     var del = el('button', '', '🗑️', function () { window.__mx.del(x.id); }); del.setAttribute('aria-label', T('حذف', 'Delete'));
@@ -109,6 +125,11 @@
     var h = el('div', 'h');
     h.appendChild(el('h2', '', st.all ? T('كل المصروفات', 'All expenses') : T('أحدث المصروفات', 'Latest expenses')));
     var link = el('button', 'lnk', st.all ? T('إغلاق ✕', 'Close ✕') : T('عرض الكل ', 'View all ') + list.length + ' ', function () {
+      if (wasHome) {
+        var more = document.querySelector('.recent-panel .text-action');
+        if (more) { goAll = true; more.click(); }
+        return;
+      }
       st.all = !st.all; st.cat = st.q = st.from = st.to = ''; draw();
     });
     if (!st.all) link.appendChild(el('u', '', T('‹', '›')));
@@ -121,24 +142,48 @@
       sel.value = st.cat; sel.onchange = function () { st.cat = sel.value; drawDays(list); };
       q.placeholder = T('🔍 اسم المتجر', '🔍 Shop name'); q.value = st.q; q.oninput = function () { st.q = q.value; drawDays(list); };
       f1.appendChild(sel); f1.appendChild(q); root.appendChild(f1);
-      var f2 = el('div', 'f');
-      [['from', T('من:', 'From:')], ['to', T('إلى:', 'To:')]].forEach(function (p) {
+      var f2 = el('div', 'f'), inputs = [];
+      [['from', T('من:', 'From:')], ['to', T('إلى:', 'To:')]].forEach(function (p, n) {
         var box = el('label', '', p[1]), i = el('input'); i.type = 'date'; i.value = st[p[0]];
         i.onchange = function () { st[p[0]] = i.value; drawDays(list); };
-        box.appendChild(i); f2.appendChild(box);
+        inputs.push(i); box.appendChild(i); f2.appendChild(box);
+        if (!n) {
+          var clr = el('button', 'clr', null, function () { st.from = st.to = ''; inputs.forEach(function (x) { x.value = ''; }); drawDays(list); });
+          clr.appendChild(el('b', '', '↻')); clr.appendChild(el('small', '', 'Clear'));
+          f2.appendChild(clr);
+        }
       });
+      f1.insertBefore(el('span', 'gap'), q);
       root.appendChild(f2);
     }
     body = el('div'); root.appendChild(body); drawDays(list);
   }
+  var goAll = false, wasHome = false;
   function sync() {
-    var sec = document.querySelector('.expenses-page-section');
+    var sec = document.querySelector('.expenses-page-section'), home = false;
     var has = sec && window.__mx && sec.querySelector('.table-panel table');
-    if (!has) { if (root) { root.remove(); root = null; } if (sec) sec.classList.remove('mx-on'); return; }
-    var next = JSON.stringify(window.__mx.all().map(function (x) { return [x.id, x.amount, x.category, x.subcategory, x.paymentMethod, x.shopName, x.note, x.date, (x.receiptImages || []).length]; })) + isAr();
+    if (!sec) {
+      sec = document.querySelector('.recent-panel');
+      has = sec && window.__mx && sec.querySelector('.expense-list');
+      home = true;
+    }
+    if (!has) { if (root) { root.remove(); root = null; } if (sec && sec.classList.contains('mx-on')) sec.classList.remove('mx-on'); return; }
+    if (home) st.all = false;
+    else if (goAll) { goAll = false; st.all = true; st.cat = st.q = st.from = st.to = ''; sig = ''; }
+    var next = JSON.stringify(window.__mx.all().map(function (x) { return [x.id, x.amount, x.category, x.subcategory, x.paymentMethod, x.shopName, x.note, x.date, (x.receiptImages || []).length]; })) + isAr() + home;
     if (!root || root.parentNode !== sec) { root = el('div'); root.id = 'mx'; sec.appendChild(root); sig = ''; }
-    sec.classList.add('mx-on');
+    if (!sec.classList.contains('mx-on')) sec.classList.add('mx-on');
+    wasHome = home;
     if (next !== sig) { sig = next; draw(); }
   }
+  css.textContent += 'html body .expenses-page-section:has(>.table-panel table)>:is(.toolbar,.table-panel):not(#_):not(#__):not(#___){display:none!important}';
+  new MutationObserver(sync).observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class'] });
+  css.textContent += 'html body .recent-panel:has(>.expense-list)>:not(#mx):not(#_):not(#__){display:none!important}'
+    + 'html body .recent-panel.mx-on:not(#_):not(#__){background:none!important;border:0!important;box-shadow:none!important;padding:0!important}';
   setInterval(sync, 400);
+  var hooked = false;
+  (function hook() {
+    if (window.MasroofBrands && window.MasroofBrands.subscribe) { if (!hooked) { hooked = true; window.MasroofBrands.subscribe(function () { sig = ''; sync(); }); } }
+    else setTimeout(hook, 200);
+  })();
 })();
