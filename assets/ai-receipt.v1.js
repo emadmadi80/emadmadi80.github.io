@@ -591,3 +591,15 @@
     document.body.appendChild(z);
   }, true);
 })();
+
+/* v106: receipt picker, two columns of five */
+(function () {
+  var st = document.createElement('style');
+  st.textContent = '.ai-dialog .ai-receipt-thumbs{display:grid!important;grid-template-columns:1fr 1fr!important;grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:6px 10px!important}'
+    + '.ai-dialog .ai-receipt-chip{display:flex!important;align-items:center;justify-content:center;gap:10px;margin:0!important;padding:0!important}'
+    + '.ai-dialog .ai-receipt-chip span{display:none!important}'
+    + '.ai-dialog .ai-receipt-chip img.ai-receipt-thumb{width:64px!important;flex:0 0 64px!important;height:82px!important;height:min(82px,calc((100dvh - 340px)/5))!important;cursor:default}'
+    + '.ai-dialog .ai-receipt-chip button{flex:0 0 auto!important;width:36px!important;min-height:36px!important;padding:0!important}';
+  st.textContent += '.ai-dialog .ai-receipt-pick-row{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}' + 'html body .ai-backdrop .ai-dialog.rec-dialog .ai-receipt-pick-row button:is(.ai-mic,.outline-button):not(#_):not(#__){max-height:40px!important;width:100%!important;min-width:0!important;height:40px!important;min-height:40px!important;margin:0!important;padding:0 6px!important;font-size:12px!important;font-weight:700!important;line-height:1.2!important;border-radius:10px!important;white-space:nowrap}';
+  document.head.appendChild(st);
+})();
