@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  var DB_URL = './assets/egypt_merchants.json?v=' + ((typeof window !== 'undefined' && window.MASROOF_BUILD_ID) || 'v115-20261229');
+  var DB_URL = './assets/egypt_merchants.json?v=' + ((typeof window !== 'undefined' && window.MASROOF_BUILD_ID) || 'v116-20261229');
   var db = null;
   var loading = false;
   var listeners = [];

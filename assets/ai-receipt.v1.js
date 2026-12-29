@@ -470,6 +470,7 @@
         top.appendChild(amt);
 
         if (x.needsReview) top.appendChild(el('span', 'ai-flag', T('راجعني', 'Check me')));
+        var pay = sel([['', T('بدون', 'None')]].concat((ctx.methods || []).map(function (m) { return [m.id, m.name]; })), x.payment, function (v) { x.payment = v; }); pay.className += ' ai-pay'; top.appendChild(pay);
         var one = btn(T('اعتماد', 'Approve'), 'ai-one', function () { approve([x]); });
         top.appendChild(one);
         var rm = btn('✕', 'ai-rm', function () {
@@ -481,11 +482,14 @@
         top.appendChild(rm);
         c.appendChild(top);
 
+        function subSel_(x) {
+          if (x.subcategory === undefined || x.subcategory === null) x.subcategory = window.MasroofSubFor ? window.MasroofSubFor({ category: x.category, shopName: x.shop, note: x.note }) : '';
+          var g = window.MasroofCategoriesDB && window.MasroofCategoriesDB.getGroup(x.category);
+          return sel([['', T('بدون فرعي', 'No subcategory')]].concat(((g && g.subcategories) || []).map(function (s) { return [s.id, (s.icon ? s.icon + ' ' : '') + (ctx.Q !== false ? s.ar : s.en)]; })), x.subcategory, function (v) { x.subcategory = v; });
+        }
         var g1 = el('div', 'ai-grid');
-        g1.appendChild(buildSubcatSelect(x.subcategory, x.category, function (catCode, subId) { x.category = catCode; x.subcategory = subId; }));
-        g1.appendChild(sel([['', T('بدون وسيلة محددة', 'No method')]].concat((ctx.methods || []).map(function (m) { return [m.id, m.name]; })), x.payment, function (v) { x.payment = v; }));
+        g1.appendChild(sel((ctx.cats || []).map(function (k) { var ic = (window.MasroofCategoriesDB && window.MasroofCategoriesDB.getIcon(k.code)) || ''; return [k.code, (ic ? ic + ' ' : '') + ((ctx.Q !== false ? k.ar : k.en) || k.code)]; }), x.category, function (v) { x.category = v; x.subcategory = undefined; render(); })); g1.appendChild(subSel_(x));
         c.appendChild(g1);
-
         var g2 = el('div', 'ai-grid');
         var shopWrap = el('div', 'ai-receipt-shop-wrap');
         var badgeEl = window.MasroofBrands && window.MasroofBrands.createBadgeEl ? window.MasroofBrands.createBadgeEl(x.shop, x.note, ctx.Q !== false ? 'ar' : 'en', 'sm') : null;
@@ -524,7 +528,7 @@
         return {
           amount: x.amount,
           category: x.category,
-          subcategory: x.subcategory || '',
+          subcategory: x.subcategory || undefined,
           payment: x.payment,
           shop: x.shop,
           date: x.date,

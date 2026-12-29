@@ -70,7 +70,7 @@
       var logo = el('img'); logo.alt = x.shopName || ''; logo.onerror = function () { logo.replaceWith(main); }; logo.src = img.src;
       av.appendChild(logo);
     } else av.appendChild(main);
-    if (!s.icon) s = guessSub(x, g);
+    if (!s.icon && x.subcategory !== '' && window.MasroofSubFor) { var sid = window.MasroofSubFor(x); s = (g.subcategories || []).filter(function (c) { return c.id === sid; })[0] || {}; }
     if (s.icon) av.appendChild(el('b', '', s.icon));
     var mid = el('div', 'mid');
     mid.appendChild(el('div', 'nm', x.shopName || T(s.ar || g.ar || '', s.en || g.en || '')));

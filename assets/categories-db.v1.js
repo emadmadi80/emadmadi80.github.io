@@ -595,7 +595,7 @@
     window.MasroofCategoriesDB.applyOverrides = applyOverridesToExpenses;
     window.MasroofCategoriesDB.expFallbackKey = expFallbackKey;
     window.MasroofCategoriesDB.uiVersion = '5.7-hard-scrub';
-    window.MasroofCategoriesDB.appVersion = 'V2.261228115';
+    window.MasroofCategoriesDB.appVersion = 'V2.261228116';
   }
 
   try {
@@ -1047,7 +1047,7 @@
   function cleanOverviewAndShortcuts() {
     var db = DB();
     /* 0. Sync displayed app version in topbar & sidebar */
-    var targetVer = (db && db.appVersion) ? db.appVersion : 'V2.261228115';
+    var targetVer = (db && db.appVersion) ? db.appVersion : 'V2.261228116';
     var verEls = document.querySelectorAll('.app-version');
     Array.prototype.forEach.call(verEls, function (elVer) {
       if (elVer.textContent.trim() !== targetVer) elVer.textContent = targetVer;
@@ -1141,6 +1141,33 @@
     };
   }
   window.__masroofUIHub.register(tick);
+
+  var EXTRA = [['cafes', /كافيه|كافي |قهوة|لاتيه|ستاربكس|كوستا|تيم ه[وا]رتنز|starbucks|costa|tim hortons|cafe|coffee/i], ['restaurants', /مطعم|restaurant/i]];
+  window.MasroofSubFor = function (it) {
+    var db = DB(), g = db && db.getGroup && db.getGroup(it.category);
+    if (!g) return '';
+    var subs = g.subcategories || [], text = (it.shopName || it.shop || '') + ' ' + (it.note || '');
+    function has(id) { return subs.some(function (s) { return s.id === id; }); }
+    var named = subs.filter(function (s) { return s.ar && text.indexOf(s.ar) > -1; })[0];
+    if (named) return named.id;
+    var extra = EXTRA.filter(function (e) { return has(e[0]) && e[1].test(text); })[0];
+    if (extra) return extra[0];
+    try { var r = db.classifyText(text, [g]); if (r && r.code === it.category && has(r.subId)) return r.subId; } catch (e) {}
+    return '';
+  };
+  /* every newly added expense gets its subcategory: the tapped chip first, else derived */
+  window.MasroofStamp = function (next, prev) {
+    if (!Array.isArray(next)) return next;
+    var known = {};
+    (prev || []).forEach(function (x) { known[x.id] = 1; });
+    return next.map(function (x) {
+      if (!x || known[x.id] || x.subcategory !== undefined) return x;
+      var picked = selectedSubId && x.source === 'manual' && !x.recurringId && x.category === selectedMainCode ? selectedSubId : '';
+      if (picked) setTimeout(function () { selectedSubId = ''; }, 0);
+      var sub = picked || window.MasroofSubFor(x);
+      return sub ? Object.assign({}, x, { subcategory: sub }) : x;
+    });
+  };
 })();
 
 /* MASROOF — Quick Edit Expense (Category + Payment Method only) v1.0
@@ -1274,7 +1301,7 @@
     var fSub = el('div', 'wl-fld');
     fSub.appendChild(el('label', '', T('التصنيف الفرعي', 'Subcategory')));
     var subSel = el('select');
-    var chosenSub = item.subcategory || '';
+    var chosenSub = item.subcategory !== undefined ? item.subcategory : (window.MasroofSubFor ? window.MasroofSubFor(item) : '');
 
     function fillSubs(code, preSub) {
       subSel.textContent = '';
@@ -1292,7 +1319,7 @@
       }
       chosenSub = subSel.value || preSub || '';
     }
-    fillSubs(mainSel.value, item.subcategory || '');
+    fillSubs(mainSel.value, chosenSub);
     mainSel.addEventListener('change', function () { fillSubs(mainSel.value, ''); });
     subSel.addEventListener('change', function () { chosenSub = subSel.value || ''; });
     fSub.appendChild(subSel);
@@ -1332,11 +1359,19 @@
         var optVal = (subSel.selectedIndex >= 0 && subSel.options[subSel.selectedIndex])
           ? subSel.options[subSel.selectedIndex].value
           : '';
-        var nextSub = subSel.value || optVal || chosenSub || '';
+        var nextSub = subSel.value || optVal || '';
         var nextPay = paySel.value;
 
         var origPay = cur.paymentMethod || (methods[0] ? methods[0].id : 'cash');
         needReload = (nextCat !== (cur.category || '')) || (nextPay !== origPay) || (nextSub !== (cur.subcategory || ''));
+        /* update the app's own state; a reload would bring back the old record from IndexedDB */
+        if (window.__mx && window.__mx.set) {
+          var patch = { category: nextCat, subcategory: nextSub, paymentMethod: nextPay };
+          var sid = window.MasroofWallet && window.MasroofWallet.resolve && window.MasroofWallet.resolve(nextPay);
+          if (sid) patch.walletSourceId = sid;
+          window.__mx.set(cur.id, patch);
+          needReload = false;
+        }
 
         var updated = Object.assign({}, cur, {
           category: nextCat,
@@ -2308,7 +2343,7 @@
     Array.prototype.forEach.call(marks, function (m) {
       if (m.querySelector('img.masroof-custom-logo-img')) return;
       var img = document.createElement('img');
-      img.src = './masroof-icon-192.png?v=' + (window.MASROOF_BUILD_ID || 'v115-20261229');
+      img.src = './masroof-icon-192.png?v=' + (window.MASROOF_BUILD_ID || 'v116-20261229');
       img.alt = 'Masroof';
       img.className = 'masroof-custom-logo-img';
       img.onerror = function () {

@@ -232,12 +232,17 @@
         var cb = el('input'); cb.type = 'checkbox'; cb.checked = x.on; cb.addEventListener('change', function () { x.on = cb.checked; c.classList.toggle('off', !x.on); recalc(); }); top.appendChild(cb);
         var amt = inp(x.amount ? String(x.amount) : '', '0.00', 'decimal', function (v) { var n = parseFloat(western(v).replace(',', '.')); x.amount = isFinite(n) ? n : 0; if (x.amount > 0) c.classList.remove('bad'); recalc(); }); amt.className = 'ai-amt'; top.appendChild(amt);
         if (x.needsReview) top.appendChild(el('span', 'ai-flag', T('راجعني', 'Check me')));
+        var pay = sel([['', T('بدون', 'None')]].concat((ctx.methods || []).map(function (m) { return [m.id, m.name]; })), x.payment, function (v) { x.payment = v; }); pay.className += ' ai-pay'; top.appendChild(pay);
         var one = btn(T('اعتماد', 'Approve'), 'ai-one', function () { approve([x]); }); top.appendChild(one);
         var rm = btn('✕', 'ai-rm', function () { list = list.filter(function (y) { return y !== x; }); if (!list.length) { stageInput(d, text); return; } render(); recalc(); }); rm.setAttribute('aria-label', T('حذف', 'Remove')); top.appendChild(rm);
         c.appendChild(top);
+        function subSel_(x) {
+          if (x.subcategory === undefined || x.subcategory === null) x.subcategory = window.MasroofSubFor ? window.MasroofSubFor({ category: x.category, shopName: x.shop, note: x.note }) : '';
+          var g = window.MasroofCategoriesDB && window.MasroofCategoriesDB.getGroup(x.category);
+          return sel([['', T('بدون فرعي', 'No subcategory')]].concat(((g && g.subcategories) || []).map(function (s) { return [s.id, (s.icon ? s.icon + ' ' : '') + (ctx.Q !== false ? s.ar : s.en)]; })), x.subcategory, function (v) { x.subcategory = v; });
+        }
         var g1 = el('div', 'ai-grid');
-        g1.appendChild(sel((ctx.cats || []).map(function (k) { var ic = (window.MasroofCategoriesDB && window.MasroofCategoriesDB.getIcon(k.code)) || ""; return [k.code, (ic ? ic + " " : "") + ((ctx.Q !== false ? k.ar : k.en) || k.code)]; }), x.category, function (v) { x.category = v; }));
-        g1.appendChild(sel([['', T('بدون وسيلة محددة', 'No method')]].concat((ctx.methods || []).map(function (m) { return [m.id, m.name]; })), x.payment, function (v) { x.payment = v; }));
+        g1.appendChild(sel((ctx.cats || []).map(function (k) { var ic = (window.MasroofCategoriesDB && window.MasroofCategoriesDB.getIcon(k.code)) || ''; return [k.code, (ic ? ic + ' ' : '') + ((ctx.Q !== false ? k.ar : k.en) || k.code)]; }), x.category, function (v) { x.category = v; x.subcategory = undefined; render(); })); g1.appendChild(subSel_(x));
         c.appendChild(g1);
         var g2 = el('div', 'ai-grid');
         g2.appendChild(inp(x.shop, T('اسم المتجر', 'Shop'), '', function (v) { x.shop = v; })); g2.appendChild(inp(x.date, '', '', function (v) { x.date = v; }, 'date'));
@@ -249,7 +254,7 @@
       if (bad.length) { ctx.toast(T('أدخل مبلغًا لكل بند قبل الاعتماد', 'Enter an amount for each item before approving')); render(); Array.prototype.forEach.call(wrap.children, function (node, i) { if (!(list[i].amount > 0) && list[i].on) node.classList.add('bad'); }); if (!ok.length) return; }
       if (!ok.length) return;
       if (!ctx.addExpenses) return;
-      ctx.addExpenses(ok.map(function (x) { return { amount: x.amount, category: x.category, payment: x.payment, shop: x.shop, date: x.date, note: x.note }; }), function (saved) {
+      ctx.addExpenses(ok.map(function (x) { return { amount: x.amount, category: x.category, subcategory: x.subcategory || undefined, payment: x.payment, shop: x.shop, date: x.date, note: x.note }; }), function (saved) {
         if (!saved) return; list = list.filter(function (x) { return ok.indexOf(x) < 0; }); if (!list.length) { d.close(); return; } render(); recalc();
       });
     }
@@ -265,3 +270,12 @@
   }
   window.MasroofAI = { open: open, setCtx: function (c) { for (var k in c) ctx[k] = c[k]; }, _local: localParse, _find: findNumber };
 })();
+
+(function () { var st = document.createElement('style'); st.textContent =
+  '.ai-dialog .ai-item-top{display:flex!important;align-items:center;gap:5px!important}'
+  + 'html body .ai-dialog .ai-item-top>input.ai-amt:not(#_):not(#__){flex:1 1 40px!important;width:40px!important;min-width:40px!important;padding-inline:6px!important}'
+  + 'html body .ai-dialog .ai-item-top>.ai-pay:not(#_):not(#__){flex:0 0 74px!important;width:74px!important;min-width:0!important;font-size:11px!important;padding-inline:5px!important}'
+  + 'html body .ai-dialog .ai-item-top>img.ai-receipt-thumb:not(#_):not(#__){width:36px!important;height:50px!important;flex:0 0 36px!important}'
+  + 'html body .ai-dialog .ai-item-top>button:not(#_):not(#__){padding:6px 5px!important;font-size:11px!important}'
+  + 'html body .ai-dialog .ai-item-top:has(>img){gap:3px!important}html body .ai-dialog .ai-item-top:has(>img)>.ai-pay:not(#_):not(#__):not(#___){flex:0 0 64px!important;width:64px!important}';
+  document.head.appendChild(st); })();
