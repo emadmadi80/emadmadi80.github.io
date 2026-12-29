@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  var DB_URL = './assets/egypt_merchants.json?v=' + ((typeof window !== 'undefined' && window.MASROOF_BUILD_ID) || 'v114-20261229');
+  var DB_URL = './assets/egypt_merchants.json?v=' + ((typeof window !== 'undefined' && window.MASROOF_BUILD_ID) || 'v115-20261229');
   var db = null;
   var loading = false;
   var listeners = [];
@@ -91,7 +91,16 @@
     return false;
   }
 
+  /* cache: the same shop/note was matched against every merchant on each row */
+  var hitCache = new Map(), hitDb = null;
   function findMerchant(query) {
+    if (!db || !db.merchants || !db.merchants.length) return null;
+    if (hitDb !== db) { hitDb = db; hitCache.clear(); }
+    var key = String(query || '');
+    if (!hitCache.has(key)) hitCache.set(key, findMerchantRaw(query));
+    return hitCache.get(key);
+  }
+  function findMerchantRaw(query) {
     if (!db || !db.merchants || !db.merchants.length) return null;
     var nq = normalizeText(query);
     if (!nq) return null;
