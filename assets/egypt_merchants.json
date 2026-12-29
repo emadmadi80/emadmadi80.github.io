@@ -502,6 +502,23 @@
       "fallback_icon": "utensils"
     },
     {
+      "id": "maestro",
+      "name_ar": "مايسترو",
+      "name_en": "Maestro Restaurant & Cafe",
+      "category": "restaurant",
+      "keywords": [
+        "مايسترو",
+        "مطعم مايسترو",
+        "maestro"
+      ],
+      "brand_color": "#006491",
+      "text_color": "#FFFFFF",
+      "initials_ar": "مك",
+      "initials_en": "MR",
+      "logo_path": "assets/logos/maestro.png",
+      "fallback_icon": "utensils"
+    },
+    {
       "id": "papa_johns",
       "name_ar": "بابا جونز",
       "name_en": "Papa John's",
