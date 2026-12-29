@@ -502,20 +502,20 @@
       "fallback_icon": "utensils"
     },
     {
-      "id": "maestro",
-      "name_ar": "مايسترو",
-      "name_en": "Maestro Restaurant & Cafe",
+      "id": "stereo",
+      "name_ar": "استريو",
+      "name_en": "stereo Restaurant & Cafe",
       "category": "restaurant",
       "keywords": [
-        "مايسترو",
-        "مطعم مايسترو",
-        "maestro"
+        "استريو",
+        "مطعم استريو",
+        "stereo"
       ],
       "brand_color": "#006491",
       "text_color": "#FFFFFF",
-      "initials_ar": "مك",
-      "initials_en": "MR",
-      "logo_path": "assets/logos/maestro.png",
+      "initials_ar": "اس",
+      "initials_en": "SR",
+      "logo_path": "assets/logos/stereo.png",
       "fallback_icon": "utensils"
     },
     {
