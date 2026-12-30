@@ -36,6 +36,24 @@
     box.appendChild(card);
     document.body.appendChild(box);
   }
+  /* back while entering data: warn before anything is discarded */
+  function keep(form) {
+    if (box) return;
+    ask();
+    var card = box.firstChild, btns = card.querySelectorAll('button');
+    card.querySelector('p').textContent = 'تنبيه: الرجوع هيلغي الإدخال الحالي وأي بيانات لم تُحفظ.';
+    var stay = btns[0], drop = btns[1].cloneNode(false);
+    stay.textContent = 'متابعة الإدخال';
+    drop.textContent = 'إلغاء الإدخال';
+    drop.onclick = function (e) {
+      e.stopPropagation(); box.remove(); box = null;
+      var c = form.querySelector('.app-dialog-cancel,.masroof-quick-modal-close,.masroof-quick-modal-backdrop button,.cancel-button,.voice-cancel,.masroof-plan-modal-close') || document.querySelector('.masroof-quick-modal-close');
+      if (c) c.click();
+      else if (form.hasAttribute('data-mx-dirty')) { form.removeAttribute('data-mx-dirty'); var home = document.querySelector('.mobile-nav button'); if (home) home.click(); }
+      arm();
+    };
+    card.replaceChild(drop, btns[1]);
+  }
   addEventListener('popstate', function (e) {
     var now = (e.state && e.state.mGuard) || 0;
     if (now < depth) {
@@ -43,6 +61,8 @@
       if (leaving) return;
       /* back: top of the tab, then overview, then the exit question */
       var nav = document.querySelectorAll('.mobile-nav button'), first = nav[0];
+      var form = [].filter.call(document.querySelectorAll('.app-dialog-backdrop,.add-panel.is-quick-modal-open,.image-editor-backdrop,.masroof-plan-modal-backdrop,[data-mx-dirty]'), function (e) { return e.offsetHeight > 0; })[0];
+      if (form) { keep(form); return; }
       var open = document.querySelector('.app-dialog-backdrop,.masroof-storage-screen');
       if (!open && window.scrollY > 60) { window.scrollTo(0, 0); return; }
       if (!open && first && !/active|selected/.test(first.className) && first.getAttribute('aria-current') === null) { first.click(); window.scrollTo(0, 0); return; }
@@ -152,3 +172,13 @@ new MutationObserver(note).observe(document.documentElement,{childList:true,subt
 
 /* v112: keep the field that withdraw/adjust hides */
 (function(){var s=document.createElement("style");s.textContent='html body [class*=backdrop] [style*="display: none"]:not(#_):not(#__):not(#___){display:none!important}';document.head.appendChild(s);})();
+
+/* v120: inline forms count as data entry once something is typed */
+document.addEventListener('input', function (e) {
+  var f = e.target.closest && e.target.closest('.planning-goal-form,.security-pin-form,.payment-settings-panel');
+  if (f) f.setAttribute('data-mx-dirty', '1');
+}, true);
+document.addEventListener('click', function (e) {
+  var f = e.target.closest && e.target.closest('[data-mx-dirty] button');
+  if (f) f.closest('[data-mx-dirty]').removeAttribute('data-mx-dirty');
+}, true);
