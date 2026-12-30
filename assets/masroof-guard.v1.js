@@ -8,7 +8,7 @@
   var depth = 0, leaving = false, box = null;
   function arm() {
     if (leaving || box) return;
-    while (depth < 2) { depth++; history.pushState({ mGuard: depth }, ''); }
+    while (depth < 4) { depth++; history.pushState({ mGuard: depth }, ''); }
   }
   ['pointerup', 'keydown'].forEach(function (n) { addEventListener(n, function () { setTimeout(arm, 0); }, true); });
   function ask() {
@@ -38,7 +38,16 @@
   }
   addEventListener('popstate', function (e) {
     var now = (e.state && e.state.mGuard) || 0;
-    if (now < depth) { depth = now; if (!leaving) ask(); }
+    if (now < depth) {
+      depth = now;
+      if (leaving) return;
+      /* back: top of the tab, then overview, then the exit question */
+      var nav = document.querySelectorAll('.mobile-nav button'), first = nav[0];
+      var open = document.querySelector('.app-dialog-backdrop,.masroof-storage-screen');
+      if (!open && window.scrollY > 60) { window.scrollTo(0, 0); return; }
+      if (!open && first && !/active|selected/.test(first.className) && first.getAttribute('aria-current') === null) { first.click(); window.scrollTo(0, 0); return; }
+      ask();
+    }
   });
   addEventListener('beforeunload', function (e) {
     if (!leaving && document.querySelector('.app-dialog-backdrop')) { e.preventDefault(); e.returnValue = ''; }
