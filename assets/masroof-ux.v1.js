@@ -132,3 +132,39 @@
   new MutationObserver(function () { wallet(); settings(); banner(); money(document.body); })
     .observe(document.documentElement, { childList: true, subtree: true, characterData: true });
 })();
+
+/* v122: viewer close, sticky bars, sub-page top, image-backup confirm, keyboard */
+(function () {
+  var N = ':not(#_):not(#__):not(#___)', st = document.createElement('style');
+  st.textContent = 'html body .receipt-lightbox .choice-close' + N + '{position:fixed!important;top:auto!important;left:auto!important;right:20px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 28px)!important;width:64px!important;height:64px!important;border-radius:50%!important;background:#fff!important;color:#12273d!important;box-shadow:0 4px 18px rgba(0,0,0,.45);display:flex!important;align-items:center;justify-content:center;z-index:5}'
+    + 'html body .receipt-lightbox .choice-close svg' + N + '{width:32px!important;height:32px!important}'
+    + 'html body .mobile-nav' + N + '{transform:translateY(6px)}'
+    + 'html body .mx-stick' + N + '{position:sticky!important;top:var(--mx-head,58px)!important;z-index:7;background:var(--paper,#f1f3f6)!important}'
+    + 'html body .mx-stick2' + N + '{position:sticky!important;top:calc(var(--mx-head,58px) + var(--mx-back,44px))!important;z-index:6;background:var(--paper,#f1f3f6)!important;padding-block:6px}'
+    + 'html[data-theme=dark] body :is(.mx-stick,.mx-stick2)' + N + '{background:#101923!important}'
+    + 'html body .app-dialog-backdrop:focus-within' + N + '{align-items:flex-start!important;place-items:start center!important;overflow-y:auto!important;padding-top:10px!important;padding-bottom:45vh!important}';
+  document.head.appendChild(st);
+  function set(e, c) { if (e && !e.classList.contains(c)) e.classList.add(c); }
+  var page = '';
+  function scan() {
+    var head = document.querySelector('.topbar');
+    if (head) document.documentElement.style.setProperty('--mx-head', Math.max(0, head.getBoundingClientRect().bottom) + 'px');
+    var manual = [].filter.call(document.querySelectorAll('button'), function (b) { return /إدخال يدوي|Manual entry/.test(b.textContent); })[0];
+    if (manual && document.querySelector('.recent-panel')) set(manual.closest('section,article,.panel'), 'mx-stick');
+    var top = document.querySelector('.wl-page > .wl-top'), bud = document.querySelector('.budgets-page-section > .wl-back');
+    set(top, 'mx-stick'); set(bud, 'mx-stick');
+    if (top) [].forEach.call(document.querySelectorAll('.wl-page > .wl-bar'), function (b) { if (/الكل|All/.test(b.textContent)) set(b, 'mx-stick2'); });
+    var now = bud ? 'budgets' : top ? 'sub:' + ((document.querySelector('.wl-page h1') || {}).textContent || '') : '';
+    if (now !== page) { page = now; if (now) requestAnimationFrame(function () { window.scrollTo(0, 0); }); }
+  }
+  new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
+  addEventListener('scroll', scan, { passive: true });
+  /* turning images off means future backups will not contain them */
+  document.addEventListener('click', function (e) {
+    var i = e.target;
+    if (!i || i.type !== 'checkbox') return;
+    var l = i.closest('label');
+    if (!l || !/صور الفواتير|receipt images/i.test(l.textContent) || i.checked) return;
+    if (!confirm('تنبيه: لو لغيت التفعيل، النسخ الاحتياطية الجاية مش هتحتوي صور الفواتير، ولو احتجت تسترجع منها هتفقد الصور. تأكيد الإلغاء؟')) e.preventDefault();
+  }, true);
+})();

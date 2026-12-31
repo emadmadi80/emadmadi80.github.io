@@ -8,12 +8,14 @@
     + '.mxh.sub{width:auto;margin-inline:12px!important;min-height:42px;font-size:13px}.mxh i{font-style:normal;color:#4169e1;font-size:18px}'
     + 'html body .backup-grid div:has(>button)' + N + '{flex-wrap:wrap!important}html body .backup-grid button' + N + '{margin-inline:0!important;max-width:100%!important}'
     + 'html body .payment-settings-panel button' + N + '{white-space:nowrap!important;min-width:max-content}';
+  s.textContent += 'html body :is(.shared-wallet-panel,.security-panel,.voice-mode-card,.drive-sync-card,.app-script-card) .section-kicker' + N + '{display:none!important}'
+    + 'html[data-theme=dark] body .mxh' + N + '{background:#1a2634!important;border-color:#2b3a4a!important}';
   document.head.appendChild(s);
   var CARDS = [['id', '.device-identity-card'], ['set', '#mx-acc', '⚙️ إعدادات الحساب', '⚙️ Account settings'], ['set', '#mx-set'],
     ['shared', '.shared-wallet-panel', '👨‍👩‍👧 المحفظة المشتركة', '👨‍👩‍👧 Shared wallet'], ['sec', '.security-panel', '🔐 أمان الجهاز', '🔐 Device security'],
     ['voice', '.voice-mode-card', '🎙️ الإدخال الصوتي', '🎙️ Voice input'], ['safe', '.data-safety-panel'],
-    ['bk', null, '🗂️ النسخ الاحتياطي', '🗂️ Backup'], ['local', '.backup-grid', '💾 النسخ المحلي', '💾 Local copy', 1],
-    ['drive', '.drive-sync-card', '☁️ Google Drive', '☁️ Google Drive', 1], ['script', '.app-script-card', '📜 Apps Script', '📜 Apps Script', 1]];
+    ['local', '.backup-grid', '💾 النسخ المحلي', '💾 Local copy'],
+    ['drive', '.drive-sync-card', '☁️ Google Drive', '☁️ Google Drive'], ['script', '.app-script-card', '📜 Apps Script', '📜 Apps Script']];
   function ar() { return !document.querySelector('.is-english'); }
   function hide(e, v) { v = v ? '1' : '0'; if (e.getAttribute('data-mxh') !== v) e.setAttribute('data-mxh', v); }
   function order(e, n) { if (e.style.order !== String(n)) e.style.order = n; }
@@ -36,7 +38,9 @@
         var label = ar() ? c[2] : c[3], arrow = open[key] ? '⌄' : '‹';
         if (h.firstChild.textContent !== label) h.firstChild.textContent = label;
         if (h.lastChild.textContent !== arrow) h.lastChild.textContent = arrow;
-        order(h, i * 2); hide(h, sub && !open.bk);
+        order(h, i * 2); hide(h, false);
+        var kick = document.querySelector('.data-safety-panel .section-kicker');
+        if (kick) { var cs = getComputedStyle(kick); if (h.style.color !== cs.color) { h.style.color = cs.color; h.style.fontSize = cs.fontSize; h.style.fontFamily = cs.fontFamily; h.style.fontWeight = cs.fontWeight; } }
       }
       var e = c[1] && p.querySelector(c[1]);
       if (!e) return;
@@ -45,12 +49,7 @@
       hide(e, !shown);
     });
     var g = p.querySelector('.backup-grid');
-    if (g && !g.querySelector('.mx-bkt')) {
-      var t = document.createElement('div'); t.className = 'mx-bkt'; t.style.gridColumn = '1/-1';
-      var b = document.createElement('b'), d = document.createElement('small');
-      b.textContent = ar() ? 'النسخ الاحتياطي — بياناتك معك دائمًا' : 'Backup — your data stays with you';
-      d.textContent = ar() ? ' تصدير نسخة JSON أو استرجاع نسخة سابقة. يظهر تذكير عند التشغيل، وتُنشأ نسخة تلقائيًا إذا مر أكثر من 5 أيام.' : ' Export or restore a JSON copy. A copy is created automatically after 5 days.';
-      d.style.display = 'block'; t.appendChild(b); t.appendChild(d); g.prepend(t);
+    if (g) {
       var old = g.querySelector('.masroof-backup-unified-title'); if (old) hide(old, true);
     }
   }

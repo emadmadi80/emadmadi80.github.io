@@ -5,7 +5,7 @@
   document.head.appendChild(st);
 
   /* ---- exit guard ---- */
-  var depth = 0, leaving = false, box = null;
+  var depth = (history.state && history.state.mGuard) || 0, leaving = false, box = null; /* survive a reload */
   function arm() {
     if (leaving || box) return;
     while (depth < 4) { depth++; history.pushState({ mGuard: depth }, ''); }
@@ -64,11 +64,24 @@
       var form = [].filter.call(document.querySelectorAll('.app-dialog-backdrop,.add-panel.is-quick-modal-open,.image-editor-backdrop,.masroof-plan-modal-backdrop,[data-mx-dirty]'), function (e) { return e.offsetHeight > 0; })[0];
       if (form) { keep(form); return; }
       var open = document.querySelector('.app-dialog-backdrop,.masroof-storage-screen');
+      var subBack = document.querySelector('.wl-top button, .budgets-page-section > .wl-back');
+      if (!open && subBack) { subBack.click(); window.scrollTo(0, 0); return; }
       if (!open && window.scrollY > 60) { window.scrollTo(0, 0); return; }
       if (!open && first && !/active|selected/.test(first.className) && first.getAttribute('aria-current') === null) { first.click(); window.scrollTo(0, 0); return; }
-      ask();
+      if (open) ask(); else exitHint();
     }
   });
+  /* last step: no dialog. Drop the remaining guards so the next back leaves the app */
+  function exitHint() {
+    leaving = true;
+    if (depth) { var n = depth; depth = 0; history.go(-n); }
+    var t = document.createElement('div');
+    t.className = 'masroof-exit-hint';
+    t.textContent = 'ارجع مرة تانية للخروج';
+    t.style.cssText = 'position:fixed;left:16px;right:16px;bottom:100px;z-index:2147483600;background:#12273d;color:#fff;border-radius:14px;padding:14px;text-align:center;font-weight:700';
+    document.body.appendChild(t);
+    setTimeout(function () { t.remove(); leaving = false; }, 3000);
+  }
   addEventListener('beforeunload', function (e) {
     if (!leaving && document.querySelector('.app-dialog-backdrop')) { e.preventDefault(); e.returnValue = ''; }
   });

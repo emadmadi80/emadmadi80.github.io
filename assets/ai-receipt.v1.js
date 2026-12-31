@@ -112,6 +112,7 @@
     var db = window.MasroofCategoriesDB;
     var cat = (it && it.category) || '';
     var sub = (it && it.subcategory) || '';
+    if (sub && db && db.groups) db.groups.forEach(function (g) { (g.subcategories || []).forEach(function (c) { if (c.ar === sub || c.en === sub) sub = c.id; }); });
     if (db) {
       if (sub && db.getSubcategory && db.getSubcategory(sub)) {
         var grp = db.groups.filter(function (g) {
@@ -125,7 +126,7 @@
           if (hit.sub) sub = hit.sub;
         }
       }
-      if (!sub && cat && db.getGroup) {
+      if (false) {
         var g2 = db.getGroup(cat);
         if (g2 && g2.subcategories && g2.subcategories.length) sub = g2.subcategories[0].id;
       }

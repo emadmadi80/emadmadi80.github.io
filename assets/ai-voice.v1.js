@@ -219,7 +219,7 @@
   }
 
   function stageReview(d, items, text, how) {
-    var list = items.map(function (it, i) { return { id: i, on: true, amount: it.amount || 0, category: it.category, payment: it.payment || '', shop: it.shop || '', date: it.date || today(), note: it.note || '', needsReview: !!it.needsReview }; });
+    var list = items.map(function (it, i) { return { id: i, on: true, amount: it.amount || 0, category: it.category, payment: it.payment || '', shop: it.shop || '', date: it.date || today(), note: it.note || '', rawSub: it.subcategory || '', needsReview: !!it.needsReview }; });
     d.set(T('راجع المصروفات المُستخرجة', 'Review the extracted expenses'), how === 'local' ? T('تحليل محلي — راجع كل بند بعناية.', 'Local analysis — check each item carefully.') : T('حلّلها الذكاء الاصطناعي — عدّل ما يلزم قبل الاعتماد.', 'Analyzed by AI — edit anything before approving.'));
     var sum = el('div', 'ai-sum'), wrap = el('div', 'ai-list');
     function recalc() { var on = list.filter(function (x) { return x.on; }); sum.textContent = on.length + T(' مصروف محدد · الإجمالي ', ' selected · total ') + fmt(on.reduce(function (a, x) { return a + (+x.amount || 0); }, 0)) + ' ' + ctx.cur; approveAll.textContent = T('اعتماد المحدد (' + on.length + ')', 'Approve selected (' + on.length + ')'); }
@@ -237,6 +237,7 @@
         var rm = btn('✕', 'ai-rm', function () { list = list.filter(function (y) { return y !== x; }); if (!list.length) { stageInput(d, text); return; } render(); recalc(); }); rm.setAttribute('aria-label', T('حذف', 'Remove')); top.appendChild(rm);
         c.appendChild(top);
         function subSel_(x) {
+          if (x.rawSub && x.subcategory === undefined) { var gr = window.MasroofCategoriesDB && window.MasroofCategoriesDB.getGroup(x.category), hit = ((gr && gr.subcategories) || []).filter(function (s) { return [s.id, s.ar, s.en].indexOf(x.rawSub) > -1; })[0]; if (hit) x.subcategory = hit.id; x.rawSub = ''; }
           if (x.subcategory === undefined || x.subcategory === null) x.subcategory = window.MasroofSubFor ? window.MasroofSubFor({ category: x.category, shopName: x.shop, note: x.note }) : '';
           var g = window.MasroofCategoriesDB && window.MasroofCategoriesDB.getGroup(x.category);
           return sel([['', T('بدون فرعي', 'No subcategory')]].concat(((g && g.subcategories) || []).map(function (s) { return [s.id, (s.icon ? s.icon + ' ' : '') + (ctx.Q !== false ? s.ar : s.en)]; })), x.subcategory, function (v) { x.subcategory = v; });
