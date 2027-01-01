@@ -60,15 +60,19 @@
     if (!link) return;
     if (!card) {
       card = document.createElement('div'); card.id = 'mx-paycard';
-      var h = document.createElement('button'); h.type = 'button'; h.className = 'mxh';
+      var h = document.createElement('button'); h.type = 'button'; h.className = link.className;
+      h.innerHTML = link.innerHTML;
       var body = document.createElement('div'); body.id = 'mx-pay';
       h.onclick = function () { payOpen = !payOpen; wallet(); };
-      card.appendChild(h); card.appendChild(body); card.style.marginBottom = '10px';
+      card.appendChild(h); card.appendChild(body); card.style.marginBottom = getComputedStyle(link).marginTop === '0px' ? '0' : '';
       link.parentNode.insertBefore(card, link);
     }
     var head = card.firstChild, box = card.lastChild;
-    var text = (ar() ? 'وسائل الدفع' : 'Payment methods') + (payOpen ? '  ⌄' : '  ‹');
-    if (head.textContent !== text) head.textContent = text;
+    /* same structure as the link card: title, subtitle, chevron */
+    var texts = [], w = document.createTreeWalker(head, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) if (n.nodeValue.trim()) texts.push(n);
+    var want = [ar() ? 'وسائل الدفع' : 'Payment methods', ar() ? 'إضافة وحذف وتعديل وسائل الدفع' : 'Add, edit and remove payment methods'];
+    want.forEach(function (v, i) { if (texts[i] && texts[i].nodeValue !== v) texts[i].nodeValue = v; });
     var disp = payOpen ? '' : 'none';
     if (box.style.display !== disp) box.style.display = disp;
     if (window.__mxPayTick && box.dataset.on !== '1') { box.dataset.on = '1'; window.__mxPayTick(Date.now()); }

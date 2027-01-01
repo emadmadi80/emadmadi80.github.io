@@ -61,6 +61,13 @@
       if (leaving) return;
       /* back: top of the tab, then overview, then the exit question */
       var nav = document.querySelectorAll('.mobile-nav button'), first = nav[0];
+      /* a viewer or details screen: back just closes it */
+      var over = document.querySelector('.masroof-storage-screen,.ai-receipt-zoom,.receipt-lightbox');
+      if (over) {
+        var x = over.matches('.receipt-lightbox') ? over.querySelector('button') : over.matches('.ai-receipt-zoom') ? over : over.querySelector('button');
+        if (x) x.click();
+        return;
+      }
       var form = [].filter.call(document.querySelectorAll('.app-dialog-backdrop,.add-panel.is-quick-modal-open,.image-editor-backdrop,.masroof-plan-modal-backdrop,[data-mx-dirty]'), function (e) { return e.offsetHeight > 0; })[0];
       if (form) { keep(form); return; }
       var open = document.querySelector('.app-dialog-backdrop,.masroof-storage-screen');

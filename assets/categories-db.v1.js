@@ -595,7 +595,7 @@
     window.MasroofCategoriesDB.applyOverrides = applyOverridesToExpenses;
     window.MasroofCategoriesDB.expFallbackKey = expFallbackKey;
     window.MasroofCategoriesDB.uiVersion = '5.7-hard-scrub';
-    window.MasroofCategoriesDB.appVersion = 'V2.261231122';
+    window.MasroofCategoriesDB.appVersion = 'V2.270101123';
   }
 
   try {
@@ -1047,7 +1047,7 @@
   function cleanOverviewAndShortcuts() {
     var db = DB();
     /* 0. Sync displayed app version in topbar & sidebar */
-    var targetVer = (db && db.appVersion) ? db.appVersion : 'V2.261231122';
+    var targetVer = (db && db.appVersion) ? db.appVersion : 'V2.270101123';
     var verEls = document.querySelectorAll('.app-version');
     Array.prototype.forEach.call(verEls, function (elVer) {
       if (elVer.textContent.trim() !== targetVer) elVer.textContent = targetVer;
@@ -2343,7 +2343,7 @@
     Array.prototype.forEach.call(marks, function (m) {
       if (m.querySelector('img.masroof-custom-logo-img')) return;
       var img = document.createElement('img');
-      img.src = './masroof-icon-192.png?v=' + (window.MASROOF_BUILD_ID || 'v122-20261231');
+      img.src = './masroof-icon-192.png?v=' + (window.MASROOF_BUILD_ID || 'v123-20270101');
       img.alt = 'Masroof';
       img.className = 'masroof-custom-logo-img';
       img.onerror = function () {
@@ -3436,6 +3436,12 @@
   }
 
   function closeActiveModal() {
+    /* leave edit mode, otherwise "add" reopens with the edited item's data */
+    if (modalBox) {
+      var cancel = [].filter.call(modalBox.querySelectorAll('.planning-form button'), function (b) { return /إلغاء|Cancel/.test(b.textContent); })[0];
+      if (cancel) cancel.click();
+      else if (window.__mxResetPlan) window.__mxResetPlan();
+    }
     restoreMovedNodes();
     if (activePanel) {
       activePanel.classList.remove('masroof-plan-modal-open');
@@ -3511,6 +3517,19 @@
     }
     var titleRow = panel.querySelector('.panel-title');
     if (!titleRow) return;
+    if (!panel.getAttribute('data-mx-edit')) {
+      panel.setAttribute('data-mx-edit', '1');
+      panel.addEventListener('click', function (e) {
+        var b = e.target.closest && e.target.closest('button');
+        if (!b || b.closest('.planning-form')) return;
+        if (!/تعديل|Edit/.test((b.getAttribute('aria-label') || '') + (b.title || '')) && !b.querySelector('svg[class*="pencil"]')) return;
+        setTimeout(function () {
+          openPanelModal(panel, kind);
+          var h = modalBox && modalBox.querySelector('h2');
+          if (h) h.textContent = kind === 'recurring' ? T('تعديل المصروف المتكرر', 'Edit recurring expense') : T('تعديل المصروف المدفوع مسبقًا', 'Edit prepaid expense');
+        }, 60);
+      });
+    }
 
     var addBtn = titleRow.querySelector('.masroof-plan-add-btn');
     var desiredTxt = kind === 'recurring'
