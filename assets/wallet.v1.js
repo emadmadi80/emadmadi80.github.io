@@ -560,7 +560,7 @@
 
   /* v87: lightweight summary snapshot helper for dashboard sync */
   if (window.MasroofWallet) {
-    window.MasroofWallet.version = "v87-20261226";
+    window.MasroofWallet.version = "v123-20270101";
     window.MasroofWallet.getTotalBalance = function () {
       try { return total(); } catch (e) { return 0; }
     };
