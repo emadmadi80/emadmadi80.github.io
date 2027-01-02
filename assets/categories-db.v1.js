@@ -595,7 +595,7 @@
     window.MasroofCategoriesDB.applyOverrides = applyOverridesToExpenses;
     window.MasroofCategoriesDB.expFallbackKey = expFallbackKey;
     window.MasroofCategoriesDB.uiVersion = '5.7-hard-scrub';
-    window.MasroofCategoriesDB.appVersion = 'V2.270102127';
+    window.MasroofCategoriesDB.appVersion = 'V2.270102128';
   }
 
   try {
@@ -1051,7 +1051,7 @@
   function cleanOverviewAndShortcuts() {
     var db = DB();
     /* 0. Sync displayed app version in topbar & sidebar */
-    var targetVer = (db && db.appVersion) ? db.appVersion : 'V2.270102127';
+    var targetVer = (db && db.appVersion) ? db.appVersion : 'V2.270102128';
     var verEls = document.querySelectorAll('.app-version');
     Array.prototype.forEach.call(verEls, function (elVer) {
       if (elVer.textContent.trim() !== targetVer) elVer.textContent = targetVer;
@@ -2347,7 +2347,7 @@
     Array.prototype.forEach.call(marks, function (m) {
       if (m.querySelector('img.masroof-custom-logo-img')) return;
       var img = document.createElement('img');
-      img.src = './masroof-icon-192.png?v=' + (window.MASROOF_BUILD_ID || 'v127-20270102');
+      img.src = './masroof-icon-192.png?v=' + (window.MASROOF_BUILD_ID || 'v128-20270102');
       img.alt = 'Masroof';
       img.className = 'masroof-custom-logo-img';
       img.onerror = function () {
@@ -3460,6 +3460,14 @@
     if (window.__masroofUIHub) window.__masroofUIHub.schedule();
   }
 
+  /* the app's confirm dialog must sit above this window; close the window once confirmed */
+  var planStyle = document.createElement('style');
+  planStyle.textContent = 'html body .masroof-plan-modal-backdrop:not(#_):not(#__){z-index:2000!important}';
+  document.head.appendChild(planStyle);
+  document.addEventListener('click', function (e) {
+    if (activePanel && e.target.closest && e.target.closest('.app-dialog-confirm')) setTimeout(closeActiveModal, 250);
+  }, true);
+
   function openPanelModal(panel, kind) {
     if (!panel) return;
     if (activePanel) closeActiveModal();
@@ -3476,7 +3484,7 @@
     modalBox.setAttribute('role', 'dialog');
     modalBox.setAttribute('aria-modal', 'true');
     modalBox.setAttribute('dir', isAr() ? 'rtl' : 'ltr');
-    modalBox.addEventListener('click', function (e) { e.stopPropagation(); });
+    /* no stopPropagation here: React listens at the root, so the form's buttons need the click to bubble */
 
     var head = document.createElement('div');
     head.className = 'masroof-plan-modal-head';
