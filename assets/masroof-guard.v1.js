@@ -62,9 +62,9 @@
       /* back: top of the tab, then overview, then the exit question */
       var nav = document.querySelectorAll('.mobile-nav button'), first = nav[0];
       /* a viewer or details screen: back just closes it */
-      var over = document.querySelector('.masroof-storage-screen,.ai-receipt-zoom,.receipt-lightbox');
+      var over = document.querySelector('.masroof-storage-screen,.ai-receipt-zoom,.receipt-lightbox,.report-details-backdrop,.masroof-subcat-modal-backdrop');
       if (over) {
-        var x = over.matches('.receipt-lightbox') ? over.querySelector('button') : over.matches('.ai-receipt-zoom') ? over : over.querySelector('button');
+        var x = over.matches('.report-details-backdrop,.masroof-subcat-modal-backdrop') ? (document.querySelector('.masroof-subcat-red-close') || over.querySelector('button') || over) : over.matches('.receipt-lightbox') ? over.querySelector('button') : over.matches('.ai-receipt-zoom') ? over : over.querySelector('button');
         if (x) x.click();
         return;
       }

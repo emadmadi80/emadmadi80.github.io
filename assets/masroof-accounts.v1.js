@@ -76,6 +76,115 @@
       + '#mx-acc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:12px;margin-bottom:10px}#mx-acc label{display:block;min-width:0;font-size:11px}'
       + 'html body #mx-acc :is(input,select,button):not(#_):not(#__){width:100%!important;min-width:0!important;height:40px!important;box-sizing:border-box}';
   }
+  /* ---- v125: full backup of every account ---- */
+  var nativeOpen = cur > 1 ? open : IDBFactory.prototype.open;
+  var SECRET = /secret|pin|webauthn|device-id|sync-queue|snapshot|last-auto|upload-status|masroof-account/i;
+  function dbName(id) { return (id > 1 ? 'a' + id + ':' : '') + 'masroof-local-db'; }
+  function lsKeys(id) {
+    var out = {};
+    for (var i = 0; i < L.length; i++) {
+      var raw = L.key(i), m = /^a(\d):(.*)$/.exec(raw), owner = m ? +m[1] : 1, k = m ? m[2] : raw;
+      if (owner === id && k.indexOf('masroof') === 0 && !SHARED.test(k) && !SECRET.test(k)) out[k] = get.call(L, raw);
+    }
+    return out;
+  }
+  function ask(req) { return new Promise(function (ok, no) { req.onsuccess = function () { ok(req.result); }; req.onerror = function () { no(req.error); }; }); }
+  function readDb(id) {
+    return new Promise(function (ok) {
+      var r = nativeOpen.call(indexedDB, dbName(id));
+      r.onupgradeneeded = function () { r.transaction.abort(); };
+      r.onerror = function () { ok(null); };
+      r.onsuccess = function () {
+        var db = r.result, names = [].slice.call(db.objectStoreNames);
+        Promise.all(names.map(function (n) {
+          var s = db.transaction(n).objectStore(n);
+          return Promise.all([ask(s.getAll()), ask(s.getAllKeys())]).then(function (x) {
+            return { name: n, keyPath: s.keyPath, auto: s.autoIncrement, values: x[0], keys: x[1] };
+          });
+        })).then(function (stores) { db.close(); ok({ version: db.version, stores: stores }); }, function () { db.close(); ok(null); });
+      };
+    });
+  }
+  /* other accounts cannot change while this one is open, so read them once at start */
+  var others = [];
+  Promise.all(list.filter(function (a) { return a.id !== cur; }).map(function (a) {
+    return readDb(a.id).then(function (d) { return { id: a.id, ls: lsKeys(a.id), db: d }; });
+  })).then(function (x) { others = x; }).catch(function () {});
+  function noImages(k, v) { return /^receiptImages?$/.test(k) || (typeof v === 'string' && v.indexOf('data:image/') === 0) ? undefined : v; }
+  window.MasroofBundleFields = function (images) {
+    var extra = {};
+    ['masroof-currency', 'masroof-family-files-v1'].forEach(function (k) { var v = L.getItem(k); if (v !== null) extra[k] = v; });
+    var b = { active: cur, list: list, current: extra, accounts: others };
+    return { accountsBundle: images === false ? JSON.parse(JSON.stringify(b, noImages)) : b };
+  };
+  function writeDb(id, data) {
+    if (!data) return Promise.resolve();
+    return new Promise(function (ok, no) {
+      var probe = nativeOpen.call(indexedDB, dbName(id));
+      probe.onerror = function () { no(probe.error); };
+      probe.onsuccess = function () {
+        var have = probe.result.version, missing = data.stores.some(function (s) { return !probe.result.objectStoreNames.contains(s.name); });
+        probe.result.close();
+        var r = nativeOpen.call(indexedDB, dbName(id), missing ? Math.max(have + 1, data.version) : Math.max(have, 1));
+        r.onupgradeneeded = function () {
+          data.stores.forEach(function (s) {
+            if (r.result.objectStoreNames.contains(s.name)) return;
+            var o = { autoIncrement: !!s.auto };
+            if (s.keyPath !== null) o.keyPath = s.keyPath;
+            r.result.createObjectStore(s.name, o);
+          });
+        };
+        r.onerror = function () { no(r.error); };
+        r.onsuccess = function () {
+          var db = r.result;
+          if (!data.stores.length) { db.close(); return ok(); }
+          var t = db.transaction(data.stores.map(function (s) { return s.name; }), 'readwrite');
+          data.stores.forEach(function (s) {
+            var os = t.objectStore(s.name);
+            os.clear();
+            s.values.forEach(function (v, i) { if (os.keyPath === null) os.put(v, s.keys[i]); else os.put(v); });
+          });
+          t.oncomplete = function () { db.close(); ok(); };
+          t.onabort = t.onerror = function () { db.close(); no(t.error); };
+        };
+      };
+    });
+  }
+  function apply(file) {
+    var b = file.accountsBundle, jobs = [];
+    var meta = function (id) { return b.list.filter(function (a) { return a.id === id; })[0]; };
+    var mine = meta(b.active);
+    if (mine) list = list.map(function (a) { return a.id === cur ? { id: cur, name: mine.name, desc: mine.desc, color: mine.color } : a; });
+    Object.keys(b.current || {}).forEach(function (k) { L.setItem(k, b.current[k]); });
+    if (file.deviceName) L.setItem('masroof-device-name-v1', file.deviceName);
+    (b.accounts || []).forEach(function (x) {
+      var id = x.id === cur ? b.active : x.id, m = meta(x.id);
+      if (!(id >= 1 && id <= 5) || id === cur || !m) return;
+      list = list.filter(function (a) { return a.id !== id; }).concat([{ id: id, name: m.name, desc: m.desc, color: m.color }]);
+      Object.keys(x.ls || {}).forEach(function (k) { if (k.indexOf('masroof') === 0 && !SECRET.test(k) && !SHARED.test(k)) set.call(L, (id > 1 ? 'a' + id + ':' : '') + k, x.ls[k]); });
+      jobs.push(writeDb(id, x.db));
+    });
+    list.sort(function (a, c) { return a.id - c.id; });
+    save();
+    return Promise.all(jobs);
+  }
+  window.MasroofRestoreBundle = function (file) {
+    var b = file && file.accountsBundle;
+    if (!b || !Array.isArray(b.list)) return;
+    var back = el('div'), card = el('section'), row = el('div');
+    back.className = 'app-dialog-backdrop mx-restore'; card.className = 'app-dialog'; card.style.display = 'block'; row.className = 'app-dialog-actions';
+    card.appendChild(el('h2', 'استعادة كل الحسابات؟'));
+    card.appendChild(el('p', 'النسخة فيها: ' + b.list.map(function (a) { return a.name; }).join('، ') + '. بيانات الحسابات غير المفتوحة هتتستبدل ببيانات النسخة.'));
+    var no = el('button', 'الحساب المفتوح فقط'), yes = el('button', 'استعادة الكل');
+    no.type = yes.type = 'button'; no.className = 'app-dialog-cancel'; yes.className = 'app-dialog-confirm';
+    no.onclick = function () { back.remove(); };
+    yes.onclick = function () {
+      yes.disabled = true;
+      apply(file).then(function () { setTimeout(function () { location.reload(); }, 1500); },
+        function () { card.querySelector('p').textContent = 'تعذرت استعادة بعض الحسابات. النسخة الأصلية سليمة، أعد المحاولة.'; yes.disabled = false; });
+    };
+    row.appendChild(no); row.appendChild(yes); card.appendChild(row); back.appendChild(card); document.body.appendChild(back);
+  };
   window.MasroofAccounts = { current: cur, list: list, go: go, add: add };
   document.addEventListener('DOMContentLoaded', function () {
     paint();

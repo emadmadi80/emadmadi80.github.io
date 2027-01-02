@@ -595,7 +595,7 @@
     window.MasroofCategoriesDB.applyOverrides = applyOverridesToExpenses;
     window.MasroofCategoriesDB.expFallbackKey = expFallbackKey;
     window.MasroofCategoriesDB.uiVersion = '5.7-hard-scrub';
-    window.MasroofCategoriesDB.appVersion = 'V2.270101123';
+    window.MasroofCategoriesDB.appVersion = 'V2.270102127';
   }
 
   try {
@@ -975,6 +975,10 @@
 
         var right = el('div', 'cats-v4-card-meta');
         right.appendChild(el('span', 'cats-v4-count', String(subs.length)));
+        var ge = el('button', 'category-edit-button', '✏️'); ge.type = 'button';
+        ge.setAttribute('aria-label', T('تعديل التصنيف الأساسي', 'Edit main category'));
+        ge.onclick = function () { if (window.MasroofEditGroup) window.MasroofEditGroup(g.code || g.id); };
+        right.appendChild(ge);
         gh.appendChild(left); gh.appendChild(right);
         card.appendChild(gh);
 
@@ -1047,7 +1051,7 @@
   function cleanOverviewAndShortcuts() {
     var db = DB();
     /* 0. Sync displayed app version in topbar & sidebar */
-    var targetVer = (db && db.appVersion) ? db.appVersion : 'V2.270101123';
+    var targetVer = (db && db.appVersion) ? db.appVersion : 'V2.270102127';
     var verEls = document.querySelectorAll('.app-version');
     Array.prototype.forEach.call(verEls, function (elVer) {
       if (elVer.textContent.trim() !== targetVer) elVer.textContent = targetVer;
@@ -2343,7 +2347,7 @@
     Array.prototype.forEach.call(marks, function (m) {
       if (m.querySelector('img.masroof-custom-logo-img')) return;
       var img = document.createElement('img');
-      img.src = './masroof-icon-192.png?v=' + (window.MASROOF_BUILD_ID || 'v123-20270101');
+      img.src = './masroof-icon-192.png?v=' + (window.MASROOF_BUILD_ID || 'v127-20270102');
       img.alt = 'Masroof';
       img.className = 'masroof-custom-logo-img';
       img.onerror = function () {
@@ -4229,7 +4233,11 @@
     var tree = JSON.parse(JSON.stringify(db().getTree())), added = 0;
     inTree.expenses.forEach(function (g) {
       var mine = tree.expenses.filter(function (x) { return x.code === g.code; })[0];
-      if (!mine) return;
+      if (!mine) { if (/^C[A-Z0-9]{4,8}$/.test(g.code)) { tree.expenses.push(g); added++; } return; }
+      if (g.edited && !(mine.edited >= g.edited)) {
+        mine.ar = g.ar; mine.en = g.en; mine.icon = g.icon; mine.edited = g.edited; added++;
+        if (window.__mxAddCat) setTimeout(function () { window.__mxAddCat({ code: g.code, ar: g.ar, en: g.en, icon: g.icon }); }, 0);
+      }
       (g.subcategories || []).forEach(function (s) {
         if (!mine.subcategories.some(function (x) { return x.id === s.id; })) { mine.subcategories.push(s); added++; }
       });
